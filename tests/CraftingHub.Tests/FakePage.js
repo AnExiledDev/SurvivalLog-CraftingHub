@@ -425,9 +425,9 @@ function handedId(id) {
 
 // ---------------------------------------------------------------- the workbench page
 
-// The page's groups in its own order (NOTE_CAT_META, ToolTable.html:2946): 1 to 7, then 0 for everything else.
-// The names are the fake's own.
-var GROUPS = [1, 2, 3, 4, 5, 6, 7, 0].map(function (id) { return { id: id, name: id ? 'Group ' + id : 'Other' }; });
+// The page's groups in the order it lists them (NOTE_CAT_META, ToolTable.html:3345): 1 to 4, 8 (animals), 5 to 7, then 0
+// for everything else. The names are made up.
+var GROUPS = [1, 2, 3, 4, 8, 5, 6, 7, 0].map(function (id) { return { id: id, name: id ? 'Group ' + id : 'Other' }; });
 
 function node(doc, parent, tagName, className, id) {
   var element = parent.appendChild(doc.createElement(tagName));
@@ -448,6 +448,7 @@ function benchMarkup(doc) {
   var controls;
   var overlay;
   var notes;
+  var head;
 
   bag = node(doc, container, 'div', 'backpack-panel');
   tabs = node(doc, bag, 'div', 'left-tabs');
@@ -471,7 +472,11 @@ function benchMarkup(doc) {
   node(doc, node(doc, overlay, 'div', 'crafting-box', 'crafting-progress-box'), 'div', 'crafting-bar-fill', 'craft-progress');
   node(doc, overlay, 'div', '', 'crafting-result-box');
   notes = node(doc, panel, 'div', 'notes-section');
-  node(doc, notes, 'div', 'notes-head');
+  head = node(doc, notes, 'div', 'notes-head');
+  node(doc, head, 'h2').textContent = 'Notes';
+  // The furniture plan button (ToolTable_FurniturePlan.js:837-846) goes into the list's head, before its search button.
+  node(doc, head, 'button', 'fpx-entry show');
+  node(doc, head, 'button', 'notes-search-btn', 'notes-search-btn');
   node(doc, notes, 'div', '', 'notes-search-bar');
   node(doc, notes, 'div', 'recipe-list', 'recipe-list');
 }
@@ -504,7 +509,7 @@ function gridBag(doc, containerId) {
 
 // The page's top-level const and let values, which the script can only read through the page's eval.
 function benchWindow(doc) {
-  var win = { document: doc, location: { href: BENCH_URL }, listeners: [], sent: [], renders: 0, fits: 0, closes: 0, barStarts: 0 };
+  var win = { document: doc, location: { href: BENCH_URL }, listeners: [], sent: [], renders: 0, fits: 0, closes: 0, barStarts: 0, planOpens: 0 };
   var values = {
     core: { UnitySendEvent: function (action, data) { win.sent.push({ action: action, data: data }); } },
     NOTE_CAT_META: GROUPS,
@@ -584,6 +589,8 @@ function benchWindow(doc) {
   win.noteCatDisplayName = function (meta) { return meta.name; };
   win.applyViewportFit = function () { win.fits += 1; };
   win.closeCrafting = function () { win.closes += 1; };
+  // The furniture plan button opens the plan (ToolTable_FurniturePlan.js:846).
+  doc.querySelector('.fpx-entry').addEventListener('click', function () { win.planOpens += 1; });
   // The bench's Craft button (ToolTable.html:3724) sends the quantity box's value.
   doc.getElementById('btn-craft').addEventListener('click', function () {
     values.core.UnitySendEvent('CRAFT', { qty: values.craftQty });

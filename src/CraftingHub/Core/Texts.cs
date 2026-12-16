@@ -90,6 +90,7 @@ public static class Texts
     public static readonly IReadOnlyList<(string Key, Phrase Phrase)> Page = new (string, Phrase)[]
     {
         ("filterAll", new("All", "全部")),
+        ("filterUnlocked", new("Unlocked", "已解锁")),
         ("filterNow", new("Can make", "能做")),
         ("filterVia", new("Parts first", "先做材料")),
         ("filterShort", new("Short", "材料不足")),

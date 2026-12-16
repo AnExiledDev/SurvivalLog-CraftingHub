@@ -257,6 +257,21 @@ public class PageScriptTests
         Assert.Equal("rope", page.Text("cardKeys()"));
     }
 
+    // The game's recipe notes got an Unlocked filter in 1.2.24311 (ToolTable.html:2323, 3715). The hub hides those
+    // notes, so it has the same filter with the others: everything but the locked recipes.
+    [Fact]
+    public void The_unlocked_filter_shows_every_recipe_but_the_locked_ones()
+    {
+        var page = BenchWithRecipes();
+
+        Assert.Equal("Unlocked 4", page.Text("filterChip('Unlocked').textContent"));
+
+        page.Press("filterChip('Unlocked')");
+
+        Assert.Equal("plank,rope,crate,torch", page.Text("cardKeys()"));
+        Assert.Equal("4 of 5", page.Text("$('cc-count').textContent"));
+    }
+
     [Fact]
     public void The_kept_filter_shows_kept_recipes_and_falls_back_to_all_when_keeping_is_turned_off()
     {
@@ -285,6 +300,29 @@ public class PageScriptTests
 
         Assert.Equal("plank,rope", page.Text("cardKeys()"));
         Assert.Equal(0, page.Number("benchDoc().querySelectorAll('.cc-ghead').length"));
+    }
+
+    // Group 8, animals, came in 1.2.24311 and sits between groups 4 and 5 (ToolTable.html:3350, 3497).
+    [Fact]
+    public void An_animal_recipe_is_listed_in_the_games_animals_group_and_gets_a_chip()
+    {
+        var page = new PageScript();
+
+        page.OpenBench();
+        page.RecipeMsg("""
+            [{ recipeKey: 'wire', name: 'Wire', canCraft: true, noteCategory: 5, materialsJson: '[]' },
+             { recipeKey: 'pen', name: 'Pen', canCraft: true, noteCategory: 8, materialsJson: '[]' },
+             { recipeKey: 'plank', name: 'Plank', canCraft: true, noteCategory: 1, materialsJson: '[]' }]
+            """);
+        page.Show(View());
+
+        Assert.Equal("plank,pen,wire", page.Text("cardKeys()"));
+        Assert.Equal("Group 8 1", page.Text("groupChip('Group 8').textContent"));
+        Assert.True(page.Truth("groupChip('Other') === null"));
+
+        page.Press("groupChip('Group 8')");
+
+        Assert.Equal("pen", page.Text("cardKeys()"));
     }
 
     [Fact]
@@ -1148,6 +1186,46 @@ public class PageScriptTests
         page.Advance(400);
 
         Assert.False(page.Truth("isBenchShown()"));
+    }
+
+    // ---------------------------------------------------------------- the game's furniture plan button
+
+    // Since 1.2.24311 the only button that opens the furniture plan sits in the head of the game's recipe notes
+    // (ToolTable_FurniturePlan.js:837-846), which the hub hides.
+    [Fact]
+    public void The_furniture_plan_button_shows_in_the_hubs_title_and_still_opens_the_plan()
+    {
+        var page = BenchWithRecipes();
+
+        Assert.True(page.Truth("$('cc-title').contains(benchDoc().querySelector('.fpx-entry'))"));
+
+        page.Press("benchDoc().querySelector('.fpx-entry')");
+
+        Assert.Equal(1, page.Number("bench().planOpens"));
+    }
+
+    [Fact]
+    public void Drawing_the_hubs_columns_again_keeps_the_furniture_plan_button()
+    {
+        var page = BenchWithRecipes();
+
+        page.Run("$('cc-queue').remove()");
+        page.Show(View(TwoOrders, outlook: TwoOrdersOutlook));
+
+        Assert.Equal(1, page.Number("benchDoc().querySelectorAll('.fpx-entry').length"));
+        Assert.True(page.Truth("$('cc-title').contains(benchDoc().querySelector('.fpx-entry'))"));
+    }
+
+    [Fact]
+    public void A_hub_that_comes_off_puts_the_furniture_plan_button_back_where_the_game_had_it()
+    {
+        var page = BenchWithRecipes();
+
+        page.Run("benchDoc().createElement = function () { throw new Error('cannot draw'); }");
+        page.Show(View(TwoOrders, outlook: TwoOrdersOutlook));
+
+        Assert.True(page.Truth("benchDoc().querySelector('.fpx-entry').parentElement === benchDoc().querySelector('.notes-head')"));
+        Assert.True(page.Truth("benchDoc().querySelector('.fpx-entry').nextSibling === $('notes-search-btn')"));
     }
 
     // ---------------------------------------------------------------- when drawing fails

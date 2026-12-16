@@ -41,6 +41,7 @@
   // Each filter's label is the word under its key.
   var FILTERS = [
     { id: 'all', label: 'filterAll' },
+    { id: 'unlocked', label: 'filterUnlocked' },
     { id: 'now', label: 'filterNow' },
     { id: 'via', label: 'filterVia' },
     { id: 'short', label: 'filterShort' },
@@ -51,6 +52,7 @@
   // script loads and whenever the game's language changes.
   var ENGLISH = {
     filterAll: 'All',
+    filterUnlocked: 'Unlocked',
     filterNow: 'Can make',
     filterVia: 'Parts first',
     filterShort: 'Short',
@@ -437,6 +439,7 @@
     '.cc-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FFC83A;text-shadow:0 0 12px rgba(255,200,58,.35);flex:none}',
     '.cc-title::before{content:"";width:4px;height:17px;background:#FFC83A;box-shadow:0 0 8px rgba(255,200,58,.35);flex:none}',
     '.cc-title .cc-dim{margin-left:auto;letter-spacing:0;text-transform:none;text-shadow:none}',
+    '.cc-title .fpx-entry{font-weight:400;text-transform:none;text-shadow:none}',
     '.cc-grow{flex:1}',
     '.cc-dim{color:#a89a82;font-size:12px;font-weight:400}',
     '.cc-search{display:flex;align-items:center;gap:8px;background:rgba(20,14,8,.5);border:1px solid rgba(220,188,120,.20);border-radius:4px;padding:0 12px;height:36px;margin-top:10px;flex:none}',
@@ -881,9 +884,9 @@
     return mats.length > 0 && mats.every(function (m) { return (m.have || 0) >= (m.need || 0); });
   }
 
-  // The page's own grouping: categories 1 to 7, anything else in 0 ("other").
+  // Grouped as the page groups them (noteCatOf): categories 1 to 8, anything else in 0 ("other").
   function groupOf(r) {
-    return r.noteCategory >= 1 && r.noteCategory <= 7 ? r.noteCategory : 0;
+    return r.noteCategory >= 1 && r.noteCategory <= 8 ? r.noteCategory : 0;
   }
 
   // As the page's own search (matchRecipe): a hit on the name or a dye colour lists no materials, a hit on materials
@@ -908,6 +911,8 @@
 
   function inFilter(filter, entry) {
     if (filter === 'kept') return keptFor(entry.recipe.recipeKey) > 0;
+
+    if (filter === 'unlocked') return entry.kind !== 'locked';
 
     return filter === 'all' || filter === entry.kind;
   }
@@ -1017,8 +1022,17 @@
 
     ensureTabs(win);
 
-    if (doc.getElementById('cc-mid') && doc.getElementById('cc-queue')) return true;
+    if (!doc.getElementById('cc-mid') || !doc.getElementById('cc-queue')) buildColumns(win, panel);
 
+    takePlanButton(doc);
+
+    return true;
+  }
+
+  function buildColumns(win, panel) {
+    var doc = win.document;
+
+    returnPlanButton(doc);
     removeById(doc, 'cc-mid');
     removeById(doc, 'cc-queue');
     panel.classList.add('cc-hub');
@@ -1029,8 +1043,24 @@
 
     sizeColumn(win, mid, container);
     sizeColumn(win, queue, container);
+  }
 
-    return true;
+  // The game's furniture plan button (ToolTable_FurniturePlan.js) sits in the head of the recipe notes the hub hides,
+  // and it is the only way to open the plan, so it moves to the hub's title. The game keeps a reference to the
+  // button, so its label, count and click keep working wherever it is.
+  function takePlanButton(doc) {
+    var planButton = doc.querySelector('.fpx-entry');
+    var title = doc.getElementById('cc-title');
+
+    if (planButton && title && planButton.parentElement !== title) title.appendChild(planButton);
+  }
+
+  // Back before the notes' search button, where the game puts it, so it is never thrown away with the hub's column.
+  function returnPlanButton(doc) {
+    var planButton = doc.querySelector('.fpx-entry');
+    var head = doc.querySelector('.notes-head');
+
+    if (planButton && head && planButton.parentElement !== head) head.insertBefore(planButton, doc.getElementById('notes-search-btn'));
   }
 
   function removeById(doc, id) {
@@ -1239,6 +1269,7 @@
     var list = el(doc, 'div', 'cc-list cc-scroll');
 
     mid.id = 'cc-mid';
+    title.id = 'cc-title';
     count.id = 'cc-count';
     input.id = 'cc-search';
     filters.id = 'cc-filters';
@@ -2347,6 +2378,7 @@
 
     if (input && doc.activeElement === input) input.blur();
 
+    returnPlanButton(doc);
     HUB_ROOTS.forEach(function (id) { removeById(doc, id); });
     untab(doc, panel);
 

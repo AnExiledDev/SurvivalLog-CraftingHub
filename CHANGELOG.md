@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.7
+
+- Animal recipes now go in an Animals group in the recipe list, as they do in the game's list.
+- The game's furniture plan button now shows at the top of the recipe list. Before, the mod hid it.
+- New Unlocked filter, like the one the game added to its recipe list. It hides recipes you have not unlocked yet.
+- Made for Survival Log 1.2.24311.
+
 ## 0.10.6
 
 - Turning on KeepStocked with a workbench open now shows your targets right away.
