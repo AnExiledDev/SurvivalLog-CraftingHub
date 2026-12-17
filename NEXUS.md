@@ -1,5 +1,5 @@
 Name: Crafting Hub
-Summary: Workbenches use materials from every storage in your home and make the planks and parts a recipe needs first. Queue different recipes and craft them in one go. A wider workbench screen with search shows what you can make now, what you are short of and the stamina it costs. Keep stocked tops up the items you always want each time you open a workbench.
+Summary: Workbenches use materials from every storage in your home and make the planks and parts a recipe needs first. Queue different recipes and craft them in one go. A wider workbench screen with search shows what you can make now, what you are short of and the stamina it costs. Keep stocked tops up items you always want each time you open a workbench.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
