@@ -142,7 +142,7 @@ public class TextsTests
     [Fact]
     public void The_words_statement_carries_every_label_in_the_chosen_language()
     {
-        var script = PageWords.Script(isChinese: true);
+        var script = Texts.Words.Script(isChinese: true);
 
         Assert.StartsWith("window.__craftinghubWords={", script);
         Assert.All(Texts.Page, word => Assert.Contains(JsText.Literal(word.Key) + ":" + JsText.Literal(word.Phrase.Zh), script));

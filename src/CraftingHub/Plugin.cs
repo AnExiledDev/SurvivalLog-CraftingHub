@@ -20,12 +20,12 @@ namespace CraftingHub;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.craftinghub";
-    private const string Version = "0.10.7";
+    private const string Version = "0.10.8";
     private const string StackingGuid = "com.dev.survivallog.stacking";
 
     /// <summary>The oldest Exiled's Toolkit the mod loads with: its shared helpers, toasts, live settings and UI size all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.19.0";
+    private const string ToolkitVersion = ">=0.34.0";
 
     /// <summary>Past this the log file is moved to crafting-hub.log.1 and started again.</summary>
     private const long MaxLogBytes = 1024 * 1024;

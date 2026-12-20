@@ -1740,7 +1740,7 @@ public class PageScriptTests
     {
         var page = new PageScript();
 
-        page.Run(PageWords.Script(isChinese: true));
+        page.Run(Texts.Words.Script(isChinese: true));
         page.OpenBench();
         page.RecipeMsg(Recipes);
         page.Show(View());

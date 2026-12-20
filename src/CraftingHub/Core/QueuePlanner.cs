@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace CraftingHub.Core;
 
@@ -30,5 +31,5 @@ public static class QueuePlanner
     }
 
     public static string Missing(IReadOnlyDictionary<int, int> missing, Func<int, string> itemName, bool isChinese = false) =>
-        Texts.Join(isChinese, missing.OrderBy(pair => pair.Key).Select(pair => $"{itemName(pair.Key)} ×{pair.Value}"));
+        JoinTexts.List(isChinese, missing.OrderBy(pair => pair.Key).Select(pair => $"{itemName(pair.Key)} ×{pair.Value}"));
 }

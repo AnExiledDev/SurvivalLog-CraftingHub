@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace CraftingHub.Core;
 
@@ -27,5 +28,5 @@ public static class ChainMarks
 
     /// <summary>"Makes first: Plank ×2, Rope ×1" for every step but the target itself.</summary>
     public static string MakesFirst(IReadOnlyList<CraftStep> steps, bool isChinese = false) =>
-        Texts.MakesFirst.Say(isChinese, Texts.Join(isChinese, steps.Take(steps.Count - 1).Select(step => $"{step.Recipe.Name} ×{step.Crafts}")));
+        Texts.MakesFirst.Say(isChinese, JoinTexts.List(isChinese, steps.Take(steps.Count - 1).Select(step => $"{step.Recipe.Name} ×{step.Crafts}")));
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace CraftingHub.Core;
 
@@ -79,8 +80,8 @@ public static class TopUpPlanner
     {
         if (plan.Waiting.Length > 0) return Texts.KeepWaits.Say(isChinese, plan.Waiting);
 
-        var queued = Texts.Join(isChinese, plan.Orders.Select(order => $"{order.Recipe.Name} \u00d7{order.Crafts}"));
-        var shortOf = Texts.Join(isChinese, plan.Short);
+        var queued = JoinTexts.List(isChinese, plan.Orders.Select(order => $"{order.Recipe.Name} \u00d7{order.Crafts}"));
+        var shortOf = JoinTexts.List(isChinese, plan.Short);
 
         return (queued.Length, shortOf.Length) switch
         {

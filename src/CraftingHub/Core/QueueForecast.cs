@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace CraftingHub.Core;
 
@@ -116,7 +117,7 @@ public static class QueueForecast
 
             if (walk.Missing.Count > 0) return new OrderOutlook(order.Id, OrderState.Short, Texts.NoteShort.Say(_isChinese, Missing(walk.Missing)));
 
-            if (intermediates.Count > 0) return new OrderOutlook(order.Id, OrderState.MakesFirst, Texts.MakesFirst.Say(_isChinese, Texts.Join(_isChinese, intermediates.Select(step => $"{step.Name} x{step.Crafts}"))));
+            if (intermediates.Count > 0) return new OrderOutlook(order.Id, OrderState.MakesFirst, Texts.MakesFirst.Say(_isChinese, JoinTexts.List(_isChinese, intermediates.Select(step => $"{step.Name} x{step.Crafts}"))));
 
             return new OrderOutlook(order.Id, OrderState.Ready, Texts.Ready.Pick(_isChinese));
         }
@@ -158,7 +159,7 @@ public static class QueueForecast
         }
 
         private string Missing(IReadOnlyDictionary<int, int> missing) =>
-            Texts.Join(_isChinese, missing.OrderBy(pair => pair.Key).Select(pair => $"{_itemName(pair.Key)} x{pair.Value}"));
+            JoinTexts.List(_isChinese, missing.OrderBy(pair => pair.Key).Select(pair => $"{_itemName(pair.Key)} x{pair.Value}"));
 
         public static List<MadeOnTheWay> Merged(IEnumerable<CraftStep> steps)
         {

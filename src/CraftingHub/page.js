@@ -96,7 +96,7 @@
     craftMany: '{0} crafts',
     orderOne: '{0} order',
     orderMany: '{0} orders',
-    listSep: ', ',
+    orderSummary: '{0}, {1}',
     itemSep: ', ',
     workbench: 'Workbench',
     topUp: 'Top-up',
@@ -2193,7 +2193,7 @@
       return;
     }
 
-    bar.appendChild(el(doc, 'span', 'cc-dim', orders ? counted(orders, 'orderOne', 'orderMany') + say('listSep') + counted(crafts, 'craftOne', 'craftMany') : say('queueIsEmpty')));
+    bar.appendChild(el(doc, 'span', 'cc-dim', orders ? say('orderSummary', counted(orders, 'orderOne', 'orderMany'), counted(crafts, 'craftOne', 'craftMany')) : say('queueIsEmpty')));
     bar.appendChild(button(doc, 'cc-btn cc-clear', say('clear'), say('clearTip'), function () { post('clear'); }, !orders));
     bar.appendChild(button(doc, 'cc-go', say('craftQueue'), say('craftQueueTip'), function () { post('start'); }, !orders));
   }

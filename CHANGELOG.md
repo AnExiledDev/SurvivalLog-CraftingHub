@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.8
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.
+- Cleaned up how the mod keeps its text, so it can be translated. Nothing you see changes.
+
 ## 0.10.7
 
 - Animal recipes now go in an Animals group in the recipe list, as they do in the game's list.

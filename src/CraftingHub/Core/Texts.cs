@@ -134,7 +134,7 @@ public static class Texts
         ("craftMany", new("{0} crafts", "{0} 次制作")),
         ("orderOne", new("{0} order", "{0} 个订单")),
         ("orderMany", new("{0} orders", "{0} 个订单")),
-        ("listSep", new(", ", "，")),
+        ("orderSummary", new("{0}, {1}", "{0}，{1}")),
         ("itemSep", new(", ", "、")),
         ("workbench", new("Workbench", "工作台")),
         ("topUp", new("Top-up", "补充")),
@@ -166,10 +166,10 @@ public static class Texts
         ("dyeTip", new("{0}: takes {1} dye per craft, you have {2}", "{0}：每次制作用 {1} 份染料，你有 {2} 份")),
     };
 
-    public static IReadOnlyList<Phrase> All { get; } = Collect();
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__craftinghubWords", Page);
 
-    /// <summary>A list of names or amounts: "a, b" in English, "a、b" in Chinese.</summary>
-    public static string Join(bool isChinese, IEnumerable<string> entries) => string.Join(isChinese ? "、" : ", ", entries);
+    public static IReadOnlyList<Phrase> All { get; } = Collect();
 
     private static List<Phrase> Collect()
     {

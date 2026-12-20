@@ -24,7 +24,7 @@ internal sealed class WorkbenchPage
         // follows a language change in the game's settings.
         _page = new WebPage(typeof(WorkbenchPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
-            Words = PageWords.Script,
+            Words = Texts.Words.Script,
         };
     }
 
@@ -36,7 +36,7 @@ internal sealed class WorkbenchPage
     /// </summary>
     public void Install()
     {
-        if (_page.Install()) _page.Run(PageWords.Script(GameLanguage.IsChinese()));
+        if (_page.Install()) _page.Run(Texts.Words.Script(GameLanguage.IsChinese()));
     }
 
     /// <summary>The page loaded the script afresh, so its words go with the next call.</summary>
