@@ -25,6 +25,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\src\CraftingHub\page.js" LogicalName="CraftingHub.page.js" Link="page.js" />
     <EmbeddedResource Include="$(ToolkitSrc)\api.js" LogicalName="ExiledToolkit.api.js" Link="Toolkit\api.js" />
+    <EmbeddedResource Include="$(ToolkitSrc)\text.js" LogicalName="ExiledToolkit.text.js" Link="Toolkit\text.js" />
     <EmbeddedResource Include="FakePage.js" LogicalName="CraftingHub.Tests.FakePage.js" />
   </ItemGroup>
 

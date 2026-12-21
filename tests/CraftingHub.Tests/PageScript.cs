@@ -22,6 +22,9 @@ internal sealed class PageScript
     {
         _engine.Execute(Resource("CraftingHub.Tests.FakePage.js"));
 
+        // The plugin sends the Toolkit's text.js in front of page.js, so it is there whichever page API loads first.
+        _engine.Execute(Resource("ExiledToolkit.text.js"));
+
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
 
         _engine.Execute(Resource("CraftingHub.page.js"));

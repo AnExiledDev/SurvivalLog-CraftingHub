@@ -25,6 +25,7 @@ internal sealed class WorkbenchPage
         _page = new WebPage(typeof(WorkbenchPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
             Words = Texts.Words.Script,
+            ToolkitScripts = new[] { WebPage.Text },
         };
     }
 

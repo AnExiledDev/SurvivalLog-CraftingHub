@@ -50,7 +50,9 @@ public class TextsTests
     [Fact]
     public void Every_panel_label_has_one_key()
     {
-        Assert.Equal(Texts.Page.Count, Texts.Page.Select(word => word.Key).Distinct().Count());
+        var keys = Texts.Page.Select(word => word.Key).Concat(Texts.PageCounts.SelectMany(count => new[] { count.Name, count.Name + ".one" })).ToList();
+
+        Assert.Equal(keys.Count, keys.Distinct().Count());
     }
 
     [Fact]
@@ -116,10 +118,9 @@ public class TextsTests
     [Fact]
     public void The_page_asks_only_for_labels_the_plugin_sends()
     {
-        var keys = Texts.Page.Select(word => word.Key).ToHashSet();
+        var keys = Texts.Page.Select(word => word.Key).Concat(Texts.PageCounts.Select(count => count.Name)).ToHashSet();
         var script = PageScript();
         var asked = Regex.Matches(script, @"say\((?:[^'()]*\?\s*)?'(\w+)'(?:\s*:\s*'(\w+)')?").SelectMany(match => new[] { match.Groups[1], match.Groups[2] })
-            .Concat(Regex.Matches(script, @"counted\([^,]+, '(\w+)', '(\w+)'\)").SelectMany(match => new[] { match.Groups[1], match.Groups[2] }))
             .Concat(Regex.Matches(script, @"label: '(\w+)'").Select(match => match.Groups[1]))
             .Concat(Regex.Matches(Regex.Match(script, @"say\(\{ idle:[^}]*\}").Value, @": '(\w+)'").Select(match => match.Groups[1]))
             .Where(group => group.Success)
@@ -134,9 +135,16 @@ public class TextsTests
     public void The_pages_own_english_matches_what_the_plugin_sends_in_english()
     {
         var block = Regex.Match(PageScript(), @"var ENGLISH = \{\r?\n(.*?)\r?\n  \};", RegexOptions.Singleline).Groups[1].Value;
-        var english = Regex.Matches(block, @"^\s+(\w+): '((?:[^'\\]|\\.)*)',?\r?$", RegexOptions.Multiline).ToDictionary(match => match.Groups[1].Value, match => match.Groups[2].Value);
+        var english = Regex.Matches(block, @"^\s+'?([\w.]+)'?: '((?:[^'\\]|\\.)*)',?\r?$", RegexOptions.Multiline).ToDictionary(match => match.Groups[1].Value, match => match.Groups[2].Value);
+        var sent = Texts.Page.ToDictionary(word => word.Key, word => word.Phrase.En);
 
-        Assert.Equal(Texts.Page.ToDictionary(word => word.Key, word => word.Phrase.En), english);
+        foreach (var (name, counted) in Texts.PageCounts)
+        {
+            sent[name + ".one"] = counted.One.En;
+            sent[name] = counted.Many.En;
+        }
+
+        Assert.Equal(sent, english);
     }
 
     [Fact]
@@ -146,6 +154,8 @@ public class TextsTests
 
         Assert.StartsWith("window.__craftinghubWords={", script);
         Assert.All(Texts.Page, word => Assert.Contains(JsText.Literal(word.Key) + ":" + JsText.Literal(word.Phrase.Zh), script));
+        Assert.All(Texts.PageCounts, count => Assert.Contains(JsText.Literal(count.Name + ".one") + ":" + JsText.Literal(count.Counted.One.Zh), script));
+        Assert.All(Texts.PageCounts, count => Assert.Contains(JsText.Literal(count.Name) + ":" + JsText.Literal(count.Counted.Many.Zh), script));
     }
 
     // Runs an empty queue, so the runner words its "Queue finished" line.

@@ -92,15 +92,16 @@
     dragTip: 'Drag to change the order',
     ready: 'Ready',
     removeTip: 'Remove from the queue',
-    craftOne: '{0} craft',
-    craftMany: '{0} crafts',
-    orderOne: '{0} order',
-    orderMany: '{0} orders',
+    'craft.one': '{0} craft',
+    craft: '{0} crafts',
+    'craftMakes.one': '{0} craft, makes {1}',
+    craftMakes: '{0} crafts, makes {1}',
+    'order.one': '{0} order',
+    order: '{0} orders',
     orderSummary: '{0}, {1}',
     itemSep: ', ',
     workbench: 'Workbench',
     topUp: 'Top-up',
-    makes: ', makes {0}',
     noMaterials: 'No materials to show.',
     nothingQueued: 'Nothing queued.',
     shortN: 'short {0}',
@@ -793,13 +794,16 @@
   // say('shortN', 3) fills {0} with 3; a key the plugin's words lack falls back to English.
   function say(key) {
     var args = arguments;
-    var text = words()[key] || ENGLISH[key] || key;
+    var table = words();
+
+    // A count (PageCounts) takes the line for its number, which goes first.
+    if (table[key + '.one'] !== undefined && window.ExiledText) {
+      return window.ExiledText.countNamed.apply(null, [table, key, Number(args[1])].concat(Array.prototype.slice.call(args, 2)));
+    }
+
+    var text = table[key] || ENGLISH[key] || key;
 
     return text.replace(/\{(\d)\}/g, function (all, index) { return String(args[Number(index) + 1]); });
-  }
-
-  function counted(count, one, many) {
-    return say(count === 1 ? one : many, count);
   }
 
   // The plugin's lines use the multiplication sign; the page shows a plain x.
@@ -2049,7 +2053,7 @@
   function craftsLine(order) {
     var each = yieldOf(order.key);
 
-    return counted(order.crafts, 'craftOne', 'craftMany') + (each > 1 ? say('makes', order.crafts * each) : '');
+    return each > 1 ? say('craftMakes', order.crafts, order.crafts * each) : say('craft', order.crafts);
   }
 
   // The running order's bar follows the game's craft progress bar; the poll keeps it in step.
@@ -2193,7 +2197,7 @@
       return;
     }
 
-    bar.appendChild(el(doc, 'span', 'cc-dim', orders ? say('orderSummary', counted(orders, 'orderOne', 'orderMany'), counted(crafts, 'craftOne', 'craftMany')) : say('queueIsEmpty')));
+    bar.appendChild(el(doc, 'span', 'cc-dim', orders ? say('orderSummary', say('order', orders), say('craft', crafts)) : say('queueIsEmpty')));
     bar.appendChild(button(doc, 'cc-btn cc-clear', say('clear'), say('clearTip'), function () { post('clear'); }, !orders));
     bar.appendChild(button(doc, 'cc-go', say('craftQueue'), say('craftQueueTip'), function () { post('start'); }, !orders));
   }

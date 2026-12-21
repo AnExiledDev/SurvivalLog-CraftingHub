@@ -130,15 +130,10 @@ public static class Texts
         ("dragTip", new("Drag to change the order", "拖动可调整顺序")),
         ("ready", new("Ready", "就绪")),
         ("removeTip", new("Remove from the queue", "从队列移除")),
-        ("craftOne", new("{0} craft", "{0} 次制作")),
-        ("craftMany", new("{0} crafts", "{0} 次制作")),
-        ("orderOne", new("{0} order", "{0} 个订单")),
-        ("orderMany", new("{0} orders", "{0} 个订单")),
         ("orderSummary", new("{0}, {1}", "{0}，{1}")),
         ("itemSep", new(", ", "、")),
         ("workbench", new("Workbench", "工作台")),
         ("topUp", new("Top-up", "补充")),
-        ("makes", new(", makes {0}", "，产出 {0}")),
         ("noMaterials", new("No materials to show.", "没有要显示的材料。")),
         ("nothingQueued", new("Nothing queued.", "队列里没有东西。")),
         ("shortN", new("short {0}", "缺 {0}")),
@@ -166,8 +161,16 @@ public static class Texts
         ("dyeTip", new("{0}: takes {1} dye per craft, you have {2}", "{0}：每次制作用 {1} 份染料，你有 {2} 份")),
     };
 
+    /// <summary>The panel's counts, sent as "name.one" and "name". {0} is the count.</summary>
+    public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
+    {
+        ("craft", new(new("{0} craft", "{0} 次制作"), new("{0} crafts", "{0} 次制作"))),
+        ("craftMakes", new(new("{0} craft, makes {1}", "{0} 次制作，产出 {1}"), new("{0} crafts, makes {1}", "{0} 次制作，产出 {1}"))),
+        ("order", new(new("{0} order", "{0} 个订单"), new("{0} orders", "{0} 个订单"))),
+    };
+
     /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
-    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__craftinghubWords", Page);
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__craftinghubWords", Page, PageCounts);
 
     public static IReadOnlyList<Phrase> All { get; } = Collect();
 
@@ -176,6 +179,12 @@ public static class Texts
         var all = typeof(Texts).GetFields().Where(field => field.FieldType == typeof(Phrase)).Select(field => (Phrase)field.GetValue(null)!).ToList();
 
         foreach (var (_, phrase) in Page) all.Add(phrase);
+
+        foreach (var (_, counted) in PageCounts)
+        {
+            all.Add(counted.One);
+            all.Add(counted.Many);
+        }
 
         return all;
     }

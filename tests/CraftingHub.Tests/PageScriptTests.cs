@@ -617,6 +617,27 @@ public class PageScriptTests
     }
 
     [Fact]
+    public void One_order_of_one_craft_reads_as_one()
+    {
+        var page = BenchWithRecipes();
+
+        page.Show(View(new[] { new QueueEntry("plank", "Plank", 1, Id: 2) }));
+
+        Assert.Equal("1 craft", page.Text("queueRow(0).querySelector('.cc-qsub').textContent"));
+        Assert.Equal("1 order, 1 craft", page.Text("$('cc-actions').querySelector('.cc-dim').textContent"));
+    }
+
+    [Fact]
+    public void One_craft_of_a_recipe_that_makes_several_reads_as_one_craft()
+    {
+        var page = BenchWithRecipes();
+
+        page.Show(View(new[] { new QueueEntry("plank", "Plank", 1, Id: 2) }, yields: new Dictionary<string, int> { ["plank"] = 2 }));
+
+        Assert.Equal("1 craft, makes 2", page.Text("queueRow(0).querySelector('.cc-qsub').textContent"));
+    }
+
+    [Fact]
     public void A_top_up_order_says_so_beside_its_crafts_where_a_long_name_cannot_cut_it_off()
     {
         var page = BenchWithRecipes();
