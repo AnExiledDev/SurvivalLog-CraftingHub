@@ -1716,6 +1716,17 @@ public class PageScriptTests
         Assert.Equal("none", page.Text("$('cc-totals').style.display"));
     }
 
+    /// <summary>The name and the missing count are one line, so a language can order them as it needs.</summary>
+    [Fact]
+    public void A_short_material_reads_as_one_line_in_chinese()
+    {
+        var page = BenchWithRecipes(isChinese: true);
+
+        page.Show(View(TwoOrders, outlook: TwoOrdersOutlook));
+
+        Assert.Equal("Fibre\u7f3a 2", page.Text("$('cc-shorts').textContent"));
+    }
+
     [Fact]
     public void With_nothing_queued_the_materials_say_so_rather_than_fold_away()
     {
@@ -2064,9 +2075,11 @@ public class PageScriptTests
         return page;
     }
 
-    private static PageScript BenchWithRecipes()
+    private static PageScript BenchWithRecipes(bool isChinese = false)
     {
         var page = new PageScript();
+
+        if (isChinese) page.Run(Texts.Words.Script(isChinese: true));
 
         page.OpenBench();
         page.RecipeMsg(Recipes);

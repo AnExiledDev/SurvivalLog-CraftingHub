@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.10
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- In Chinese, a short material in the folded materials list no longer has a space between its name and the missing count.
+
 ## 0.10.9
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.

@@ -105,6 +105,7 @@
     noMaterials: 'No materials to show.',
     nothingQueued: 'Nothing queued.',
     shortN: 'short {0}',
+    shortItem: '{0} short {1}',
     enough: 'ok',
     craftingNow: 'Crafting...',
     stop: 'Stop',
@@ -2136,7 +2137,7 @@
     setText(doc.getElementById('cc-matarrow'), isOpen ? GLYPH.open : GLYPH.closed);
 
     if (totals.length) {
-      summary = (short.length ? say('shortCount', short.length) : say('allCovered')) + ' ' + String.fromCharCode(0xb7) + ' ' + (isOpen ? say('materialsAside') : say('showAll', totals.length));
+      summary = (short.length ? say('shortCount', short.length) : say('allCovered')) + ' ' + String.fromCharCode(0xb7) + ' ' + (isOpen ? say('materialsAside') : say('showAll', totals.length)); // text-rules: a middle dot reads fine in Chinese too
     }
 
     setText(doc.getElementById('cc-matsum'), summary);
@@ -2147,7 +2148,7 @@
         var item = el(doc, 'span', 'cc-short');
 
         item.appendChild(picture(doc, icons.byName[total.name]));
-        item.appendChild(el(doc, 'span', null, total.name + ' ' + say('shortN', total.short)));
+        item.appendChild(el(doc, 'span', null, say('shortItem', total.name, total.short)));
         shorts.appendChild(item);
       });
     }

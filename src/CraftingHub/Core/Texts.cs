@@ -137,6 +137,7 @@ public static class Texts
         ("noMaterials", new("No materials to show.", "没有要显示的材料。")),
         ("nothingQueued", new("Nothing queued.", "队列里没有东西。")),
         ("shortN", new("short {0}", "缺 {0}")),
+        ("shortItem", new("{0} short {1}", "{0}缺 {1}")),
         ("enough", new("ok", "足够")),
         ("craftingNow", new("Crafting...", "制作中…")),
         ("stop", new("Stop", "停止")),
