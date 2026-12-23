@@ -28,7 +28,7 @@ A workbench normally only uses its linked storages and makes one recipe at a tim
 [*][b]Materials and stamina for the whole queue,[/b] with a warning before an order comes up short.[/*]
 [*][b]Keep stocked:[/b] keep 20 bandages at home, and each time you open a workbench it queues what's missing.[/*]
 [*][b]Real crafts:[/b] every craft goes through the same workbench buttons you'd press, so the game's checks and timings apply.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -62,7 +62,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\crafting-hub.log.
 [*][b]整个队列所需的材料和精力，[/b]开始之前会提示哪个订单会缺材料。[/*]
 [*][b]保持库存：[/b]比如家里保持 20 个绷带，每次打开工作台都会把缺的部分加入队列。[/*]
 [*][b]真实制作：[/b]每次制作都通过你自己也会点的工作台按钮，游戏平常的检查和时间都照常生效。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.46.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

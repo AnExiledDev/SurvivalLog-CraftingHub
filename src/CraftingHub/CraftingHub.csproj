@@ -35,6 +35,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="page.js" LogicalName="CraftingHub.page.js" />
+    <EmbeddedResource Include="translations\*.json" LogicalName="CraftingHub.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->

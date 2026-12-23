@@ -1,0 +1,763 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "CraftingHub.Texts.Source": {
+      "en": "Crafting Hub",
+      "zh": "制作中心",
+      "text": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Closed": {
+      "en": "The workbench was closed, so the queue stopped. Press Craft queue to carry on.",
+      "zh": "工作台已关闭，队列已停止。点「制作队列」继续。",
+      "text": "작업대가 닫혀 대기열을 멈췄습니다. 계속하려면 '대기열 제작'을 누르세요."
+    },
+    "CraftingHub.Texts.Paused": {
+      "en": "The workbench was closed. The queue carries on when you open it again.",
+      "zh": "工作台已关闭。再次打开它时，队列会继续。",
+      "text": "작업대가 닫혔습니다. 다시 열면 대기열이 이어집니다."
+    },
+    "CraftingHub.Texts.PausedAnyBench": {
+      "en": "The workbench was closed. The queue carries on when you open any workbench.",
+      "zh": "工作台已关闭。打开任意工作台时，队列会继续。",
+      "text": "작업대가 닫혔습니다. 아무 작업대나 열면 대기열이 이어집니다."
+    },
+    "CraftingHub.Texts.Resumed": {
+      "en": "The workbench is open again. Carrying on with the queue.",
+      "zh": "工作台已重新打开，继续制作队列。",
+      "text": "작업대가 다시 열렸습니다. 대기열을 이어갑니다."
+    },
+    "CraftingHub.Texts.ResumedAnyBench": {
+      "en": "A workbench is open. Carrying on with the queue here.",
+      "zh": "已打开工作台，在这里继续制作队列。",
+      "text": "작업대가 열렸습니다. 여기서 대기열을 이어갑니다."
+    },
+    "CraftingHub.Texts.Elsewhere": {
+      "en": "The queue carries on at the workbench it was running on. To run it here, press Stop, then Craft queue.",
+      "zh": "队列会在原来的工作台继续。想在这里制作，先点「停止」，再点「制作队列」。",
+      "text": "대기열은 원래 돌던 작업대에서 이어집니다. 여기서 돌리려면 '중지'를 누른 다음 '대기열 제작'을 누르세요."
+    },
+    "CraftingHub.Texts.StaleBatch": {
+      "en": "The workbench shows a batch in progress, but nothing is being made. Moving on to the next craft.",
+      "zh": "工作台显示有一批正在制作，但实际没有在做。继续下一次制作。",
+      "text": "작업대에는 제작 중이라고 나오지만 실제로는 아무것도 만들고 있지 않습니다. 다음 제작으로 넘어갑니다."
+    },
+    "CraftingHub.Texts.Busy": {
+      "en": "Waiting for the workbench. It has shown a craft in progress for a while with no change.",
+      "zh": "正在等待工作台。它显示制作中已经有一段时间了，没有变化。",
+      "text": "작업대를 기다리는 중입니다. 한동안 변화 없이 제작 중으로 나옵니다."
+    },
+    "CraftingHub.Texts.StuckPaused": {
+      "en": "The workbench got stuck after the last craft. Close it and open it again to carry on with the queue.",
+      "zh": "上一次制作后工作台卡住了。关掉再打开，队列就会继续。",
+      "text": "마지막 제작 뒤 작업대가 멈췄습니다. 닫았다가 다시 열면 대기열이 이어집니다."
+    },
+    "CraftingHub.Texts.StuckStopped": {
+      "en": "The workbench got stuck after the last craft. Close it and open it again, then press Craft queue.",
+      "zh": "上一次制作后工作台卡住了。关掉再打开，然后点「制作队列」。",
+      "text": "마지막 제작 뒤 작업대가 멈췄습니다. 닫았다가 다시 연 다음 '대기열 제작'을 누르세요."
+    },
+    "CraftingHub.Texts.QueueFinished": {
+      "en": "Queue finished",
+      "zh": "队列已完成",
+      "text": "대기열 완료"
+    },
+    "CraftingHub.Texts.TooManyIntermediates": {
+      "en": "Stopped after {0} intermediate crafts without finishing the recipe they were for",
+      "zh": "已制作 {0} 次中间材料，仍没有做出要做的配方，已停止",
+      "text": "중간 재료를 {0}번 만들었지만 원래 레시피를 끝내지 못해 멈췄습니다"
+    },
+    "CraftingHub.Texts.NothingToCraft": {
+      "en": "Nothing to craft",
+      "zh": "没有可制作的东西",
+      "text": "제작할 것이 없음"
+    },
+    "CraftingHub.Texts.LockedBecause": {
+      "en": "{0} is locked: {1}",
+      "zh": "{0}已锁定：{1}",
+      "text": "{0} 잠김: {1}"
+    },
+    "CraftingHub.Texts.Locked": {
+      "en": "{0} is locked",
+      "zh": "{0}已锁定",
+      "text": "{0} 잠김"
+    },
+    "CraftingHub.Texts.OutOfStaminaCost": {
+      "en": "Out of stamina: {0} needs {1} per craft, you have {2}",
+      "zh": "精力不足：{0}每次制作需要 {1}，你现在有 {2}",
+      "text": "스태미나 부족: {0}은(는) 한 번에 {1} 필요, 현재 {2}"
+    },
+    "CraftingHub.Texts.OutOfStamina": {
+      "en": "Out of stamina: not enough to craft {0} once",
+      "zh": "精力不足：不够制作一次{0}",
+      "text": "스태미나 부족: {0}을(를) 한 번도 만들 수 없음"
+    },
+    "CraftingHub.Texts.NotLaidOut": {
+      "en": "The game did not lay out the materials for {0}",
+      "zh": "游戏没有摆好{0}的材料",
+      "text": "게임이 {0}의 재료를 올려놓지 않았습니다"
+    },
+    "CraftingHub.Texts.NoCraftAllowed": {
+      "en": "The materials for {0} are laid out, but the game won't craft it",
+      "zh": "{0}的材料已摆好，但游戏不让制作",
+      "text": "{0}의 재료는 올려놓았지만 게임이 제작하지 못하게 합니다"
+    },
+    "CraftingHub.Texts.TooMuchOnBench": {
+      "en": "The workbench has more than one craft's worth of materials for {0}. The game only crafts from exactly one craft's worth, so take the extra off the workbench.",
+      "zh": "工作台上{0}的材料超过一次制作的量。游戏只用正好一次的量制作，请把多余的从工作台上拿走。",
+      "text": "작업대에 {0} 한 번분보다 많은 재료가 있습니다. 게임은 정확히 한 번분만 있을 때 제작하니, 남는 것을 작업대에서 치우세요."
+    },
+    "CraftingHub.Texts.DidNotStart": {
+      "en": "The craft of {0} did not start",
+      "zh": "{0}的制作没有开始",
+      "text": "{0} 제작이 시작되지 않았습니다"
+    },
+    "CraftingHub.Texts.ResultStuck": {
+      "en": "The result screen did not close",
+      "zh": "结果界面没有关闭",
+      "text": "결과 화면이 닫히지 않았습니다"
+    },
+    "CraftingHub.Texts.NothingMadeTwice": {
+      "en": "The game made nothing from {0} twice in a row. Press Craft queue to try again.",
+      "zh": "游戏连续两次没有做出{0}。点「制作队列」重试。",
+      "text": "{0} 제작에서 두 번 연속 아무것도 나오지 않았습니다. 다시 하려면 '대기열 제작'을 누르세요."
+    },
+    "CraftingHub.Texts.NothingMadeOnce": {
+      "en": "The game made nothing from the last {0} craft. Trying again.",
+      "zh": "刚才的{0}制作没有做出东西，正在重试。",
+      "text": "마지막 {0} 제작에서 아무것도 나오지 않았습니다. 다시 시도합니다."
+    },
+    "CraftingHub.Texts.NotListed": {
+      "en": "{0} is not in your recipe list yet",
+      "zh": "{0}还不在你的配方列表里",
+      "text": "{0}은(는) 아직 레시피 목록에 없습니다"
+    },
+    "CraftingHub.Texts.NotUnlocked": {
+      "en": "{0} is not unlocked yet",
+      "zh": "{0}还没有解锁",
+      "text": "{0}은(는) 아직 잠겨 있습니다"
+    },
+    "CraftingHub.Texts.CannotMake": {
+      "en": "Can't make {0} ×{1}: short of {2}",
+      "zh": "无法制作{0} ×{1}：缺少{2}",
+      "text": "{0} ×{1} 제작 불가: {2} 부족"
+    },
+    "CraftingHub.Texts.NoPlan": {
+      "en": "Can't work out how to make {0}",
+      "zh": "无法安排{0}的制作",
+      "text": "{0}을(를) 만들 방법을 찾지 못했습니다"
+    },
+    "CraftingHub.Texts.CouldNotReadBench": {
+      "en": "Could not read the workbench",
+      "zh": "无法读取工作台",
+      "text": "작업대를 읽을 수 없습니다"
+    },
+    "CraftingHub.Texts.HeadsUpShort": {
+      "en": "Heads up: {0} is short of {1}. The queue will stop there.",
+      "zh": "注意：{0}缺少{1}。队列会在这里停下。",
+      "text": "주의: {0}에 {1}이(가) 부족합니다. 대기열이 거기서 멈춥니다."
+    },
+    "CraftingHub.Texts.HeadsUpLocked": {
+      "en": "Heads up: {0} is not unlocked yet. The queue will stop there.",
+      "zh": "注意：{0}还没有解锁。队列会在这里停下。",
+      "text": "주의: {0}은(는) 아직 잠겨 있습니다. 대기열이 거기서 멈춥니다."
+    },
+    "CraftingHub.Texts.HeadsUpNotListed": {
+      "en": "Heads up: {0} is not in your recipe list yet. The queue will stop there.",
+      "zh": "注意：{0}还不在你的配方列表里。队列会在这里停下。",
+      "text": "주의: {0}은(는) 아직 레시피 목록에 없습니다. 대기열이 거기서 멈춥니다."
+    },
+    "CraftingHub.Texts.NoteNotListed": {
+      "en": "Not in your recipe list yet",
+      "zh": "还不在你的配方列表里",
+      "text": "아직 레시피 목록에 없음"
+    },
+    "CraftingHub.Texts.NoteLocked": {
+      "en": "Not unlocked yet",
+      "zh": "还没有解锁",
+      "text": "아직 잠겨 있음"
+    },
+    "CraftingHub.Texts.NoteShort": {
+      "en": "Short: {0}",
+      "zh": "缺少：{0}",
+      "text": "부족: {0}"
+    },
+    "CraftingHub.Texts.MakesFirst": {
+      "en": "Makes first: {0}",
+      "zh": "先制作：{0}",
+      "text": "먼저 만듦: {0}"
+    },
+    "CraftingHub.Texts.Ready": {
+      "en": "Ready",
+      "zh": "就绪",
+      "text": "준비됨"
+    },
+    "CraftingHub.Texts.WaitsCannotMake": {
+      "en": "the queue holds {0}, which this workbench cannot make",
+      "zh": "队列里有{0}，这个工作台做不了",
+      "text": "대기열에 이 작업대로 만들 수 없는 {0}이(가) 있습니다"
+    },
+    "CraftingHub.Texts.WaitsLocked": {
+      "en": "the queue holds {0}, which is not unlocked yet",
+      "zh": "队列里有{0}，它还没有解锁",
+      "text": "대기열에 아직 잠긴 {0}이(가) 있습니다"
+    },
+    "CraftingHub.Texts.KeepWaits": {
+      "en": "Keep stocked is waiting: {0}",
+      "zh": "保持库存暂缓：{0}",
+      "text": "재고 유지 대기 중: {0}"
+    },
+    "CraftingHub.Texts.KeepQueued": {
+      "en": "Keep stocked: queued {0}",
+      "zh": "保持库存：已加入队列 {0}",
+      "text": "재고 유지: 대기열에 {0} 추가"
+    },
+    "CraftingHub.Texts.KeepShort": {
+      "en": "Keep stocked: not enough materials for {0}",
+      "zh": "保持库存：材料不够制作{0}",
+      "text": "재고 유지: {0} 재료 부족"
+    },
+    "CraftingHub.Texts.KeepQueuedAndShort": {
+      "en": "Keep stocked: queued {0}. Not enough materials for {1}.",
+      "zh": "保持库存：已加入队列 {0}。材料不够制作{1}。",
+      "text": "재고 유지: 대기열에 {0} 추가. {1} 재료 부족."
+    },
+    "CraftingHub.Texts.Keeping": {
+      "en": "Keeping {0} {1} in stock",
+      "zh": "保持{1}库存 {0} 个",
+      "text": "{1} 재고를 {0}개로 유지합니다"
+    },
+    "CraftingHub.Texts.NoLongerKeeping": {
+      "en": "No longer keeping {0} in stock",
+      "zh": "不再保持{0}的库存",
+      "text": "{0} 재고를 더 이상 유지하지 않습니다"
+    },
+    "CraftingHub.Texts.NoSaveLoaded": {
+      "en": "No save is loaded, so this can't be kept in stock",
+      "zh": "没有载入存档，所以无法保持这个物品的库存",
+      "text": "세이브를 불러오지 않아 재고를 유지할 수 없습니다"
+    },
+    "CraftingHub.Texts.TargetsUnreadable": {
+      "en": "The keep stocked file could not be read, so nothing was changed (see the log)",
+      "zh": "无法读取保持库存文件，所以没有做任何修改（详见日志）",
+      "text": "재고 유지 파일을 읽을 수 없어 아무것도 바꾸지 않았습니다(로그 참고)"
+    },
+    "CraftingHub.Texts.NotSaved": {
+      "en": "{0} (could not save it to the keep stocked file, see the log)",
+      "zh": "{0}（无法保存到保持库存文件，详见日志）",
+      "text": "{0}(재고 유지 파일에 저장하지 못했습니다. 로그 참고)"
+    },
+    "CraftingHub.Texts.TargetsFileUnreadable": {
+      "en": "The keep stocked file could not be read (see the log)",
+      "zh": "无法读取保持库存文件（详见日志）",
+      "text": "재고 유지 파일을 읽을 수 없습니다(로그 참고)"
+    },
+    "CraftingHub.Texts.NotListedRecipe": {
+      "en": "That recipe is not in your recipe list yet",
+      "zh": "这个配方还不在你的配方列表里",
+      "text": "그 레시피는 아직 레시피 목록에 없습니다"
+    },
+    "CraftingHub.Texts.RepeatedErrors": {
+      "en": "The craft queue stopped after repeated errors. Details are in BepInEx/crafting-hub.log",
+      "zh": "制作队列多次出错后已停止。详情见 BepInEx/crafting-hub.log",
+      "text": "오류가 반복되어 제작 대기열을 멈췄습니다. 자세한 내용은 BepInEx/crafting-hub.log에 있습니다"
+    },
+    "CraftingHub.Texts.Queued": {
+      "en": "Queued {0} ×{1}",
+      "zh": "已加入队列：{0} ×{1}",
+      "text": "대기열에 추가: {0} ×{1}"
+    },
+    "CraftingHub.Texts.QueueEmpty": {
+      "en": "The queue is empty",
+      "zh": "队列是空的",
+      "text": "대기열이 비어 있습니다"
+    },
+    "CraftingHub.Texts.Running": {
+      "en": "Running the queue",
+      "zh": "正在运行队列",
+      "text": "대기열 실행 중"
+    },
+    "CraftingHub.Texts.RefusedHere": {
+      "en": "The queue is paused and carries on here in a moment. To craft this now, press Stop first.",
+      "zh": "队列已暂停，稍后会在这里继续。想现在制作这个，请先点「停止」。",
+      "text": "대기열이 일시정지되어 있으며 곧 여기서 이어집니다. 이것을 지금 만들려면 먼저 '중지'를 누르세요."
+    },
+    "CraftingHub.Texts.RefusedElsewhere": {
+      "en": "The queue is paused and carries on at the workbench it was running on. To craft this now, press Stop first.",
+      "zh": "队列已暂停，会在原来的工作台继续。想现在制作这个，请先点「停止」。",
+      "text": "대기열이 일시정지되어 있으며 원래 돌던 작업대에서 이어집니다. 이것을 지금 만들려면 먼저 '중지'를 누르세요."
+    },
+    "CraftingHub.Texts.MakingNext": {
+      "en": "Making {0} x{1} next, once the craft in progress is done",
+      "zh": "当前制作完成后，接着制作{0} x{1}",
+      "text": "지금 제작이 끝나면 다음으로 {0} x{1} 제작"
+    },
+    "CraftingHub.Texts.MakingNow": {
+      "en": "Making {0} ×{1} with its intermediates",
+      "zh": "正在制作{0} ×{1}，包括它的中间材料",
+      "text": "{0} ×{1} 제작 중, 중간 재료 포함"
+    },
+    "CraftingHub.Texts.OrderRemoved": {
+      "en": "Stopped because the order being crafted was removed",
+      "zh": "正在制作的订单被移除了，已停止",
+      "text": "제작 중이던 주문이 삭제되어 멈췄습니다"
+    },
+    "CraftingHub.Texts.Crafting": {
+      "en": "Crafting {0} ×{1}{2}",
+      "zh": "正在制作{0} ×{1}{2}",
+      "text": "{0} ×{1}{2} 제작 중"
+    },
+    "CraftingHub.Texts.ForOrder": {
+      "en": " for {0}",
+      "zh": "（为{0}）",
+      "text": " ({0}용)"
+    },
+    "CraftingHub.Texts.Stopped": {
+      "en": "Stopped",
+      "zh": "已停止",
+      "text": "멈춤"
+    },
+    "CraftingHub.Texts.QueueCleared": {
+      "en": "Queue cleared",
+      "zh": "队列已清空",
+      "text": "대기열을 비웠습니다"
+    },
+    "CraftingHub.Texts.AnotherSave": {
+      "en": "Another save was loaded",
+      "zh": "载入了另一个存档",
+      "text": "다른 세이브를 불러왔습니다"
+    },
+    "CraftingHub.Texts.Page.filterAll": {
+      "en": "All",
+      "zh": "全部",
+      "text": "전체"
+    },
+    "CraftingHub.Texts.Page.filterUnlocked": {
+      "en": "Unlocked",
+      "zh": "已解锁",
+      "text": "해금됨"
+    },
+    "CraftingHub.Texts.Page.filterNow": {
+      "en": "Can make",
+      "zh": "能做",
+      "text": "제작 가능"
+    },
+    "CraftingHub.Texts.Page.filterVia": {
+      "en": "Parts first",
+      "zh": "先做材料",
+      "text": "재료 먼저"
+    },
+    "CraftingHub.Texts.Page.filterShort": {
+      "en": "Short",
+      "zh": "材料不足",
+      "text": "부족"
+    },
+    "CraftingHub.Texts.Page.filterKept": {
+      "en": "Kept",
+      "zh": "保持中",
+      "text": "유지 중"
+    },
+    "CraftingHub.Texts.Page.oneLess": {
+      "en": "One less",
+      "zh": "少一个",
+      "text": "하나 줄이기"
+    },
+    "CraftingHub.Texts.Page.oneMore": {
+      "en": "One more",
+      "zh": "多一个",
+      "text": "하나 늘리기"
+    },
+    "CraftingHub.Texts.Page.locked": {
+      "en": "Locked",
+      "zh": "已锁定",
+      "text": "잠김"
+    },
+    "CraftingHub.Texts.Page.canMakeNow": {
+      "en": "Can make now",
+      "zh": "现在能做",
+      "text": "지금 제작 가능"
+    },
+    "CraftingHub.Texts.Page.cannotMake": {
+      "en": "Cannot make now",
+      "zh": "现在做不了",
+      "text": "지금 제작 불가"
+    },
+    "CraftingHub.Texts.Page.clearSearch": {
+      "en": "Clear the search",
+      "zh": "清空搜索",
+      "text": "검색 지우기"
+    },
+    "CraftingHub.Texts.Page.search": {
+      "en": "Search recipes or materials",
+      "zh": "搜索配方或材料",
+      "text": "레시피나 재료 검색"
+    },
+    "CraftingHub.Texts.Page.recipes": {
+      "en": "Recipes",
+      "zh": "配方",
+      "text": "레시피"
+    },
+    "CraftingHub.Texts.Page.outOfStamina": {
+      "en": "Stamina too low to craft. Rest, then press \"Craft queue\" to carry on.",
+      "zh": "精力不足，无法制作。休息后按「制作队列」继续。",
+      "text": "스태미나가 부족해 제작할 수 없습니다. 쉰 다음 '대기열 제작'을 누르면 이어집니다."
+    },
+    "CraftingHub.Texts.Page.keepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "재고 유지"
+    },
+    "CraftingHub.Texts.Page.keepInStockAside": {
+      "en": "topped up when you open a workbench",
+      "zh": "打开工作台时补充",
+      "text": "작업대를 열 때 채움"
+    },
+    "CraftingHub.Texts.Page.craftQueue": {
+      "en": "Craft queue",
+      "zh": "制作队列",
+      "text": "대기열 제작"
+    },
+    "CraftingHub.Texts.Page.materials": {
+      "en": "Materials",
+      "zh": "材料",
+      "text": "재료"
+    },
+    "CraftingHub.Texts.Page.materialsAside": {
+      "en": "need / you have",
+      "zh": "需要 / 拥有",
+      "text": "필요 / 보유"
+    },
+    "CraftingHub.Texts.Page.countOf": {
+      "en": "{0} of {1}",
+      "zh": "{0} / {1}",
+      "text": "{1} 중 {0}"
+    },
+    "CraftingHub.Texts.Page.noMatch": {
+      "en": "No recipes match \"{0}\".",
+      "zh": "没有符合「{0}」的配方。",
+      "text": "'{0}'에 맞는 레시피가 없습니다."
+    },
+    "CraftingHub.Texts.Page.noRecipes": {
+      "en": "No recipes match this filter.",
+      "zh": "没有符合这个筛选的配方。",
+      "text": "이 필터에 맞는 레시피가 없습니다."
+    },
+    "CraftingHub.Texts.Page.allGroups": {
+      "en": "All groups",
+      "zh": "全部分组",
+      "text": "모든 그룹"
+    },
+    "CraftingHub.Texts.Page.canMakeCount": {
+      "en": "{0} / {1} can make",
+      "zh": "{0} / {1} 可制作",
+      "text": "{1}개 중 {0}개 제작 가능"
+    },
+    "CraftingHub.Texts.Page.staminaCost": {
+      "en": "{0} stamina",
+      "zh": "精力 {0}",
+      "text": "스태미나 {0}"
+    },
+    "CraftingHub.Texts.Page.add": {
+      "en": "Add",
+      "zh": "添加",
+      "text": "추가"
+    },
+    "CraftingHub.Texts.Page.addTip": {
+      "en": "Add this many crafts to the queue",
+      "zh": "把这么多次制作加入队列",
+      "text": "이 횟수만큼 제작을 대기열에 추가"
+    },
+    "CraftingHub.Texts.Page.keepTip": {
+      "en": "Keep {0} of this in your home. Opening any workbench queues the crafts to top it back up.",
+      "zh": "在家里保持 {0} 个。打开任意工作台时，会把补回数量所需的制作加入队列。",
+      "text": "집에 이것을 {0}개 유지합니다. 아무 작업대나 열면 모자란 만큼 제작이 대기열에 들어갑니다."
+    },
+    "CraftingHub.Texts.Page.keepStopTip": {
+      "en": "Stop keeping this in stock",
+      "zh": "不再保持这个的库存",
+      "text": "이것의 재고 유지 중단"
+    },
+    "CraftingHub.Texts.Page.queueEmptyHint": {
+      "en": "The queue is empty. Use Add on any recipe.",
+      "zh": "队列是空的。在任意配方上点「添加」。",
+      "text": "대기열이 비어 있습니다. 아무 레시피에서나 '추가'를 누르세요."
+    },
+    "CraftingHub.Texts.Page.idle": {
+      "en": "Idle",
+      "zh": "空闲",
+      "text": "대기"
+    },
+    "CraftingHub.Texts.Page.crafting": {
+      "en": "Crafting",
+      "zh": "制作中",
+      "text": "제작"
+    },
+    "CraftingHub.Texts.Page.paused": {
+      "en": "Paused",
+      "zh": "已暂停",
+      "text": "일시정지"
+    },
+    "CraftingHub.Texts.Page.stamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "스태미나"
+    },
+    "CraftingHub.Texts.Page.staminaHave": {
+      "en": "Stamina {0}",
+      "zh": "精力 {0}",
+      "text": "스태미나 {0}"
+    },
+    "CraftingHub.Texts.Page.staminaOut": {
+      "en": "{0} (out)",
+      "zh": "{0}（不足）",
+      "text": "{0} (부족)"
+    },
+    "CraftingHub.Texts.Page.dragTip": {
+      "en": "Drag to change the order",
+      "zh": "拖动可调整顺序",
+      "text": "끌어서 순서 바꾸기"
+    },
+    "CraftingHub.Texts.Page.removeTip": {
+      "en": "Remove from the queue",
+      "zh": "从队列移除",
+      "text": "대기열에서 삭제"
+    },
+    "CraftingHub.Texts.Page.orderSummary": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "CraftingHub.Texts.Page.itemSep": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "CraftingHub.Texts.Page.workbench": {
+      "en": "Workbench",
+      "zh": "工作台",
+      "text": "작업대"
+    },
+    "CraftingHub.Texts.Page.topUp": {
+      "en": "Top-up",
+      "zh": "补充",
+      "text": "재고 채우기"
+    },
+    "CraftingHub.Texts.Page.noMaterials": {
+      "en": "No materials to show.",
+      "zh": "没有要显示的材料。",
+      "text": "표시할 재료가 없습니다."
+    },
+    "CraftingHub.Texts.Page.nothingQueued": {
+      "en": "Nothing queued.",
+      "zh": "队列里没有东西。",
+      "text": "대기 중인 것이 없습니다."
+    },
+    "CraftingHub.Texts.Page.shortN": {
+      "en": "short {0}",
+      "zh": "缺 {0}",
+      "text": "{0} 부족"
+    },
+    "CraftingHub.Texts.Page.shortItem": {
+      "en": "{0} short {1}",
+      "zh": "{0}缺 {1}",
+      "text": "{0} {1} 부족"
+    },
+    "CraftingHub.Texts.Page.enough": {
+      "en": "ok",
+      "zh": "足够",
+      "text": "충분"
+    },
+    "CraftingHub.Texts.Page.craftingNow": {
+      "en": "Crafting...",
+      "zh": "制作中…",
+      "text": "제작 중..."
+    },
+    "CraftingHub.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "중지"
+    },
+    "CraftingHub.Texts.Page.stopTip": {
+      "en": "Stop the queue. Nothing more is started, and the queue is kept.",
+      "zh": "停止队列。不再开始新的制作，队列会保留。",
+      "text": "대기열을 멈춥니다. 새로 시작하지 않으며 대기열은 그대로 남습니다."
+    },
+    "CraftingHub.Texts.Page.clear": {
+      "en": "Clear",
+      "zh": "清空",
+      "text": "비우기"
+    },
+    "CraftingHub.Texts.Page.clearTip": {
+      "en": "Empty the queue",
+      "zh": "清空队列",
+      "text": "대기열 비우기"
+    },
+    "CraftingHub.Texts.Page.queueIsEmpty": {
+      "en": "Queue is empty",
+      "zh": "队列是空的",
+      "text": "대기열이 비어 있음"
+    },
+    "CraftingHub.Texts.Page.craftQueueTip": {
+      "en": "Craft everything in the queue, making intermediates as needed",
+      "zh": "制作队列里的所有物品，需要时先做中间材料",
+      "text": "대기열의 모든 것을 제작하고 필요하면 중간 재료도 만듭니다"
+    },
+    "CraftingHub.Texts.Page.nothingKept": {
+      "en": "Nothing kept in stock. Use the bell on any recipe.",
+      "zh": "还没有保持库存的物品。在任意配方上点铃铛。",
+      "text": "재고를 유지하는 것이 없습니다. 아무 레시피에서나 종 아이콘을 누르세요."
+    },
+    "CraftingHub.Texts.Page.unkeepTip": {
+      "en": "Stop keeping {0} in stock",
+      "zh": "不再保持{0}的库存",
+      "text": "{0} 재고 유지 중단"
+    },
+    "CraftingHub.Texts.Page.craftChain": {
+      "en": "Craft with intermediates",
+      "zh": "连同中间材料一起制作",
+      "text": "중간 재료까지 제작"
+    },
+    "CraftingHub.Texts.Page.craftChainTip": {
+      "en": "Make the missing intermediates first, then this, using the amount set on its recipe card",
+      "zh": "先做缺少的中间材料，再按配方卡上设定的数量制作这个",
+      "text": "부족한 중간 재료를 먼저 만들고, 레시피 카드에 정한 수량만큼 이것을 만듭니다"
+    },
+    "CraftingHub.Texts.Page.queueTab": {
+      "en": "Queue",
+      "zh": "队列",
+      "text": "대기열에 넣기"
+    },
+    "CraftingHub.Texts.Page.queueNeeds": {
+      "en": "queue needs {0}",
+      "zh": "队列需要 {0}",
+      "text": "대기열에 {0} 필요"
+    },
+    "CraftingHub.Texts.Page.queueNeedsTip": {
+      "en": "Stamina the queued orders take, not counting the intermediates made on the way",
+      "zh": "队列中订单所需的精力，不含途中制作的中间材料",
+      "text": "대기열의 주문에 드는 스태미나. 도중에 만드는 중간 재료는 빼고 계산합니다"
+    },
+    "CraftingHub.Texts.Page.shortCount": {
+      "en": "{0} short",
+      "zh": "{0} 种不足",
+      "text": "{0}종 부족"
+    },
+    "CraftingHub.Texts.Page.allCovered": {
+      "en": "Nothing missing",
+      "zh": "不缺材料",
+      "text": "부족한 것 없음"
+    },
+    "CraftingHub.Texts.Page.showAll": {
+      "en": "show all {0}",
+      "zh": "显示全部 {0}",
+      "text": "{0}개 모두 보기"
+    },
+    "CraftingHub.Texts.Page.materialsTip": {
+      "en": "Show or hide every material the queue uses",
+      "zh": "显示或隐藏队列用到的所有材料",
+      "text": "대기열이 쓰는 모든 재료 보이기/숨기기"
+    },
+    "CraftingHub.Texts.Page.amountTip": {
+      "en": "How many crafts Add puts in the queue",
+      "zh": "点「添加」时加入队列的制作次数",
+      "text": "'추가'가 대기열에 넣는 제작 횟수"
+    },
+    "CraftingHub.Texts.Page.plainTip": {
+      "en": "Plain, no dye",
+      "zh": "原色，不染色",
+      "text": "기본색, 염료 없음"
+    },
+    "CraftingHub.Texts.Page.dyeTip": {
+      "en": "{0}: takes {1} dye per craft, you have {2}",
+      "zh": "{0}：每次制作用 {1} 份染料，你有 {2} 份",
+      "text": "{0}: 한 번에 염료 {1}개, 현재 {2}개"
+    },
+    "CraftingHub.Texts.PageCounts.craft.One": {
+      "en": "{0} craft",
+      "zh": "{0} 次制作",
+      "text": "제작 {0}회"
+    },
+    "CraftingHub.Texts.PageCounts.craft.Many": {
+      "en": "{0} crafts",
+      "zh": "{0} 次制作",
+      "text": "제작 {0}회",
+      "counts": {
+        "other": "제작 {0}회"
+      }
+    },
+    "CraftingHub.Texts.PageCounts.craftMakes.One": {
+      "en": "{0} craft, makes {1}",
+      "zh": "{0} 次制作，产出 {1}",
+      "text": "제작 {0}회, {1}개 완성"
+    },
+    "CraftingHub.Texts.PageCounts.craftMakes.Many": {
+      "en": "{0} crafts, makes {1}",
+      "zh": "{0} 次制作，产出 {1}",
+      "text": "제작 {0}회, {1}개 완성",
+      "counts": {
+        "other": "제작 {0}회, {1}개 완성"
+      }
+    },
+    "CraftingHub.Texts.PageCounts.order.One": {
+      "en": "{0} order",
+      "zh": "{0} 个订单",
+      "text": "주문 {0}건"
+    },
+    "CraftingHub.Texts.PageCounts.order.Many": {
+      "en": "{0} orders",
+      "zh": "{0} 个订单",
+      "text": "주문 {0}건",
+      "counts": {
+        "other": "주문 {0}건"
+      }
+    },
+    "CraftingHub.about.Description": {
+      "en": "Workbenches use materials from every storage in your home and make the planks and parts a recipe needs for you. A wider workbench screen adds search and a queue that crafts different recipes one after another.",
+      "zh": "工作台可以使用家里所有储物家具里的材料，并替你先做好配方需要的木板和零件。更宽的工作台界面带搜索，还有能依次制作不同配方的队列。",
+      "text": "작업대가 집 안의 모든 보관함에 있는 재료를 쓰고, 레시피에 필요한 판자와 부품을 대신 만들어 줍니다. 더 넓은 작업대 화면에는 검색과, 서로 다른 레시피를 차례로 제작하는 대기열이 있습니다."
+    },
+    "CraftingHub.config.Chain.MaxDepth": {
+      "en": "How many layers of intermediates can be crafted for one recipe. Making planks for a crate is one layer, and 0 turns intermediates off.",
+      "zh": "做一个配方时，最多可以先做几层中间材料（先做出来、再拿去做成品的材料）。0 表示不做中间材料。",
+      "text": "레시피 하나를 위해 중간 재료를 몇 단계까지 만들 수 있는지입니다. 상자에 쓸 판자를 만드는 것이 한 단계이며, 0이면 중간 재료를 만들지 않습니다."
+    },
+    "CraftingHub.config.Chain.ShowMarks": {
+      "en": "Mark recipes you can make once their intermediates are crafted: they show \"Makes first\" in amber and get a \"Craft with intermediates\" button. Off hides both, and queued orders still make intermediates.",
+      "zh": "给先做中间材料就能做的配方加上标记：以琥珀色显示「先制作」，并提供「连同中间材料一起制作」按钮。关闭后两者都不显示，队列里的订单仍会先做中间材料。",
+      "text": "중간 재료를 만들면 제작할 수 있는 레시피를 표시합니다. 주황색으로 '먼저 만듦'이 나오고 '중간 재료까지 제작' 버튼이 생깁니다. 끄면 둘 다 숨기며, 대기열의 주문은 그래도 중간 재료를 만듭니다."
+    },
+    "CraftingHub.config.Interface.UiScale": {
+      "en": "How big Crafting Hub's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Crafting Hub 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Crafting Hub의 창, 패널, 메시지 크기입니다. 퍼센트이며 75부터 200까지입니다. 0이면 Exiled's Toolkit의 UiScale 설정을 씁니다."
+    },
+    "CraftingHub.config.Queue.ResumeOnReopen": {
+      "en": "Closing a workbench pauses a running queue, and it carries on when you open a workbench again. Off: closing stops the queue, and you press \"Craft queue\" to carry on.",
+      "zh": "关掉工作台时，正在制作的队列会暂停，再次打开工作台后自动继续。关闭本选项后，关掉工作台会停止队列，要点「制作队列」才会继续。",
+      "text": "작업대를 닫으면 돌던 대기열이 일시정지되고, 작업대를 다시 열면 이어집니다. 끄면 닫을 때 대기열이 멈추며, '대기열 제작'을 눌러야 이어집니다."
+    },
+    "CraftingHub.config.Queue.OtherBenches": {
+      "en": "A paused queue carries on at whichever workbench you open next. Off: it waits for the workbench it was running on. Only matters when ResumeOnReopen is on.",
+      "zh": "暂停的队列会在你下一个打开的工作台继续，不一定是原来那台。关闭本选项后，只会在原来那台工作台继续。只在 ResumeOnReopen 开启时有用。",
+      "text": "일시정지된 대기열이 다음에 여는 아무 작업대에서나 이어집니다. 끄면 원래 돌던 작업대를 기다립니다. ResumeOnReopen이 켜져 있을 때만 쓰입니다."
+    },
+    "CraftingHub.config.Storage.UseAllHomeStorages": {
+      "en": "Workbenches use materials from every storage in your home, not only the storages linked to them. Off: only the linked storages, like without the mod.",
+      "zh": "工作台可以使用家里所有储物家具中的材料，不只是接入它的那几个。关闭后只用接入的储物家具，和没装模组时一样。",
+      "text": "작업대가 연결된 보관함뿐 아니라 집 안의 모든 보관함에 있는 재료를 씁니다. 끄면 모드가 없을 때처럼 연결된 보관함만 씁니다."
+    },
+    "CraftingHub.config.Targets.KeepStocked": {
+      "en": "Adds a bell to every recipe card and a \"Keep in stock\" tab beside the queue. Each time you open a workbench, crafts are queued to bring kept items back up to their counts.",
+      "zh": "在每张配方卡上加一个铃铛，并在队列旁边加「保持库存」标签页。每次打开工作台，都会把需要的制作加入队列，让这些物品补回你设定的数量。",
+      "text": "모든 레시피 카드에 종 아이콘을, 대기열 옆에 '재고 유지' 탭을 추가합니다. 작업대를 열 때마다 정한 수량으로 채울 만큼 제작이 대기열에 들어갑니다."
+    },
+    "CraftingHub.config.Targets.AutoStart": {
+      "en": "After kept items are topped up, start the queue by itself if nothing else was in it. Off: the crafts are only queued, and you press \"Craft queue\" yourself.",
+      "zh": "补充库存后，如果队列里原本没有别的订单，就自动开始制作。关闭后只加入队列，需要你自己点「制作队列」。",
+      "text": "재고를 채운 뒤 대기열에 다른 것이 없었다면 저절로 시작합니다. 끄면 대기열에 넣기만 하며 '대기열 제작'을 직접 눌러야 합니다."
+    }
+  }
+}

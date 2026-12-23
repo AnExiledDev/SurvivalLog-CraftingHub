@@ -26,7 +26,7 @@ A workbench normally only uses its linked storages and makes one recipe at a tim
 
 The mod adds no data of its own to your save (kept counts go in their own file in the BepInEx config folder). The crafts it runs are real, so they use up materials from any storage in your home. You can remove it at any time. Workbenches go back to their linked storages.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -103,7 +103,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-CraftingH
 
 模组不会在你的存档里加入自己的数据（保持库存的数量保存在 BepInEx 配置文件夹里的单独文件中），但它执行的制作是真实的：会用掉家里任意储物家具里的材料。你可以随时移除它，工作台会恢复为只使用接入的储物家具。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.46.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]

@@ -1,0 +1,766 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "CraftingHub.Texts.Source": {
+      "en": "Crafting Hub",
+      "zh": "制作中心",
+      "text": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Closed": {
+      "en": "The workbench was closed, so the queue stopped. Press Craft queue to carry on.",
+      "zh": "工作台已关闭，队列已停止。点「制作队列」继续。",
+      "text": "L'établi a été fermé, la file s'est arrêtée. Cliquez sur Fabriquer la file pour continuer."
+    },
+    "CraftingHub.Texts.Paused": {
+      "en": "The workbench was closed. The queue carries on when you open it again.",
+      "zh": "工作台已关闭。再次打开它时，队列会继续。",
+      "text": "L'établi a été fermé. La file reprend quand vous le rouvrez."
+    },
+    "CraftingHub.Texts.PausedAnyBench": {
+      "en": "The workbench was closed. The queue carries on when you open any workbench.",
+      "zh": "工作台已关闭。打开任意工作台时，队列会继续。",
+      "text": "L'établi a été fermé. La file reprend quand vous ouvrez n'importe quel établi."
+    },
+    "CraftingHub.Texts.Resumed": {
+      "en": "The workbench is open again. Carrying on with the queue.",
+      "zh": "工作台已重新打开，继续制作队列。",
+      "text": "L'établi est rouvert. La file continue."
+    },
+    "CraftingHub.Texts.ResumedAnyBench": {
+      "en": "A workbench is open. Carrying on with the queue here.",
+      "zh": "已打开工作台，在这里继续制作队列。",
+      "text": "Un établi est ouvert. La file continue ici."
+    },
+    "CraftingHub.Texts.Elsewhere": {
+      "en": "The queue carries on at the workbench it was running on. To run it here, press Stop, then Craft queue.",
+      "zh": "队列会在原来的工作台继续。想在这里制作，先点「停止」，再点「制作队列」。",
+      "text": "La file reprend à l'établi où elle tournait. Pour la lancer ici, cliquez sur Arrêter, puis sur Fabriquer la file."
+    },
+    "CraftingHub.Texts.StaleBatch": {
+      "en": "The workbench shows a batch in progress, but nothing is being made. Moving on to the next craft.",
+      "zh": "工作台显示有一批正在制作，但实际没有在做。继续下一次制作。",
+      "text": "L'établi affiche un lot en cours, mais rien n'est fabriqué. On passe à la fabrication suivante."
+    },
+    "CraftingHub.Texts.Busy": {
+      "en": "Waiting for the workbench. It has shown a craft in progress for a while with no change.",
+      "zh": "正在等待工作台。它显示制作中已经有一段时间了，没有变化。",
+      "text": "En attente de l'établi. Il affiche une fabrication en cours depuis un moment, sans changement."
+    },
+    "CraftingHub.Texts.StuckPaused": {
+      "en": "The workbench got stuck after the last craft. Close it and open it again to carry on with the queue.",
+      "zh": "上一次制作后工作台卡住了。关掉再打开，队列就会继续。",
+      "text": "L'établi s'est bloqué après la dernière fabrication. Fermez-le et rouvrez-le pour continuer la file."
+    },
+    "CraftingHub.Texts.StuckStopped": {
+      "en": "The workbench got stuck after the last craft. Close it and open it again, then press Craft queue.",
+      "zh": "上一次制作后工作台卡住了。关掉再打开，然后点「制作队列」。",
+      "text": "L'établi s'est bloqué après la dernière fabrication. Fermez-le, rouvrez-le, puis cliquez sur Fabriquer la file."
+    },
+    "CraftingHub.Texts.QueueFinished": {
+      "en": "Queue finished",
+      "zh": "队列已完成",
+      "text": "File terminée"
+    },
+    "CraftingHub.Texts.TooManyIntermediates": {
+      "en": "Stopped after {0} intermediate crafts without finishing the recipe they were for",
+      "zh": "已制作 {0} 次中间材料，仍没有做出要做的配方，已停止",
+      "text": "Arrêté après {0} fabrications intermédiaires sans finir la recette voulue"
+    },
+    "CraftingHub.Texts.NothingToCraft": {
+      "en": "Nothing to craft",
+      "zh": "没有可制作的东西",
+      "text": "Rien à fabriquer"
+    },
+    "CraftingHub.Texts.LockedBecause": {
+      "en": "{0} is locked: {1}",
+      "zh": "{0}已锁定：{1}",
+      "text": "{0} est verrouillé : {1}"
+    },
+    "CraftingHub.Texts.Locked": {
+      "en": "{0} is locked",
+      "zh": "{0}已锁定",
+      "text": "{0} est verrouillé"
+    },
+    "CraftingHub.Texts.OutOfStaminaCost": {
+      "en": "Out of stamina: {0} needs {1} per craft, you have {2}",
+      "zh": "精力不足：{0}每次制作需要 {1}，你现在有 {2}",
+      "text": "Plus d'endurance : {0} demande {1} par fabrication, vous avez {2}"
+    },
+    "CraftingHub.Texts.OutOfStamina": {
+      "en": "Out of stamina: not enough to craft {0} once",
+      "zh": "精力不足：不够制作一次{0}",
+      "text": "Plus d'endurance : pas assez pour fabriquer une fois {0}"
+    },
+    "CraftingHub.Texts.NotLaidOut": {
+      "en": "The game did not lay out the materials for {0}",
+      "zh": "游戏没有摆好{0}的材料",
+      "text": "Le jeu n'a pas posé les matériaux pour {0}"
+    },
+    "CraftingHub.Texts.NoCraftAllowed": {
+      "en": "The materials for {0} are laid out, but the game won't craft it",
+      "zh": "{0}的材料已摆好，但游戏不让制作",
+      "text": "Les matériaux pour {0} sont posés, mais le jeu refuse la fabrication"
+    },
+    "CraftingHub.Texts.TooMuchOnBench": {
+      "en": "The workbench has more than one craft's worth of materials for {0}. The game only crafts from exactly one craft's worth, so take the extra off the workbench.",
+      "zh": "工作台上{0}的材料超过一次制作的量。游戏只用正好一次的量制作，请把多余的从工作台上拿走。",
+      "text": "L'établi contient plus de matériaux qu'il n'en faut pour une fabrication : {0}. Le jeu demande exactement la quantité d'une fabrication, alors retirez le surplus."
+    },
+    "CraftingHub.Texts.DidNotStart": {
+      "en": "The craft of {0} did not start",
+      "zh": "{0}的制作没有开始",
+      "text": "La fabrication n'a pas démarré : {0}"
+    },
+    "CraftingHub.Texts.ResultStuck": {
+      "en": "The result screen did not close",
+      "zh": "结果界面没有关闭",
+      "text": "L'écran de résultat ne s'est pas fermé"
+    },
+    "CraftingHub.Texts.NothingMadeTwice": {
+      "en": "The game made nothing from {0} twice in a row. Press Craft queue to try again.",
+      "zh": "游戏连续两次没有做出{0}。点「制作队列」重试。",
+      "text": "Le jeu n'a rien produit deux fois de suite : {0}. Cliquez sur Fabriquer la file pour réessayer."
+    },
+    "CraftingHub.Texts.NothingMadeOnce": {
+      "en": "The game made nothing from the last {0} craft. Trying again.",
+      "zh": "刚才的{0}制作没有做出东西，正在重试。",
+      "text": "La dernière fabrication n'a rien produit : {0}. Nouvel essai."
+    },
+    "CraftingHub.Texts.NotListed": {
+      "en": "{0} is not in your recipe list yet",
+      "zh": "{0}还不在你的配方列表里",
+      "text": "{0} n'est pas encore dans votre liste de recettes"
+    },
+    "CraftingHub.Texts.NotUnlocked": {
+      "en": "{0} is not unlocked yet",
+      "zh": "{0}还没有解锁",
+      "text": "{0} n'est pas encore débloqué"
+    },
+    "CraftingHub.Texts.CannotMake": {
+      "en": "Can't make {0} ×{1}: short of {2}",
+      "zh": "无法制作{0} ×{1}：缺少{2}",
+      "text": "Impossible de fabriquer {0} ×{1} : il manque {2}"
+    },
+    "CraftingHub.Texts.NoPlan": {
+      "en": "Can't work out how to make {0}",
+      "zh": "无法安排{0}的制作",
+      "text": "Impossible de trouver comment fabriquer {0}"
+    },
+    "CraftingHub.Texts.CouldNotReadBench": {
+      "en": "Could not read the workbench",
+      "zh": "无法读取工作台",
+      "text": "Impossible de lire l'établi"
+    },
+    "CraftingHub.Texts.HeadsUpShort": {
+      "en": "Heads up: {0} is short of {1}. The queue will stop there.",
+      "zh": "注意：{0}缺少{1}。队列会在这里停下。",
+      "text": "Attention : pour {0}, il manque {1}. La file s'arrêtera là."
+    },
+    "CraftingHub.Texts.HeadsUpLocked": {
+      "en": "Heads up: {0} is not unlocked yet. The queue will stop there.",
+      "zh": "注意：{0}还没有解锁。队列会在这里停下。",
+      "text": "Attention : {0} n'est pas encore débloqué. La file s'arrêtera là."
+    },
+    "CraftingHub.Texts.HeadsUpNotListed": {
+      "en": "Heads up: {0} is not in your recipe list yet. The queue will stop there.",
+      "zh": "注意：{0}还不在你的配方列表里。队列会在这里停下。",
+      "text": "Attention : {0} n'est pas encore dans votre liste de recettes. La file s'arrêtera là."
+    },
+    "CraftingHub.Texts.NoteNotListed": {
+      "en": "Not in your recipe list yet",
+      "zh": "还不在你的配方列表里",
+      "text": "Pas encore dans votre liste de recettes"
+    },
+    "CraftingHub.Texts.NoteLocked": {
+      "en": "Not unlocked yet",
+      "zh": "还没有解锁",
+      "text": "Pas encore débloqué"
+    },
+    "CraftingHub.Texts.NoteShort": {
+      "en": "Short: {0}",
+      "zh": "缺少：{0}",
+      "text": "Il manque : {0}"
+    },
+    "CraftingHub.Texts.MakesFirst": {
+      "en": "Makes first: {0}",
+      "zh": "先制作：{0}",
+      "text": "D'abord : {0}"
+    },
+    "CraftingHub.Texts.Ready": {
+      "en": "Ready",
+      "zh": "就绪",
+      "text": "Prêt"
+    },
+    "CraftingHub.Texts.WaitsCannotMake": {
+      "en": "the queue holds {0}, which this workbench cannot make",
+      "zh": "队列里有{0}，这个工作台做不了",
+      "text": "la file contient {0}, que cet établi ne peut pas fabriquer"
+    },
+    "CraftingHub.Texts.WaitsLocked": {
+      "en": "the queue holds {0}, which is not unlocked yet",
+      "zh": "队列里有{0}，它还没有解锁",
+      "text": "la file contient {0}, pas encore débloqué"
+    },
+    "CraftingHub.Texts.KeepWaits": {
+      "en": "Keep stocked is waiting: {0}",
+      "zh": "保持库存暂缓：{0}",
+      "text": "Garder en stock, en attente : {0}"
+    },
+    "CraftingHub.Texts.KeepQueued": {
+      "en": "Keep stocked: queued {0}",
+      "zh": "保持库存：已加入队列 {0}",
+      "text": "Garder en stock : {0} mis en file"
+    },
+    "CraftingHub.Texts.KeepShort": {
+      "en": "Keep stocked: not enough materials for {0}",
+      "zh": "保持库存：材料不够制作{0}",
+      "text": "Garder en stock : pas assez de matériaux pour {0}"
+    },
+    "CraftingHub.Texts.KeepQueuedAndShort": {
+      "en": "Keep stocked: queued {0}. Not enough materials for {1}.",
+      "zh": "保持库存：已加入队列 {0}。材料不够制作{1}。",
+      "text": "Garder en stock : {0} mis en file. Pas assez de matériaux pour {1}."
+    },
+    "CraftingHub.Texts.Keeping": {
+      "en": "Keeping {0} {1} in stock",
+      "zh": "保持{1}库存 {0} 个",
+      "text": "{0} en stock à garder : {1}"
+    },
+    "CraftingHub.Texts.NoLongerKeeping": {
+      "en": "No longer keeping {0} in stock",
+      "zh": "不再保持{0}的库存",
+      "text": "{0} n'est plus gardé en stock"
+    },
+    "CraftingHub.Texts.NoSaveLoaded": {
+      "en": "No save is loaded, so this can't be kept in stock",
+      "zh": "没有载入存档，所以无法保持这个物品的库存",
+      "text": "Aucune sauvegarde n'est chargée, impossible de garder ceci en stock"
+    },
+    "CraftingHub.Texts.TargetsUnreadable": {
+      "en": "The keep stocked file could not be read, so nothing was changed (see the log)",
+      "zh": "无法读取保持库存文件，所以没有做任何修改（详见日志）",
+      "text": "Le fichier des stocks est illisible, rien n'a été changé (voir le journal)"
+    },
+    "CraftingHub.Texts.NotSaved": {
+      "en": "{0} (could not save it to the keep stocked file, see the log)",
+      "zh": "{0}（无法保存到保持库存文件，详见日志）",
+      "text": "{0} (impossible de l'enregistrer dans le fichier des stocks, voir le journal)"
+    },
+    "CraftingHub.Texts.TargetsFileUnreadable": {
+      "en": "The keep stocked file could not be read (see the log)",
+      "zh": "无法读取保持库存文件（详见日志）",
+      "text": "Le fichier des stocks est illisible (voir le journal)"
+    },
+    "CraftingHub.Texts.NotListedRecipe": {
+      "en": "That recipe is not in your recipe list yet",
+      "zh": "这个配方还不在你的配方列表里",
+      "text": "Cette recette n'est pas encore dans votre liste"
+    },
+    "CraftingHub.Texts.RepeatedErrors": {
+      "en": "The craft queue stopped after repeated errors. Details are in BepInEx/crafting-hub.log",
+      "zh": "制作队列多次出错后已停止。详情见 BepInEx/crafting-hub.log",
+      "text": "La file s'est arrêtée après plusieurs erreurs. Détails dans BepInEx/crafting-hub.log"
+    },
+    "CraftingHub.Texts.Queued": {
+      "en": "Queued {0} ×{1}",
+      "zh": "已加入队列：{0} ×{1}",
+      "text": "Mis en file : {0} ×{1}"
+    },
+    "CraftingHub.Texts.QueueEmpty": {
+      "en": "The queue is empty",
+      "zh": "队列是空的",
+      "text": "La file est vide"
+    },
+    "CraftingHub.Texts.Running": {
+      "en": "Running the queue",
+      "zh": "正在运行队列",
+      "text": "File en cours"
+    },
+    "CraftingHub.Texts.RefusedHere": {
+      "en": "The queue is paused and carries on here in a moment. To craft this now, press Stop first.",
+      "zh": "队列已暂停，稍后会在这里继续。想现在制作这个，请先点「停止」。",
+      "text": "La file est en pause et reprend ici dans un instant. Pour fabriquer ceci maintenant, cliquez d'abord sur Arrêter."
+    },
+    "CraftingHub.Texts.RefusedElsewhere": {
+      "en": "The queue is paused and carries on at the workbench it was running on. To craft this now, press Stop first.",
+      "zh": "队列已暂停，会在原来的工作台继续。想现在制作这个，请先点「停止」。",
+      "text": "La file est en pause et reprend à l'établi où elle tournait. Pour fabriquer ceci maintenant, cliquez d'abord sur Arrêter."
+    },
+    "CraftingHub.Texts.MakingNext": {
+      "en": "Making {0} x{1} next, once the craft in progress is done",
+      "zh": "当前制作完成后，接着制作{0} x{1}",
+      "text": "Ensuite {0} x{1}, une fois la fabrication en cours finie"
+    },
+    "CraftingHub.Texts.MakingNow": {
+      "en": "Making {0} ×{1} with its intermediates",
+      "zh": "正在制作{0} ×{1}，包括它的中间材料",
+      "text": "Fabrication de {0} ×{1} avec ses pièces intermédiaires"
+    },
+    "CraftingHub.Texts.OrderRemoved": {
+      "en": "Stopped because the order being crafted was removed",
+      "zh": "正在制作的订单被移除了，已停止",
+      "text": "Arrêté : la commande en cours a été retirée"
+    },
+    "CraftingHub.Texts.Crafting": {
+      "en": "Crafting {0} ×{1}{2}",
+      "zh": "正在制作{0} ×{1}{2}",
+      "text": "Fabrication de {0} ×{1}{2}"
+    },
+    "CraftingHub.Texts.ForOrder": {
+      "en": " for {0}",
+      "zh": "（为{0}）",
+      "text": " pour {0}"
+    },
+    "CraftingHub.Texts.Stopped": {
+      "en": "Stopped",
+      "zh": "已停止",
+      "text": "Arrêté"
+    },
+    "CraftingHub.Texts.QueueCleared": {
+      "en": "Queue cleared",
+      "zh": "队列已清空",
+      "text": "File vidée"
+    },
+    "CraftingHub.Texts.AnotherSave": {
+      "en": "Another save was loaded",
+      "zh": "载入了另一个存档",
+      "text": "Une autre sauvegarde a été chargée"
+    },
+    "CraftingHub.Texts.Page.filterAll": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Tous"
+    },
+    "CraftingHub.Texts.Page.filterUnlocked": {
+      "en": "Unlocked",
+      "zh": "已解锁",
+      "text": "Débloquées"
+    },
+    "CraftingHub.Texts.Page.filterNow": {
+      "en": "Can make",
+      "zh": "能做",
+      "text": "Faisables"
+    },
+    "CraftingHub.Texts.Page.filterVia": {
+      "en": "Parts first",
+      "zh": "先做材料",
+      "text": "Pièces d'abord"
+    },
+    "CraftingHub.Texts.Page.filterShort": {
+      "en": "Short",
+      "zh": "材料不足",
+      "text": "Il manque"
+    },
+    "CraftingHub.Texts.Page.filterKept": {
+      "en": "Kept",
+      "zh": "保持中",
+      "text": "Gardées"
+    },
+    "CraftingHub.Texts.Page.oneLess": {
+      "en": "One less",
+      "zh": "少一个",
+      "text": "Un de moins"
+    },
+    "CraftingHub.Texts.Page.oneMore": {
+      "en": "One more",
+      "zh": "多一个",
+      "text": "Un de plus"
+    },
+    "CraftingHub.Texts.Page.locked": {
+      "en": "Locked",
+      "zh": "已锁定",
+      "text": "Verrouillé"
+    },
+    "CraftingHub.Texts.Page.canMakeNow": {
+      "en": "Can make now",
+      "zh": "现在能做",
+      "text": "Faisable maintenant"
+    },
+    "CraftingHub.Texts.Page.cannotMake": {
+      "en": "Cannot make now",
+      "zh": "现在做不了",
+      "text": "Pas faisable maintenant"
+    },
+    "CraftingHub.Texts.Page.clearSearch": {
+      "en": "Clear the search",
+      "zh": "清空搜索",
+      "text": "Effacer la recherche"
+    },
+    "CraftingHub.Texts.Page.search": {
+      "en": "Search recipes or materials",
+      "zh": "搜索配方或材料",
+      "text": "Chercher une recette ou un matériau"
+    },
+    "CraftingHub.Texts.Page.recipes": {
+      "en": "Recipes",
+      "zh": "配方",
+      "text": "Recettes"
+    },
+    "CraftingHub.Texts.Page.outOfStamina": {
+      "en": "Stamina too low to craft. Rest, then press \"Craft queue\" to carry on.",
+      "zh": "精力不足，无法制作。休息后按「制作队列」继续。",
+      "text": "Pas assez d'endurance pour fabriquer. Reposez-vous, puis cliquez sur Fabriquer la file pour continuer."
+    },
+    "CraftingHub.Texts.Page.keepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "Garder en stock"
+    },
+    "CraftingHub.Texts.Page.keepInStockAside": {
+      "en": "topped up when you open a workbench",
+      "zh": "打开工作台时补充",
+      "text": "complété quand vous ouvrez un établi"
+    },
+    "CraftingHub.Texts.Page.craftQueue": {
+      "en": "Craft queue",
+      "zh": "制作队列",
+      "text": "Fabriquer la file"
+    },
+    "CraftingHub.Texts.Page.materials": {
+      "en": "Materials",
+      "zh": "材料",
+      "text": "Matériaux"
+    },
+    "CraftingHub.Texts.Page.materialsAside": {
+      "en": "need / you have",
+      "zh": "需要 / 拥有",
+      "text": "requis / en stock"
+    },
+    "CraftingHub.Texts.Page.countOf": {
+      "en": "{0} of {1}",
+      "zh": "{0} / {1}",
+      "text": "{0} sur {1}"
+    },
+    "CraftingHub.Texts.Page.noMatch": {
+      "en": "No recipes match \"{0}\".",
+      "zh": "没有符合「{0}」的配方。",
+      "text": "Aucune recette pour « {0} »."
+    },
+    "CraftingHub.Texts.Page.noRecipes": {
+      "en": "No recipes match this filter.",
+      "zh": "没有符合这个筛选的配方。",
+      "text": "Aucune recette avec ce filtre."
+    },
+    "CraftingHub.Texts.Page.allGroups": {
+      "en": "All groups",
+      "zh": "全部分组",
+      "text": "Tous les groupes"
+    },
+    "CraftingHub.Texts.Page.canMakeCount": {
+      "en": "{0} / {1} can make",
+      "zh": "{0} / {1} 可制作",
+      "text": "{0} / {1} faisables"
+    },
+    "CraftingHub.Texts.Page.staminaCost": {
+      "en": "{0} stamina",
+      "zh": "精力 {0}",
+      "text": "{0} d'endurance"
+    },
+    "CraftingHub.Texts.Page.add": {
+      "en": "Add",
+      "zh": "添加",
+      "text": "Ajouter"
+    },
+    "CraftingHub.Texts.Page.addTip": {
+      "en": "Add this many crafts to the queue",
+      "zh": "把这么多次制作加入队列",
+      "text": "Ajouter ce nombre de fabrications à la file"
+    },
+    "CraftingHub.Texts.Page.keepTip": {
+      "en": "Keep {0} of this in your home. Opening any workbench queues the crafts to top it back up.",
+      "zh": "在家里保持 {0} 个。打开任意工作台时，会把补回数量所需的制作加入队列。",
+      "text": "Garder {0} de ceci chez vous. Ouvrir n'importe quel établi met en file de quoi compléter."
+    },
+    "CraftingHub.Texts.Page.keepStopTip": {
+      "en": "Stop keeping this in stock",
+      "zh": "不再保持这个的库存",
+      "text": "Ne plus garder ceci en stock"
+    },
+    "CraftingHub.Texts.Page.queueEmptyHint": {
+      "en": "The queue is empty. Use Add on any recipe.",
+      "zh": "队列是空的。在任意配方上点「添加」。",
+      "text": "La file est vide. Cliquez sur Ajouter sur une recette."
+    },
+    "CraftingHub.Texts.Page.idle": {
+      "en": "Idle",
+      "zh": "空闲",
+      "text": "Inactif"
+    },
+    "CraftingHub.Texts.Page.crafting": {
+      "en": "Crafting",
+      "zh": "制作中",
+      "text": "Fabrication"
+    },
+    "CraftingHub.Texts.Page.paused": {
+      "en": "Paused",
+      "zh": "已暂停",
+      "text": "En pause"
+    },
+    "CraftingHub.Texts.Page.stamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "Endurance"
+    },
+    "CraftingHub.Texts.Page.staminaHave": {
+      "en": "Stamina {0}",
+      "zh": "精力 {0}",
+      "text": "Endurance {0}"
+    },
+    "CraftingHub.Texts.Page.staminaOut": {
+      "en": "{0} (out)",
+      "zh": "{0}（不足）",
+      "text": "{0} (épuisée)"
+    },
+    "CraftingHub.Texts.Page.dragTip": {
+      "en": "Drag to change the order",
+      "zh": "拖动可调整顺序",
+      "text": "Glissez pour changer l'ordre"
+    },
+    "CraftingHub.Texts.Page.removeTip": {
+      "en": "Remove from the queue",
+      "zh": "从队列移除",
+      "text": "Retirer de la file"
+    },
+    "CraftingHub.Texts.Page.orderSummary": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "CraftingHub.Texts.Page.itemSep": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "CraftingHub.Texts.Page.workbench": {
+      "en": "Workbench",
+      "zh": "工作台",
+      "text": "Établi"
+    },
+    "CraftingHub.Texts.Page.topUp": {
+      "en": "Top-up",
+      "zh": "补充",
+      "text": "Complément"
+    },
+    "CraftingHub.Texts.Page.noMaterials": {
+      "en": "No materials to show.",
+      "zh": "没有要显示的材料。",
+      "text": "Aucun matériau à afficher."
+    },
+    "CraftingHub.Texts.Page.nothingQueued": {
+      "en": "Nothing queued.",
+      "zh": "队列里没有东西。",
+      "text": "Rien en file."
+    },
+    "CraftingHub.Texts.Page.shortN": {
+      "en": "short {0}",
+      "zh": "缺 {0}",
+      "text": "il manque {0}"
+    },
+    "CraftingHub.Texts.Page.shortItem": {
+      "en": "{0} short {1}",
+      "zh": "{0}缺 {1}",
+      "text": "{0} : il manque {1}"
+    },
+    "CraftingHub.Texts.Page.enough": {
+      "en": "ok",
+      "zh": "足够",
+      "text": "ok"
+    },
+    "CraftingHub.Texts.Page.craftingNow": {
+      "en": "Crafting...",
+      "zh": "制作中…",
+      "text": "Fabrication..."
+    },
+    "CraftingHub.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "Arrêter"
+    },
+    "CraftingHub.Texts.Page.stopTip": {
+      "en": "Stop the queue. Nothing more is started, and the queue is kept.",
+      "zh": "停止队列。不再开始新的制作，队列会保留。",
+      "text": "Arrêter la file. Rien de nouveau ne démarre et la file est gardée."
+    },
+    "CraftingHub.Texts.Page.clear": {
+      "en": "Clear",
+      "zh": "清空",
+      "text": "Vider"
+    },
+    "CraftingHub.Texts.Page.clearTip": {
+      "en": "Empty the queue",
+      "zh": "清空队列",
+      "text": "Vider la file"
+    },
+    "CraftingHub.Texts.Page.queueIsEmpty": {
+      "en": "Queue is empty",
+      "zh": "队列是空的",
+      "text": "La file est vide"
+    },
+    "CraftingHub.Texts.Page.craftQueueTip": {
+      "en": "Craft everything in the queue, making intermediates as needed",
+      "zh": "制作队列里的所有物品，需要时先做中间材料",
+      "text": "Fabriquer toute la file, avec les pièces intermédiaires nécessaires"
+    },
+    "CraftingHub.Texts.Page.nothingKept": {
+      "en": "Nothing kept in stock. Use the bell on any recipe.",
+      "zh": "还没有保持库存的物品。在任意配方上点铃铛。",
+      "text": "Rien n'est gardé en stock. Cliquez sur la cloche d'une recette."
+    },
+    "CraftingHub.Texts.Page.unkeepTip": {
+      "en": "Stop keeping {0} in stock",
+      "zh": "不再保持{0}的库存",
+      "text": "Ne plus garder en stock : {0}"
+    },
+    "CraftingHub.Texts.Page.craftChain": {
+      "en": "Craft with intermediates",
+      "zh": "连同中间材料一起制作",
+      "text": "Fabriquer avec les pièces"
+    },
+    "CraftingHub.Texts.Page.craftChainTip": {
+      "en": "Make the missing intermediates first, then this, using the amount set on its recipe card",
+      "zh": "先做缺少的中间材料，再按配方卡上设定的数量制作这个",
+      "text": "Fabriquer d'abord les pièces qui manquent, puis ceci, selon la quantité de sa fiche"
+    },
+    "CraftingHub.Texts.Page.queueTab": {
+      "en": "Queue",
+      "zh": "队列",
+      "text": "Mettre en file"
+    },
+    "CraftingHub.Texts.Page.queueNeeds": {
+      "en": "queue needs {0}",
+      "zh": "队列需要 {0}",
+      "text": "la file demande {0}"
+    },
+    "CraftingHub.Texts.Page.queueNeedsTip": {
+      "en": "Stamina the queued orders take, not counting the intermediates made on the way",
+      "zh": "队列中订单所需的精力，不含途中制作的中间材料",
+      "text": "Endurance demandée par les commandes en file, sans compter les pièces intermédiaires"
+    },
+    "CraftingHub.Texts.Page.shortCount": {
+      "en": "{0} short",
+      "zh": "{0} 种不足",
+      "text": "{0} en manque"
+    },
+    "CraftingHub.Texts.Page.allCovered": {
+      "en": "Nothing missing",
+      "zh": "不缺材料",
+      "text": "Rien ne manque"
+    },
+    "CraftingHub.Texts.Page.showAll": {
+      "en": "show all {0}",
+      "zh": "显示全部 {0}",
+      "text": "tout afficher ({0})"
+    },
+    "CraftingHub.Texts.Page.materialsTip": {
+      "en": "Show or hide every material the queue uses",
+      "zh": "显示或隐藏队列用到的所有材料",
+      "text": "Afficher ou cacher tous les matériaux de la file"
+    },
+    "CraftingHub.Texts.Page.amountTip": {
+      "en": "How many crafts Add puts in the queue",
+      "zh": "点「添加」时加入队列的制作次数",
+      "text": "Nombre de fabrications qu'Ajouter met en file"
+    },
+    "CraftingHub.Texts.Page.plainTip": {
+      "en": "Plain, no dye",
+      "zh": "原色，不染色",
+      "text": "Naturel, sans teinture"
+    },
+    "CraftingHub.Texts.Page.dyeTip": {
+      "en": "{0}: takes {1} dye per craft, you have {2}",
+      "zh": "{0}：每次制作用 {1} 份染料，你有 {2} 份",
+      "text": "{0} : prend {1} de teinture par fabrication, vous en avez {2}"
+    },
+    "CraftingHub.Texts.PageCounts.craft.One": {
+      "en": "{0} craft",
+      "zh": "{0} 次制作",
+      "text": "{0} fabrication"
+    },
+    "CraftingHub.Texts.PageCounts.craft.Many": {
+      "en": "{0} crafts",
+      "zh": "{0} 次制作",
+      "text": "{0} fabrications",
+      "counts": {
+        "one": "{0} fabrication",
+        "other": "{0} fabrications"
+      }
+    },
+    "CraftingHub.Texts.PageCounts.craftMakes.One": {
+      "en": "{0} craft, makes {1}",
+      "zh": "{0} 次制作，产出 {1}",
+      "text": "{0} fabrication, donne {1}"
+    },
+    "CraftingHub.Texts.PageCounts.craftMakes.Many": {
+      "en": "{0} crafts, makes {1}",
+      "zh": "{0} 次制作，产出 {1}",
+      "text": "{0} fabrications, donnent {1}",
+      "counts": {
+        "one": "{0} fabrication, donne {1}",
+        "other": "{0} fabrications, donnent {1}"
+      }
+    },
+    "CraftingHub.Texts.PageCounts.order.One": {
+      "en": "{0} order",
+      "zh": "{0} 个订单",
+      "text": "{0} commande"
+    },
+    "CraftingHub.Texts.PageCounts.order.Many": {
+      "en": "{0} orders",
+      "zh": "{0} 个订单",
+      "text": "{0} commandes",
+      "counts": {
+        "one": "{0} commande",
+        "other": "{0} commandes"
+      }
+    },
+    "CraftingHub.about.Description": {
+      "en": "Workbenches use materials from every storage in your home and make the planks and parts a recipe needs for you. A wider workbench screen adds search and a queue that crafts different recipes one after another.",
+      "zh": "工作台可以使用家里所有储物家具里的材料，并替你先做好配方需要的木板和零件。更宽的工作台界面带搜索，还有能依次制作不同配方的队列。",
+      "text": "Les établis utilisent les matériaux de tous les rangements de la maison et font pour vous les planches et les pièces dont une recette a besoin. L'écran d'établi, plus large, ajoute une recherche et une file qui fabrique différentes recettes l'une après l'autre."
+    },
+    "CraftingHub.config.Chain.MaxDepth": {
+      "en": "How many layers of intermediates can be crafted for one recipe. Making planks for a crate is one layer, and 0 turns intermediates off.",
+      "zh": "做一个配方时，最多可以先做几层中间材料（先做出来、再拿去做成品的材料）。0 表示不做中间材料。",
+      "text": "Combien de niveaux de pièces intermédiaires peuvent être fabriqués pour une recette. Faire des planches pour une caisse compte pour un niveau, et 0 désactive les pièces intermédiaires."
+    },
+    "CraftingHub.config.Chain.ShowMarks": {
+      "en": "Mark recipes you can make once their intermediates are crafted: they show \"Makes first\" in amber and get a \"Craft with intermediates\" button. Off hides both, and queued orders still make intermediates.",
+      "zh": "给先做中间材料就能做的配方加上标记：以琥珀色显示「先制作」，并提供「连同中间材料一起制作」按钮。关闭后两者都不显示，队列里的订单仍会先做中间材料。",
+      "text": "Marque les recettes faisables une fois leurs pièces fabriquées : elles affichent « D'abord » en orange et un bouton « Fabriquer avec les pièces ». Désactivé, les deux sont cachés, et les commandes en file font quand même les pièces."
+    },
+    "CraftingHub.config.Interface.UiScale": {
+      "en": "How big Crafting Hub's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Crafting Hub 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Taille des fenêtres, panneaux et messages de Crafting Hub, en pourcentage, de 75 à 200. Mettez 0 pour utiliser le réglage UiScale d'Exiled's Toolkit."
+    },
+    "CraftingHub.config.Queue.ResumeOnReopen": {
+      "en": "Closing a workbench pauses a running queue, and it carries on when you open a workbench again. Off: closing stops the queue, and you press \"Craft queue\" to carry on.",
+      "zh": "关掉工作台时，正在制作的队列会暂停，再次打开工作台后自动继续。关闭本选项后，关掉工作台会停止队列，要点「制作队列」才会继续。",
+      "text": "Fermer un établi met la file en pause, et elle reprend quand vous en rouvrez un. Désactivé : fermer arrête la file, et il faut cliquer sur Fabriquer la file pour continuer."
+    },
+    "CraftingHub.config.Queue.OtherBenches": {
+      "en": "A paused queue carries on at whichever workbench you open next. Off: it waits for the workbench it was running on. Only matters when ResumeOnReopen is on.",
+      "zh": "暂停的队列会在你下一个打开的工作台继续，不一定是原来那台。关闭本选项后，只会在原来那台工作台继续。只在 ResumeOnReopen 开启时有用。",
+      "text": "Une file en pause reprend au prochain établi ouvert, quel qu'il soit. Désactivé : elle attend l'établi où elle tournait. Ne sert que si ResumeOnReopen est activé."
+    },
+    "CraftingHub.config.Storage.UseAllHomeStorages": {
+      "en": "Workbenches use materials from every storage in your home, not only the storages linked to them. Off: only the linked storages, like without the mod.",
+      "zh": "工作台可以使用家里所有储物家具中的材料，不只是接入它的那几个。关闭后只用接入的储物家具，和没装模组时一样。",
+      "text": "Les établis utilisent les matériaux de tous les rangements de la maison, pas seulement ceux qui leur sont reliés. Désactivé : seulement les rangements reliés, comme sans le mod."
+    },
+    "CraftingHub.config.Targets.KeepStocked": {
+      "en": "Adds a bell to every recipe card and a \"Keep in stock\" tab beside the queue. Each time you open a workbench, crafts are queued to bring kept items back up to their counts.",
+      "zh": "在每张配方卡上加一个铃铛，并在队列旁边加「保持库存」标签页。每次打开工作台，都会把需要的制作加入队列，让这些物品补回你设定的数量。",
+      "text": "Ajoute une cloche à chaque fiche de recette et un onglet « Garder en stock » à côté de la file. Chaque fois que vous ouvrez un établi, de quoi revenir aux quantités voulues est mis en file."
+    },
+    "CraftingHub.config.Targets.AutoStart": {
+      "en": "After kept items are topped up, start the queue by itself if nothing else was in it. Off: the crafts are only queued, and you press \"Craft queue\" yourself.",
+      "zh": "补充库存后，如果队列里原本没有别的订单，就自动开始制作。关闭后只加入队列，需要你自己点「制作队列」。",
+      "text": "Après le complément des stocks, lance la file toute seule si elle ne contenait rien d'autre. Désactivé : les fabrications sont seulement mises en file, et vous cliquez vous-même sur Fabriquer la file."
+    }
+  }
+}
