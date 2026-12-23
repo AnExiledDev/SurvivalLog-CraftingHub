@@ -32,7 +32,7 @@ Every craft goes through the same clicks you would make on the workbench (pick t
 
 Crafting Hub adds no data of its own to your save. Keep-stocked counts are kept in a separate file (see [Keep stocked](#keep-stocked)). The crafts it runs are real crafts. They use up materials from any storage in your home and add the results, exactly as if you had clicked them yourself. You can remove it at any time. Workbenches go back to their linked storages, and nothing already crafted changes.
 
-The panel and every message follow the game's language: English or Simplified Chinese. Recipe and item names are the ones the game uses.
+The panel and its messages follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. Recipe and item names are the ones the game uses.
 
 ## How it works
 
