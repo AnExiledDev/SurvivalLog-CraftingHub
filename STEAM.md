@@ -15,7 +15,7 @@ Description (Steam BBCode):
 [*]Doesn't work with BetterCrafting. Remove BetterCrafting first.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
 A workbench normally only uses its linked storages and makes one recipe at a time. Crafting Hub lets every workbench use every storage in your home, makes the planks and parts in between for you, and crafts a whole queue of recipes in order.
@@ -49,7 +49,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\crafting-hub.log.
 [*]不能和 BetterCrafting 一起使用。请先移除 BetterCrafting。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 工作台平时只使用接入它的储物家具，一次只做一个配方。Crafting Hub 让每个工作台都能使用家里所有的储物家具，自动先做中间需要的木板和零件，还能按顺序制作一整队配方。
