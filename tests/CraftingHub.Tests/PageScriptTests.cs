@@ -207,6 +207,17 @@ public class PageScriptTests
     }
 
     [Fact]
+    public void The_search_box_asks_for_the_input_method_while_it_has_focus_so_chinese_can_be_typed()
+    {
+        var page = BenchWithRecipes();
+
+        page.Run("$('cc-search').focus()");
+        page.Run("$('cc-search').blur()");
+
+        Assert.Equal("[true,false]", page.Text("JSON.stringify(sentActions('SEARCH_FOCUS').map(function (e) { return e.data.ime; }))"));
+    }
+
+    [Fact]
     public void Keys_typed_into_the_search_never_reach_the_games_key_handling_and_enter_leaves_the_box()
     {
         var page = BenchWithRecipes();

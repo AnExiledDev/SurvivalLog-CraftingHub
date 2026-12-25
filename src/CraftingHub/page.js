@@ -237,9 +237,10 @@
   }
 
   // Tells the game a text box has focus, as the page's own search box does, so typing does not move the player.
+  // The game turns the input method on only when ime is sent too, and Chinese cannot be typed without it.
   function sendFocus(win, isFocused) {
     try {
-      send(win, 'SEARCH_FOCUS', { focused: isFocused });
+      send(win, 'SEARCH_FOCUS', { focused: isFocused, ime: isFocused });
     } catch (e) {}
   }
 

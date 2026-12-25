@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.12
+
+- Fixed: the search box on the workbench screen now accepts Chinese and other typing that needs an input method.
+- Made for Survival Log 1.2.25264.
+
 ## 0.10.11
 
 - Made for Survival Log 1.2.24806.
