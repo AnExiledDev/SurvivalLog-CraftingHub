@@ -1291,7 +1291,8 @@
     input.addEventListener('keydown', function (e) {
       e.stopPropagation();
 
-      if (e.key === 'Enter') input.blur();
+      // While the input method is open, Enter picks a word. Leaving the box then would turn it off.
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) input.blur();
     });
     title.appendChild(el(doc, 'span', null, say('recipes')));
     title.appendChild(count);

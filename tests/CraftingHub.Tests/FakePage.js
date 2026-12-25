@@ -336,6 +336,8 @@ function fire(target, type, init) {
     type: type,
     target: target,
     key: init && init.key,
+    keyCode: (init && init.keyCode) || 0,
+    isComposing: !!(init && init.isComposing),
     deltaX: (init && init.deltaX) || 0,
     deltaY: (init && init.deltaY) || 0,
     deltaMode: (init && init.deltaMode) || 0,

@@ -217,6 +217,19 @@ public class PageScriptTests
         Assert.Equal("[true,false]", page.Text("JSON.stringify(sentActions('SEARCH_FOCUS').map(function (e) { return e.data.ime; }))"));
     }
 
+    [Theory]
+    [InlineData("{ key: 'Enter', isComposing: true }")]
+    [InlineData("{ key: 'Enter', keyCode: 229 }")]
+    public void Enter_that_picks_a_word_in_the_input_method_stays_in_the_search_box(string enter)
+    {
+        var page = BenchWithRecipes();
+
+        page.Run("$('cc-search').focus()");
+        page.Run("fire($('cc-search'), 'keydown', " + enter + ")");
+
+        Assert.Equal("[true]", page.Text("JSON.stringify(sentActions('SEARCH_FOCUS').map(function (e) { return e.data.focused; }))"));
+    }
+
     [Fact]
     public void Keys_typed_into_the_search_never_reach_the_games_key_handling_and_enter_leaves_the_box()
     {
