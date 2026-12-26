@@ -19,6 +19,8 @@ internal static class Bench
 
     public static RecipeBook Book(params Recipe[] extra) => new(new[] { PlankRecipe, RopeRecipe, CrateRecipe }.Concat(extra));
 
+    public static RecipeBook BookWithLockedRope() => new(new[] { PlankRecipe, CrateRecipe }, id => id == Rope ? "Unlocked at Crafting Level 3" : null);
+
     public static Dictionary<int, int> Mats(params (int Id, int Count)[] pairs) => pairs.ToDictionary(pair => pair.Id, pair => pair.Count);
 
     public static string Name(int id) => id switch
@@ -475,6 +477,15 @@ public class QueueForecastTests
     }
 
     [Fact]
+    public void A_short_order_and_the_heads_up_say_what_unlocks_a_locked_part()
+    {
+        var outlook = QueueForecast.Plan(new[] { Order("crate", 1) }, Bench.BookWithLockedRope(), Bench.Mats((Bench.Log, 2), (Bench.Fibre, 90)), NoKeeps, 4, Bench.Name);
+
+        Assert.Equal((OrderState.Short, "Short: Rope x1 (Unlocked at Crafting Level 3)"), Outlook(outlook, 0));
+        Assert.Equal("Heads up: Crate is short of Rope x1 (Unlocked at Crafting Level 3). The queue will stop there.", outlook.HeadsUp);
+    }
+
+    [Fact]
     public void A_locked_or_unlisted_recipe_says_so()
     {
         var book = new RecipeBook(new[] { Bench.PlankRecipe, Bench.RopeRecipe with { IsLocked = true } });
@@ -564,6 +575,24 @@ public class QueuePlannerTests
         var next = QueuePlanner.Next(new QueueEntry("crate", "Crate", 1), Bench.Book(), Bench.Mats((Bench.Log, 2)), NoKeeps, 4, Bench.Name);
 
         Assert.Equal("Can't make Crate ×1: short of Fibre ×3", Assert.IsType<NextStep.Blocked>(next).Reason);
+    }
+
+    [Fact]
+    public void A_missing_part_the_player_cannot_make_yet_says_what_unlocks_it()
+    {
+        // The game leaves a recipe above the player's level off its list, so the bench has no rope recipe at all.
+        var next = QueuePlanner.Next(new QueueEntry("crate", "Crate", 1), Bench.BookWithLockedRope(), Bench.Mats((Bench.Fibre, 90)), NoKeeps, 4, Bench.Name);
+
+        Assert.Equal("Can't make Crate ×1: short of Log ×2, Rope ×1 (Unlocked at Crafting Level 3)", Assert.IsType<NextStep.Blocked>(next).Reason);
+    }
+
+    [Fact]
+    public void A_part_the_bench_can_make_is_never_called_locked()
+    {
+        var book = new RecipeBook(new[] { Bench.PlankRecipe, Bench.RopeRecipe, Bench.CrateRecipe }, _ => "Unlocked at Crafting Level 3");
+
+        Assert.Equal("", book.LockOf(Bench.Rope));
+        Assert.Equal("Unlocked at Crafting Level 3", book.LockOf(Bench.Nail));
     }
 
     [Fact]

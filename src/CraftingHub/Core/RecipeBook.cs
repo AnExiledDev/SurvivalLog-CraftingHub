@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -23,8 +24,16 @@ public sealed class RecipeBook
     private readonly Dictionary<string, Recipe> _byKey = new();
     private readonly Dictionary<int, Recipe> _producerOf = new();
 
-    public RecipeBook(IEnumerable<Recipe> recipes)
+    private readonly Func<int, string?>? _lockOf;
+
+    /// <param name="lockOf">
+    /// The game's line on what unlocks making an item, null when nothing is locked. The game leaves most locked recipes
+    /// off the bench's list, so the recipes alone cannot tell.
+    /// </param>
+    public RecipeBook(IEnumerable<Recipe> recipes, Func<int, string?>? lockOf = null)
     {
+        _lockOf = lockOf;
+
         foreach (var recipe in recipes)
         {
             if (!_byKey.TryAdd(recipe.Key, recipe)) continue;
@@ -41,6 +50,9 @@ public sealed class RecipeBook
     public Recipe? Find(string key) => _byKey.TryGetValue(key, out var recipe) ? recipe : null;
 
     public Recipe? ProducerOf(int itemId) => _producerOf.TryGetValue(itemId, out var recipe) ? recipe : null;
+
+    /// <summary>What unlocks making this item, or "" when the bench can make it or nothing says it is locked.</summary>
+    public string LockOf(int itemId) => ProducerOf(itemId) == null ? _lockOf?.Invoke(itemId) ?? "" : "";
 
     /// <summary>
     /// The key the game fills a recipe by: its materials, one entry per unit, sorted and joined with commas, as the

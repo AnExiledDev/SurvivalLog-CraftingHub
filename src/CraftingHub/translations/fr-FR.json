@@ -145,6 +145,11 @@
       "zh": "无法制作{0} ×{1}：缺少{2}",
       "text": "Impossible de fabriquer {0} ×{1} : il manque {2}"
     },
+    "CraftingHub.Texts.LockedPart": {
+      "en": "{0} ({1})",
+      "zh": "{0}（{1}）",
+      "text": "{0} ({1})"
+    },
     "CraftingHub.Texts.NoPlan": {
       "en": "Can't work out how to make {0}",
       "zh": "无法安排{0}的制作",

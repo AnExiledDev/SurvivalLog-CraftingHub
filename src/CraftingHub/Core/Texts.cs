@@ -42,6 +42,9 @@ public static class Texts
     public static readonly Phrase NotListed = new("{0} is not in your recipe list yet", "{0}还不在你的配方列表里");
     public static readonly Phrase NotUnlocked = new("{0} is not unlocked yet", "{0}还没有解锁");
     public static readonly Phrase CannotMake = new("Can't make {0} ×{1}: short of {2}", "无法制作{0} ×{1}：缺少{2}");
+
+    /// <summary>A missing part and the game's line on what unlocks making it.</summary>
+    public static readonly Phrase LockedPart = new("{0} ({1})", "{0}（{1}）");
     public static readonly Phrase NoPlan = new("Can't work out how to make {0}", "无法安排{0}的制作");
     public static readonly Phrase CouldNotReadBench = new("Could not read the workbench", "无法读取工作台");
 

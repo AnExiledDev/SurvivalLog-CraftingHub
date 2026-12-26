@@ -115,7 +115,7 @@ public static class QueueForecast
             TakeFromStock(walk);
             Count(walk.Missing);
 
-            if (walk.Missing.Count > 0) return new OrderOutlook(order.Id, OrderState.Short, Texts.NoteShort.Say(_isChinese, Missing(walk.Missing)));
+            if (walk.Missing.Count > 0) return new OrderOutlook(order.Id, OrderState.Short, Texts.NoteShort.Say(_isChinese, QueuePlanner.Missing(walk.Missing, _book, _itemName, 'x', _isChinese)));
 
             if (intermediates.Count > 0) return new OrderOutlook(order.Id, OrderState.MakesFirst, Texts.MakesFirst.Say(_isChinese, JoinTexts.List(_isChinese, intermediates.Select(step => $"{step.Name} x{step.Crafts}"))));
 
@@ -157,9 +157,6 @@ public static class QueueForecast
         {
             foreach (var (itemId, amount) in missing) _missing[itemId] = _missing.GetValueOrDefault(itemId) + amount;
         }
-
-        private string Missing(IReadOnlyDictionary<int, int> missing) =>
-            JoinTexts.List(_isChinese, missing.OrderBy(pair => pair.Key).Select(pair => $"{_itemName(pair.Key)} x{pair.Value}"));
 
         public static List<MadeOnTheWay> Merged(IEnumerable<CraftStep> steps)
         {

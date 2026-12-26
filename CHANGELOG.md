@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.13
+
+- When the queue is short of a part you can't make yet, it now says what unlocks it: "Can't make Wall Heater ×1: short of Fine Sheet Metal ×1 (Unlocked at Crafting Level 3)". Before, it only said you were short of it, even with plenty of materials.
+
 ## 0.10.12
 
 - Fixed: the search box on the workbench screen now accepts Chinese and other typing that needs an input method.

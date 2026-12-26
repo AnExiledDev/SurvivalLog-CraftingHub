@@ -43,6 +43,7 @@ internal sealed class Workbench
     private static Il2CppSystem.Type? _itemStateType;
 
     private readonly Action<string> _log;
+    private readonly PartLocks _partLocks;
     private readonly CacheScope _scope = new();
     private readonly Dictionary<string, Recipe?> _recipes = new();
     private readonly Dictionary<string, IReadOnlyList<DyedVariant>> _variants = new();
@@ -59,6 +60,7 @@ internal sealed class Workbench
     public Workbench(Action<string> log)
     {
         _log = log;
+        _partLocks = new PartLocks(log);
     }
 
     /// <summary>Goes up every time the game rebuilds the recipe list.</summary>
@@ -117,7 +119,7 @@ internal sealed class Workbench
         }
 
         // Base recipes go in first, so a product both make is planned from the plain recipe.
-        var book = new RecipeBook(recipes.Concat(colored.Select(pair => pair.Variant.Recipe)));
+        var book = new RecipeBook(recipes.Concat(colored.Select(pair => pair.Variant.Recipe)), _partLocks.For);
 
         LogYieldOnce(book);
 

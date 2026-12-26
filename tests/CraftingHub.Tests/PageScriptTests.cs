@@ -637,6 +637,7 @@ public class PageScriptTests
         Assert.Equal("Ready", page.Text("queueRow(0).querySelector('.cc-qst').textContent"));
         Assert.Equal("Short: Fibre x2", page.Text("queueRow(1).querySelector('.cc-qst').textContent"));
         Assert.True(page.Truth("queueRow(1).classList.contains('short')"));
+        Assert.Contains("white-space:normal", page.Text("cssRule('.cc-qst.cc-st-short')"));
         Assert.Equal("2 orders, 3 crafts", page.Text("$('cc-actions').querySelector('.cc-dim').textContent"));
     }
 

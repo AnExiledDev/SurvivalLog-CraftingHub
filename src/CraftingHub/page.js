@@ -558,6 +558,8 @@
     '.cc-qsub{font-size:12px;color:#a89a82}',
     '.cc-qcost{display:inline-flex;align-items:center;gap:2px;margin-left:8px}',
     '.cc-qst{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    // What an order is short of and what unlocks it is the part to read, so it is never cut off.
+    '.cc-qst.cc-st-short{white-space:normal;overflow-wrap:break-word}',
     '.cc-prog{height:4px;background:rgba(255,240,210,.08);border-radius:2px;overflow:hidden;margin-top:4px}',
     '.cc-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .5s linear;background:linear-gradient(90deg,#c08a1e,#FFC83A)}',
     '.cc-prog.paused i{background:linear-gradient(90deg,#7a6a44,#a99560)}',

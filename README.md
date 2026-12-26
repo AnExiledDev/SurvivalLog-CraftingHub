@@ -50,7 +50,7 @@ A run stops with a message in the status line when:
 
 - the workbench window closes and `ResumeOnReopen` is off ("The workbench was closed, so the queue stopped. Press Craft queue to carry on.")
 - a recipe is not in your recipe list yet or not unlocked yet
-- your house is short of something ("Can't make ...: short of ...")
+- your house is short of something ("Can't make ...: short of ..."). For a part you can't make yet, it also says what unlocks it, like "(Unlocked at Crafting Level 3)".
 - you are out of stamina ("Out of stamina: Repair Parts needs 8 per craft, you have 3"). The Workbench tab also shows your stamina, the stamina each craft takes, and a "Stamina too low to craft" bar while you cannot afford the next craft.
 - the game locks the recipe (the game's lock reason is shown), or the workbench holds more than one craft's worth of materials
 - the workbench is stuck after a craft and stays stuck (close it and open it again, and the queue carries on)
