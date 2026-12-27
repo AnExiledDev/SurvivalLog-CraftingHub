@@ -47,6 +47,87 @@ function poll() {
 
 // Every change made to any page's elements: a node added or taken away, or its text or classes set.
 var domWrites = 0;
+// The elements written to since resetTouched (classes, text, an attribute, or a child added or taken away), and every
+// element made: what the icon wall's tests count.
+var touched = [];
+var nodesMade = 0;
+
+function touch(element) {
+  touched.push(element);
+}
+
+function resetTouched() {
+  touched = [];
+  nodesMade = 0;
+}
+
+// How many of the wall's tiles were written to, counting a write to anything inside a tile as one to the tile.
+function tilesTouched() {
+  var tiles = [];
+
+  touched.forEach(function (element) {
+    for (var e = element; e; e = e.parentElement) {
+      if (!e.classList || !e.classList.contains('cc-ic')) continue;
+
+      if (tiles.indexOf(e) < 0) tiles.push(e);
+
+      break;
+    }
+  });
+
+  return tiles.length;
+}
+
+// The page's animation frames: queued until the test runs the next frame, as the browser runs them before it paints.
+var pendingFrames = [];
+var frameSeq = 0;
+
+function nextFrame() {
+  var due = pendingFrames;
+
+  pendingFrames = [];
+  due.forEach(function (frame) { frame.callback(now); });
+}
+
+// IntersectionObserver as far as the wall uses it: what each observer watches, and a way to scroll a marker into view.
+var observers = [];
+
+var FakeObserver = class {
+  constructor(callback, options) {
+    this.callback = callback;
+    this.options = options;
+    this.targets = [];
+    observers.push(this);
+  }
+
+  observe(target) {
+    if (this.targets.indexOf(target) < 0) this.targets.push(target);
+  }
+
+  unobserve(target) {
+    this.targets = this.targets.filter(function (t) { return t !== target; });
+  }
+
+  disconnect() {
+    var observer = this;
+
+    this.targets = [];
+    observers = observers.filter(function (o) { return o !== observer; });
+  }
+};
+
+// Every watched element scrolled into view.
+function seeMarkers() {
+  observers.slice().forEach(function (observer) {
+    var seen = observer.targets.map(function (target) { return { target: target, isIntersecting: true }; });
+
+    if (seen.length) observer.callback(seen);
+  });
+}
+
+function watchedCount() {
+  return observers.reduce(function (sum, observer) { return sum + observer.targets.length; }, 0);
+}
 
 var FakeElement = class {
   constructor(doc, tagName) {
@@ -96,6 +177,7 @@ var FakeElement = class {
   get className() { return this.classes.join(' '); }
 
   set className(value) {
+    touch(this);
     domWrites += 1;
     this.classes = String(value).split(' ').filter(function (name) { return name; });
   }
@@ -121,6 +203,7 @@ var FakeElement = class {
   get textContent() { return this.text + this.children.map(function (child) { return child.textContent; }).join(''); }
 
   set textContent(value) {
+    touch(this);
     domWrites += 1;
     this.clear();
     this.text = value == null ? '' : String(value);
@@ -147,7 +230,10 @@ var FakeElement = class {
 
   getAttribute(name) { return this.hasAttribute(name) ? this.attrs[name] : null; }
 
-  setAttribute(name, value) { this.attrs[name] = String(value); }
+  setAttribute(name, value) {
+    touch(this);
+    this.attrs[name] = String(value);
+  }
 
   appendChild(child) {
     return this.insertBefore(child, null);
@@ -159,6 +245,7 @@ var FakeElement = class {
     var index = before ? this.children.indexOf(before) : -1;
 
     domWrites += 1;
+    touch(this);
     child.parentElement = this;
 
     if (index < 0) this.children.push(child);
@@ -169,6 +256,7 @@ var FakeElement = class {
 
   removeChild(child) {
     domWrites += 1;
+    touch(this);
     this.children = this.children.filter(function (c) { return c !== child; });
     child.parentElement = null;
 
@@ -219,6 +307,14 @@ var FakeElement = class {
     var capture = options === true || !!(options && options.capture);
 
     this.listeners.push({ type: type, listener: listener, capture: capture, once: !!(options && options.once) });
+  }
+
+  removeEventListener(type, listener, options) {
+    var capture = options === true || !!(options && options.capture);
+
+    this.listeners = this.listeners.filter(function (entry) {
+      return entry.type !== type || entry.listener !== listener || entry.capture !== capture;
+    });
   }
 
   click() {
@@ -283,6 +379,8 @@ var FakeDocument = class {
   }
 
   createElement(tagName) {
+    nodesMade += 1;
+
     return new FakeElement(this, tagName);
   }
 
@@ -321,6 +419,10 @@ var FakeDocument = class {
 
   addEventListener(type, listener, options) {
     FakeElement.prototype.addEventListener.call(this, type, listener, options);
+  }
+
+  removeEventListener(type, listener, options) {
+    FakeElement.prototype.removeEventListener.call(this, type, listener, options);
   }
 };
 
@@ -399,6 +501,52 @@ var posted = [];
 window.vuplex = {
   postMessage: function (message) { posted.push(message); }
 };
+
+// The root page's own events, which other mods use to tell the hub something changed.
+window.listeners = [];
+window.addEventListener = function (type, listener, options) {
+  FakeElement.prototype.addEventListener.call(window, type, listener, options);
+};
+window.removeEventListener = function (type, listener, options) {
+  FakeElement.prototype.removeEventListener.call(window, type, listener, options);
+};
+window.dispatchEvent = function (event) {
+  notify(window, event, null);
+
+  return true;
+};
+
+function CustomEvent(type) {
+  this.type = type;
+}
+
+// Storage Hub's bag column (window.__slbagcolumn, version 1) as a test sees it: each mount, what the hub asked it to
+// light, and each unmount. A refusing column returns no handle, as one that does not support the workbench.
+function fakeBagColumn(isRefusing) {
+  var column = { v: 1, mounts: [], needs: [], unmounts: 0 };
+
+  column.mount = function (host, options) {
+    column.mounts.push({ host: host, options: options });
+
+    if (isRefusing) return null;
+
+    return {
+      need: function (ids) { column.needs.push(ids.join(',')); },
+      setOwner: function () {},
+      unmount: function () { column.unmounts += 1; }
+    };
+  };
+  window.__slbagcolumn = column;
+  window.dispatchEvent(new CustomEvent('slbagcolumn'));
+
+  return column;
+}
+
+// Storage Hub's BagColumn setting turned off.
+function dropBagColumn() {
+  window.__slbagcolumn = null;
+  window.dispatchEvent(new CustomEvent('slbagcolumn'));
+}
 
 // Exiled's Toolkit (ui.js) as far as the hub uses it, once a test loads it: what was handed to it, and the zoom it reads
 // off the style of a node and of each element around it.
@@ -573,6 +721,25 @@ function benchWindow(doc) {
   };
   win.addEventListener = function (type, listener, options) {
     FakeElement.prototype.addEventListener.call(win, type, listener, options);
+  };
+  win.removeEventListener = function (type, listener, options) {
+    FakeElement.prototype.removeEventListener.call(win, type, listener, options);
+  };
+  win.requestAnimationFrame = function (callback) {
+    frameSeq += 1;
+    pendingFrames.push({ id: frameSeq, callback: callback });
+
+    return frameSeq;
+  };
+  win.cancelAnimationFrame = function (id) {
+    pendingFrames = pendingFrames.filter(function (frame) { return frame.id !== id; });
+  };
+  win.IntersectionObserver = FakeObserver;
+  // toggleRecipeFav (ToolTable.html:3659): flips the star, tells the game, and draws the list again.
+  win.toggleRecipeFav = function (recipe) {
+    recipe.isFav = !recipe.isFav;
+    values.core.UnitySendEvent('RECIPE_FAV', { recipeKey: recipe.recipeKey, fav: recipe.isFav });
+    win.renderRecipes(values.lastRecipeData);
   };
   // renderRecipes (ToolTable.html:3038): keeps the data, then draws its own list again from nothing.
   win.renderRecipes = function (recipes) {
@@ -750,4 +917,67 @@ function isBenchShown() {
 
 function sentActions(action) {
   return bench().sent.filter(function (entry) { return entry.action === action; });
+}
+
+// ---------------------------------------------------------------- the icon wall
+
+// The wall's tiles that exist, and those of them shown.
+function wallTiles() {
+  return benchDoc().querySelectorAll('.cc-ic');
+}
+
+function shownTiles() {
+  return wallTiles().filter(function (tile) { return tile.style.display !== 'none'; });
+}
+
+function wallTile(key) {
+  return wallTiles().filter(function (tile) { return tile.getAttribute('data-key') === key; })[0] || null;
+}
+
+// The wall's control for an action (its data-do), the first one, or the one whose given attribute has the value.
+function wallControl(action, attribute, value) {
+  return benchDoc().all().filter(function (element) {
+    return element.getAttribute('data-do') === action && (!attribute || element.getAttribute(attribute) === value);
+  })[0] || null;
+}
+
+// Typing into the wall's search box.
+function searchWall(text) {
+  typeInto($('cc-wsearch'), text);
+}
+
+// The workbench page going away, as when the player closes the bench.
+function closeBench() {
+  notify(bench(), { type: 'pagehide', target: bench(), stopPropagation: function () {}, preventDefault: function () {} }, null);
+}
+
+// Listeners on the workbench page's window, its document and every element in it, and on the root page.
+function listenerCount() {
+  var doc = benchDoc();
+  var onElements = doc.all().reduce(function (sum, element) { return sum + element.listeners.length; }, 0);
+
+  return bench().listeners.length + doc.listeners.length + onElements + window.listeners.length;
+}
+
+// Recipes enough to fill the wall: count of them, spread over the page's groups, every one makeable.
+function manyRecipes(count) {
+  var recipes = [];
+
+  for (var i = 0; i < count; i++) {
+    recipes.push({ recipeKey: 'r' + i, name: 'Recipe ' + i, icon: 'icon' + i + '.png', noteCategory: 1 + (i % 8), canCraft: true, _mats: [{ id: 2, name: 'Plank', need: 1, have: 9, hasEnough: true }] });
+  }
+
+  return recipes;
+}
+
+// Writes since resetTouched to the wall's own elements; the game's hidden list, which it still rebuilds, is not counted.
+function wallWrites() {
+  var root = benchDoc().getElementById('cc-wroot');
+
+  return touched.filter(function (element) { return !!root && root.contains(element); }).length;
+}
+
+// The wall's bookkeeping on the page, for what a test cannot see in the DOM: how many times it has drawn.
+function wallDraws() {
+  return bench().__ccWall ? bench().__ccWall.draws : -1;
 }

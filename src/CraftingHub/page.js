@@ -127,7 +127,24 @@
     materialsTip: 'Show or hide every material the queue uses',
     amountTip: 'How many crafts Add puts in the queue',
     plainTip: 'Plain, no dye',
-    dyeTip: '{0}: takes {1} dye per craft, you have {2}'
+    dyeTip: '{0}: takes {1} dye per craft, you have {2}',
+    filterFavorites: 'Favorites',
+    pickHint: 'Pick a recipe to see what it needs.',
+    youOwn: 'You own {0}',
+    favoriteTip: 'Mark as a favorite',
+    unfavoriteTip: 'Take off your favorites',
+    keepOff: 'Off',
+    needsHead: 'Needs',
+    stillNeed: 'Still need',
+    madeFirst: 'Made first',
+    max: 'Max',
+    maxTip: 'As many as you can make',
+    craftNow: 'Craft',
+    craftNowTip: 'Make this many now, making the parts first',
+    addToQueue: 'Add to queue',
+    usesItem: 'Uses {0}',
+    usesItemTip: 'Show every recipe again',
+    wallQueueEmpty: 'The queue is empty. Pick a recipe and press Add to queue.'
   };
 
   // The plugin's order states, as the colours the list uses for the same meaning.
@@ -370,12 +387,12 @@
     if (action === 'RECIPE_CLICK' && data && data.recipeKey) {
       selectedKey = data.recipeKey;
 
-      if (!isQueueActing) showView(win, 'bench');
+      if (!isQueueActing && !win.__ccWall) showView(win, 'bench');
 
       refresh();
     }
 
-    if (isDropOnBench(win, action, data)) showView(win, 'bench');
+    if (!win.__ccWall && isDropOnBench(win, action, data)) showView(win, 'bench');
   }
 
   // The page sends ITEM_MOVE for a drag from one of its grids and GROUND_PICK_TO for one from the ground row.
@@ -602,7 +619,123 @@
     '.cc-panel:empty{display:none}',
     '.cc-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}',
     '.cc-plan{color:#e9b955;text-align:center}',
-    '.cc-panel .btn{padding:5px 14px;font-size:12px}'
+    '.cc-panel .btn{padding:5px 14px;font-size:12px}',
+    // The icon wall: bright and warm, flat colours, no shadows or filters, and every scrolling part kept to itself.
+    '.combined-panel.cc-walled .notes-section{display:none!important}',
+    '.combined-panel.cc-walled .workbench-section{order:1}',
+    '.ui-container.cc-bagcol-on .backpack-panel{display:none!important}',
+    '.cc-bagcol{width:400px;flex:none;align-self:stretch;min-height:0}',
+    '.cc-wroot{order:0;display:flex;flex-direction:column;gap:10px;margin-right:14px;padding:12px;background:#f3e3c3;border-radius:12px;color:#3b2412;font-size:13px}',
+    '.cc-wrow{display:flex;gap:12px;min-height:0}',
+    '.cc-wall{width:640px;display:flex;flex-direction:column;gap:8px;min-width:0}',
+    '.cc-wtitle{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#7a3e12}',
+    '.cc-wtitle .cc-wcount{font-size:13px;font-weight:600;color:#8a6a44}',
+    '.cc-wtitle .fpx-entry{margin-left:auto;font-weight:400;text-transform:none;text-shadow:none}',
+    '.cc-wcats,.cc-wfilters{display:flex;flex-wrap:wrap;gap:6px}',
+    '.cc-wcat{display:flex;align-items:center;justify-content:center;min-width:40px;height:34px;padding:0 8px;border:0;border-bottom:3px solid #c9a46a;border-radius:8px;background:#fff4dc;color:#3b2412;font-weight:800;cursor:pointer}',
+    '.cc-wcat img{width:22px;height:22px}',
+    '.cc-wcat:hover,.cc-wchip:hover,.cc-wbtn:hover{background:#ffe7b0}',
+    '.cc-wcat.on{background:#ffc933}',
+    '.cc-wchip{border:0;border-radius:14px;padding:4px 12px;background:#fff4dc;color:#5a3a1a;font-size:13px;font-weight:700;cursor:pointer}',
+    '.cc-wchip b{margin-left:6px;color:#a0784a}',
+    '.cc-wchip.on{background:#e8742a;color:#fff}',
+    '.cc-wchip.on b{color:#ffe7b0}',
+    '.cc-wfind{display:flex;align-items:center;gap:6px;padding:0 6px;background:#fffaf0;border:2px solid #e2c48e;border-radius:10px}',
+    '.cc-wfind input{flex:1;min-width:0;padding:7px 4px;border:0;outline:none;background:transparent;color:#3b2412;font-size:14px}',
+    '.cc-wx{padding:2px 6px;border:0;background:transparent;color:#a0784a;font-size:14px;cursor:pointer}',
+    '.cc-wx:hover{color:#d9412b}',
+    '.cc-wbag{display:flex;align-items:center;gap:8px;padding:4px 10px;background:#ffe7b0;border-radius:8px;font-weight:700}',
+    '.cc-wlist{height:560px;overflow-y:auto;padding-right:4px;contain:content}',
+    '.cc-wgrp{margin-bottom:10px;padding:6px 8px;background:#fbeed2;border-left:5px solid #c9a46a;border-radius:10px}',
+    '.cc-wghead{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#5a3a1a;font-weight:800}',
+    '.cc-wghead img{width:20px;height:20px}',
+    '.cc-wghead em{font-style:normal;font-weight:600;color:#a0784a}',
+    '.cc-wtiles{display:flex;flex-wrap:wrap;gap:6px}',
+    '.cc-wmore{height:1px}',
+    '.cc-wempty{padding:24px 8px;color:#8a6a44;text-align:center}',
+    '.cc-ic{position:relative;width:64px;height:64px;box-sizing:border-box;border:2px solid #9aa0a6;border-radius:10px;background:#fffaf0;cursor:pointer;contain:content}',
+    '.cc-ic:hover{background:#fff0c8}',
+    '.cc-ic.k-now{border-color:#5cb84a}',
+    '.cc-ic.k-via{border-color:#f0a020}',
+    '.cc-ic.k-short{border-color:#ef5a45}',
+    '.cc-ic.k-locked{background:#ece6dc}',
+    '.cc-ic.sel{background:#ffe08a;outline:2px solid #e8742a}',
+    '.cc-ici{position:absolute;left:14px;top:11px;width:34px;height:34px;object-fit:contain}',
+    '.cc-ic.k-locked .cc-ici{opacity:.45}',
+    '.cc-ic b{position:absolute;right:2px;top:1px;width:12px;font-size:11px;line-height:12px;font-weight:900;text-align:center}',
+    '.cc-ic.k-now b{color:#3f9a30}',
+    '.cc-ic.k-via b{color:#c27c0e}',
+    '.cc-ic.k-short b{color:#d9412b}',
+    '.cc-ic u{display:none;position:absolute;left:2px;top:1px;font-size:11px;line-height:12px;text-decoration:none;color:#e0a800}',
+    '.cc-ic.fav u{display:block}',
+    '.cc-ic i{display:none;position:absolute;left:3px;top:2px;width:8px;height:8px;border-radius:4px 4px 1px 1px;background:#e0a800}',
+    '.cc-ic.kept i{display:block}',
+    '.cc-ic.fav.kept i{top:15px}',
+    '.cc-ic em{position:absolute;right:2px;bottom:2px;max-width:58px;padding:0 3px;border-radius:4px;background:#2b1a0e;color:#fff;font-style:normal;font-size:10px;font-weight:800;line-height:13px;white-space:nowrap;overflow:hidden}',
+    '.cc-ic em:empty{display:none}',
+    '.cc-ic em.low{color:#ffc933}',
+    '.cc-ic em.long{font-size:9px}',
+    '.cc-wside{width:300px;display:flex;flex-direction:column}',
+    '.cc-wdet{flex:1;display:flex;flex-direction:column;gap:8px;max-height:690px;padding:12px;overflow-y:auto;background:#f7e6c4;border-radius:10px;contain:content}',
+    '.cc-whint{padding:20px 6px;color:#8a6a44;text-align:center}',
+    '.cc-wdtop{display:flex;align-items:flex-start;gap:10px}',
+    '.cc-wplate{position:relative;width:72px;height:72px;flex:none;background:#fffaf0;border:2px solid #e2c48e;border-radius:12px}',
+    '.cc-wplate img{position:absolute;left:8px;top:8px;width:56px;height:56px;object-fit:contain}',
+    '.cc-wplate em{position:absolute;right:3px;bottom:3px;padding:0 4px;border-radius:4px;background:#2b1a0e;color:#fff;font-style:normal;font-size:11px;font-weight:800}',
+    '.cc-wdname{font-size:17px;font-weight:800}',
+    '.cc-wst{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:10px;background:#9aa0a6;color:#fff;font-size:12px;font-weight:800}',
+    '.cc-wst.k-now{background:#5cb84a}',
+    '.cc-wst.k-via{background:#f0a020}',
+    '.cc-wst.k-short{background:#ef5a45}',
+    '.cc-wown{margin-top:4px;color:#6a4a2a}',
+    '.cc-wfav{margin-left:auto;padding:0 4px;border:0;background:transparent;color:#c9a46a;font-size:22px;cursor:pointer}',
+    '.cc-wfav.on{color:#e0a800}',
+    '.cc-wh{margin-top:4px;color:#7a3e12;font-weight:800}',
+    '.cc-wln{display:flex;align-items:center;gap:6px}',
+    '.cc-wln img{width:22px;height:22px;flex:none;object-fit:contain}',
+    '.cc-wln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.cc-wln b.ok{color:#3f9a30}',
+    '.cc-wln b.no{color:#d9412b}',
+    '.cc-whow{padding-left:28px;color:#8a6a44;font-size:12px}',
+    '.cc-wdyes{display:flex;flex-wrap:wrap;gap:8px}',
+    '.cc-wdye{position:relative;width:24px;height:24px;padding:0;border:2px solid #fffaf0;border-radius:12px;background:#d8cbb4;cursor:pointer}',
+    '.cc-wdye.on{border-color:#e8742a}',
+    '.cc-wdye.out{opacity:.5}',
+    '.cc-wdye em{position:absolute;right:-7px;bottom:-7px;padding:0 3px;border-radius:4px;background:#2b1a0e;color:#fff;font-style:normal;font-size:9px;line-height:12px}',
+    '.cc-wkeep,.cc-wstep{display:flex;align-items:center;gap:6px}',
+    '.cc-wkeep i{width:10px;height:10px;border-radius:5px 5px 1px 1px;background:#e0a800}',
+    '.cc-wbtn{min-width:30px;height:30px;padding:0 8px;border:0;border-radius:8px;background:#fff4dc;color:#5a3a1a;font-weight:800;cursor:pointer}',
+    '.cc-wval{min-width:36px;text-align:center;font-weight:800}',
+    '.cc-wbuy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:6px}',
+    '.cc-wgo{height:36px;padding:0 16px;border:0;border-radius:8px;background:#5cb84a;color:#fff;font-size:14px;font-weight:800;cursor:pointer}',
+    '.cc-wgo:hover{background:#4ea53e}',
+    '.cc-wgo.add{background:#e8742a}',
+    '.cc-wgo.add:hover{background:#d4651f}',
+    '.cc-wgo[disabled],.cc-wbtn[disabled]{opacity:.45;cursor:default}',
+    '.cc-wqueue{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:#e9c98f;border-radius:10px}',
+    '.cc-wqhead{display:flex;align-items:center;gap:10px;color:#5a3a1a;font-weight:800}',
+    '.cc-wqnote{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
+    '.cc-wqnote.bad{color:#b8321f}',
+    '.cc-wpill{padding:2px 10px;border-radius:10px;background:#fff4dc;font-size:12px}',
+    '.cc-wpill.running{background:#5cb84a;color:#fff}',
+    '.cc-wpill.paused{background:#f0a020;color:#fff}',
+    '.cc-wqlist{display:flex;gap:8px;min-height:74px;overflow-x:auto;contain:content}',
+    '.cc-wqrow{flex:none;width:200px;display:flex;align-items:center;gap:6px;padding:6px;background:#fffaf0;border:2px solid #e2c48e;border-radius:10px}',
+    '.cc-wqrow.active{border-color:#5cb84a}',
+    '.cc-wqrow.short{border-color:#ef5a45}',
+    '.cc-wqrow.drag{opacity:.6}',
+    '.cc-wqrow.drop{border-color:#e8742a}',
+    '.cc-wqh{color:#a0784a;font-size:14px;cursor:grab}',
+    '.cc-wqrow img{width:30px;height:30px;flex:none;object-fit:contain}',
+    '.cc-wqmain{flex:1;min-width:0}',
+    '.cc-wqname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}',
+    '.cc-wqsub{color:#8a6a44;font-size:11px}',
+    '.cc-wqst{max-height:28px;overflow:hidden;font-size:11px;font-weight:700;line-height:14px}',
+    '.cc-wqst.now{color:#3f9a30}',
+    '.cc-wqst.via{color:#c27c0e}',
+    '.cc-wqst.short{color:#d9412b}',
+    '.cc-wqempty{padding:8px;color:#8a6a44}',
+    '.cc-wqact{display:flex;justify-content:flex-end;gap:6px}'
   ].join('');
 
   function addStyle(doc) {
@@ -2340,6 +2473,1240 @@
     panel.appendChild(actions);
   }
 
+  // ---------------------------------------------------------------- the icon wall ([Screen] NewLayout)
+
+  // The new screen, shown while the plugin sends a wall in its view: every recipe as a small tile grouped by category,
+  // the picked recipe's details beside them, the queue along the bottom and the bench always in view. The game's
+  // recipe list stays in the page, hidden and still fed, so turning the setting off brings the old screen back.
+  // Drawing waits for the next animation frame, so any number of changes in one frame draw once, and each part is
+  // drawn again only when what it shows changed. A tile is made once per recipe and kept; a change rewrites only what
+  // differs on it. Clicks, typing and drags are heard once on the wall's root.
+  var WALL_ROOT = 'cc-wroot';
+  var WALL_FIRST = 40;
+  var WALL_MORE = 40;
+  var BAG_HOST = 'cc-bagcol';
+  var WALL_FILTERS = [
+    { id: 'all', label: 'filterAll' },
+    { id: 'can', label: 'filterNow' },
+    { id: 'fav', label: 'filterFavorites' },
+    { id: 'kept', label: 'filterKept' },
+    { id: 'unlocked', label: 'filterUnlocked' }
+  ];
+  // Each category's colour, by the game's category id (NOTE_CAT_META); 0 is "other".
+  var GROUP_COLORS = { 0: '#8d8478', 1: '#e8a23a', 2: '#4f9fd8', 3: '#d9534f', 4: '#5fae4e', 5: '#e0a800', 6: '#8a6fc9', 7: '#e07b9a', 8: '#b07a4f' };
+  var STATE_MARK = { now: String.fromCharCode(0x2713), via: '+', short: GLYPH.cross, locked: '' };
+  var STAR = String.fromCharCode(0x2605);
+  // The pages showing the wall, so the one listener on the root page for the bag column reaches each of them.
+  var walls = [];
+
+  function renderWall(win) {
+    try {
+      // The game can rebuild its page under the wall; the wall is then put up again from scratch.
+      if (win.__ccWall && !win.__ccWall.root.isConnected) leaveWall(win);
+      if (!win.__ccWall) enterWall(win);
+
+      takePlanButton(win.document);
+      scheduleWall(win);
+    } catch (e) {
+      win.__ccUi.renderFailures += 1;
+      leaveWall(win);
+      throw e;
+    }
+  }
+
+  function enterWall(win) {
+    var doc = win.document;
+    var panel = doc.querySelector('.combined-panel');
+
+    if (!panel || !doc.querySelector('.workbench-section')) throw new Error('the workbench page has no bench panel');
+
+    if (doc.getElementById('cc-mid') || doc.getElementById(BENCH_TAB) || panel.classList.contains('cc-hub')) removeHub(win);
+
+    var wall = {
+      win: win,
+      root: null,
+      list: null,
+      tiles: {},
+      sections: {},
+      cats: {},
+      chips: {},
+      observer: null,
+      limit: WALL_FIRST,
+      frame: 0,
+      isDirty: false,
+      isPressed: false,
+      needsFit: false,
+      filter: 'all',
+      group: ALL_GROUPS,
+      query: '',
+      pick: '',
+      pickDrawn: '',
+      amount: 1,
+      bagPick: 0,
+      bagName: '',
+      bag: { api: null, handle: null, host: null, mount: null, refusedBy: null, needKey: '' },
+      drag: null,
+      draws: 0,
+      removers: []
+    };
+
+    win.__ccWall = wall;
+    wall.root = buildWall(win, wall);
+    panel.classList.add('cc-walled');
+    panel.appendChild(wall.root);
+    wireWall(win, wall);
+    watchMarker(win, wall);
+    sizeColumn(win, wall.root, doc.querySelector('.ui-container') || panel);
+    joinWalls(win);
+    // A page loaded afresh starts with nothing picked, so the plugin drops a pick left from the page before.
+    post('pick||1');
+    win.__ccLayout = null;
+    refit(win);
+  }
+
+  // Takes the wall off whole and leaves the page as the game drew it. Safe to call on a page that is going away.
+  function leaveWall(win) {
+    var wall = win.__ccWall;
+
+    if (!wall) return;
+
+    var doc = win.document;
+    var panel = doc.querySelector('.combined-panel');
+    var input = doc.getElementById('cc-wsearch');
+
+    // Blurred while its listener is still on, so the game hears that typing is over.
+    if (input && doc.activeElement === input) input.blur();
+
+    win.__ccWall = null;
+    leaveWalls(win);
+    wall.removers.forEach(function (remove) { remove(); });
+    wall.removers = [];
+    endWallDrag(wall);
+    if (wall.observer) wall.observer.disconnect();
+    if (wall.frame && typeof win.cancelAnimationFrame === 'function') win.cancelAnimationFrame(wall.frame);
+    wall.frame = 0;
+    dropBag(wall);
+    showBagColumn(wall, false);
+    returnPlanButton(doc);
+    if (wall.root) wall.root.remove();
+    if (panel) panel.classList.remove('cc-walled');
+    win.__ccLayout = null;
+    refit(win);
+  }
+
+  // Listens on target for as long as the wall is up; leaveWall takes every one of these off again.
+  function listen(wall, target, type, listener, capture) {
+    target.addEventListener(type, listener, !!capture);
+    wall.removers.push(function () { target.removeEventListener(type, listener, !!capture); });
+  }
+
+  function wireWall(win, wall) {
+    var doc = win.document;
+    var root = wall.root;
+
+    listen(wall, root, 'click', function (e) { wallClick(win, e); });
+    listen(wall, root, 'input', function (e) { wallInput(win, e); });
+    listen(wall, root, 'keydown', function (e) { wallKey(e); });
+    listen(wall, root, 'mousedown', function (e) { wallPress(win, e); });
+    listen(wall, root, 'focus', function (e) { if (isSearchBox(e.target)) sendFocus(win, true); }, true);
+    listen(wall, root, 'blur', function (e) { if (isSearchBox(e.target)) sendFocus(win, false); }, true);
+    listen(wall, doc, 'mouseup', function () { wallRelease(win, true); }, true);
+    listen(wall, doc, 'mouseout', function (e) { if (!e.relatedTarget) wallRelease(win, false); });
+    listen(wall, win, 'blur', function () { wallRelease(win, false); });
+    // A page that goes away takes its wall with it, and nothing the wall set up on the root page is left behind.
+    listen(wall, win, 'pagehide', function () { leaveWall(win); });
+  }
+
+  function isSearchBox(node) {
+    return !!node && node.id === 'cc-wsearch';
+  }
+
+  // Tiles past the first few dozen are made only as the list is scrolled toward them: one observer watches one marker
+  // under the last tile shown. A page without IntersectionObserver gets every tile at once.
+  function watchMarker(win, wall) {
+    var Observer = win.IntersectionObserver;
+
+    if (typeof Observer !== 'function') {
+      wall.limit = Infinity;
+
+      return;
+    }
+
+    wall.observer = new Observer(function (seen) {
+      var isNear = seen.some(function (entry) { return entry.isIntersecting; });
+
+      if (!isNear || win.__ccWall !== wall || !wall.isMarkerShown) return;
+
+      wall.limit += WALL_MORE;
+      scheduleWall(win);
+    }, { root: wall.list, rootMargin: '200px' });
+  }
+
+  // ---------------------------------------------------------------- the wall's parts
+
+  function buildWall(win, wall) {
+    var doc = win.document;
+    var root = el(doc, 'div', 'cc-wroot');
+    var row = el(doc, 'div', 'cc-wrow');
+    var side = el(doc, 'div', 'cc-wside');
+
+    root.id = WALL_ROOT;
+    row.appendChild(buildWallList(win, wall));
+    wall.details = el(doc, 'div', 'cc-wdet');
+    wall.details.id = 'cc-wdet';
+    side.appendChild(wall.details);
+    row.appendChild(side);
+    root.appendChild(row);
+    root.appendChild(buildWallQueue(doc, wall));
+
+    return root;
+  }
+
+  function buildWallList(win, wall) {
+    var doc = win.document;
+    var column = el(doc, 'div', 'cc-wall');
+    var title = el(doc, 'div', 'cc-wtitle');
+    var find = el(doc, 'div', 'cc-wfind');
+    var input = el(doc, 'input');
+    var bagLine = el(doc, 'div', 'cc-wbag');
+
+    column.id = 'cc-wall';
+    title.id = 'cc-title';
+    wall.titleWord = title.appendChild(el(doc, 'span'));
+    wall.count = title.appendChild(el(doc, 'span', 'cc-wcount'));
+    wall.catRow = column.appendChild(el(doc, 'div', 'cc-wcats'));
+    wall.filterRow = column.appendChild(el(doc, 'div', 'cc-wfilters'));
+    column.insertBefore(title, wall.catRow);
+    input.id = 'cc-wsearch';
+    input.type = 'text';
+    input.spellcheck = false;
+    input.autocomplete = 'off';
+    wall.search = find.appendChild(input);
+    wall.clearSearch = find.appendChild(actionButton(doc, 'cc-wx', GLYPH.cross, 'clear-search'));
+    column.appendChild(find);
+    wall.bagWord = bagLine.appendChild(el(doc, 'span'));
+    wall.bagClear = bagLine.appendChild(actionButton(doc, 'cc-wx', GLYPH.cross, 'bag-clear'));
+    bagLine.style.display = 'none';
+    wall.bagLine = column.appendChild(bagLine);
+    wall.list = column.appendChild(el(doc, 'div', 'cc-wlist'));
+    wall.list.id = 'cc-wlist';
+    wall.marker = wall.list.appendChild(el(doc, 'div', 'cc-wmore'));
+    wall.marker.style.display = 'none';
+    wall.isMarkerShown = false;
+    wall.empty = wall.list.appendChild(el(doc, 'div', 'cc-wempty'));
+    wall.empty.style.display = 'none';
+    WALL_FILTERS.forEach(function (filter) {
+      var chip = actionButton(doc, 'cc-wchip', null, 'filter');
+
+      chip.setAttribute('data-filter', filter.id);
+      chip.appendChild(el(doc, 'span'));
+      chip.appendChild(el(doc, 'b'));
+      wall.chips[filter.id] = wall.filterRow.appendChild(chip);
+    });
+
+    return column;
+  }
+
+  function buildWallQueue(doc, wall) {
+    var strip = el(doc, 'div', 'cc-wqueue');
+
+    strip.id = 'cc-wqueue';
+    wall.queue = strip;
+
+    return strip;
+  }
+
+  // A button the wall's one click listener acts on, by what data-do names.
+  function actionButton(doc, className, text, action) {
+    var node = el(doc, 'button', className, text);
+
+    node.type = 'button';
+    node.setAttribute('data-do', action);
+
+    return node;
+  }
+
+  // ---------------------------------------------------------------- drawing the wall
+
+  // Asks for one draw at the next animation frame. Held while the mouse is down on the wall, so a button being
+  // pressed is never rebuilt under the click; the release asks again.
+  function scheduleWall(win) {
+    var wall = win.__ccWall;
+
+    if (!wall) return;
+
+    wall.isDirty = true;
+
+    if (wall.frame || wall.isPressed) return;
+
+    wall.frame = typeof win.requestAnimationFrame === 'function'
+      ? win.requestAnimationFrame(function () { drawWall(win, wall); })
+      : setTimeout(function () { drawWall(win, wall); }, 16);
+  }
+
+  function drawWall(win, wall) {
+    wall.frame = 0;
+
+    if (win.__ccWall !== wall || !wall.isDirty || wall.isPressed) return;
+
+    wall.isDirty = false;
+    wall.draws += 1;
+
+    try {
+      drawBag(win, wall);
+      redraw(wall.list, wallListInputs(win, wall), function () { drawWallList(win, wall); });
+      markPick(wall);
+      redraw(wall.details, wallDetailInputs(win, wall), function () { drawDetails(win, wall); });
+      redraw(wall.queue, [view.queue, view.running, view.paused, view.activeId, view.status, view.headsUp, view.yields, win.__ccUi.recipeVersion], function () { drawWallQueue(win, wall); });
+      if (wall.needsFit) fitWall(win, wall);
+      win.__ccUi.renderFailures = 0;
+    } catch (e) {
+      win.__ccUi.renderFailures += 1;
+      leaveWall(win);
+      pageDiag(win, 'wall', 'could not draw the icon wall: ' + e);
+    }
+  }
+
+  function fitWall(win, wall) {
+    wall.needsFit = false;
+    win.__ccLayout = null;
+    refit(win);
+  }
+
+  function wallListInputs(win, wall) {
+    var wallView = view.wall || {};
+
+    return [win.__ccUi.recipeVersion, wallView.owned, view.keep.on, view.keep.byKey, view.marks, view.takesUnits, wall.filter, wall.group, wall.query, wall.bagPick, wall.limit];
+  }
+
+  function wallDetailInputs(win, wall) {
+    var key = wall.pick;
+    var colorKey = key ? colorKeyFor(win, key) : '';
+    var owned = ownedOf(colorKey);
+
+    return [key, wall.amount, colorKey, win.__ccUi.recipeVersion, (view.wall || {}).pick, owned, keptFor(colorKey), dyesOf(key), view.marks[key], view.running, view.keep.on, yieldOf(colorKey), view.takesUnits];
+  }
+
+  function ownedOf(key) {
+    var owned = view.wall && view.wall.owned;
+
+    return hasOwn(owned, key) ? owned[key] : 0;
+  }
+
+  // The tiles in the game's category order, locked ones last in each category. Tiles that exist are only shown,
+  // hidden, moved or rewritten where they differ; a tile is made only the first time it would be seen.
+  function drawWallList(win, wall) {
+    var metas = pageValue(win, 'NOTE_CAT_META') || [];
+    var entries = entriesOf(win, wall.query);
+    var byGroup = {};
+    var counts = {};
+    var shownCount = 0;
+    var seen = {};
+
+    if (wall.filter === 'kept' && !view.keep.on) wall.filter = 'all';
+
+    entries.forEach(function (entry) {
+      (byGroup[entry.group] || (byGroup[entry.group] = [])).push(entry);
+      if (entry.hits !== null && inGroup(wall, entry) && usesBagPick(wall, entry)) countFilters(counts, entry);
+    });
+
+    metas.forEach(function (meta) {
+      var section = sectionFor(win, wall, meta);
+      var place = 0;
+      var visible = 0;
+      var matches = 0;
+
+      lockedLast(byGroup[meta.id] || []).forEach(function (entry) {
+        var key = entry.recipe.recipeKey;
+        var isMatch = isWallShown(wall, entry);
+        var isInLimit = isMatch && shownCount < wall.limit;
+        var tile = wall.tiles[key];
+
+        seen[key] = true;
+
+        if (isMatch) {
+          matches += 1;
+          shownCount += 1;
+        }
+
+        if (!tile && isInLimit) tile = wall.tiles[key] = makeTile(win.document, key);
+
+        if (!tile) return;
+
+        if (section.body.children[place] !== tile.node) section.body.insertBefore(tile.node, section.body.children[place] || null);
+
+        place += 1;
+        updateTile(wall, tile, entry);
+        setDisplay(tile.node, isInLimit);
+        if (isInLimit) visible += 1;
+      });
+      setDisplay(section.node, visible > 0);
+      setText(section.count, String(matches));
+    });
+    dropVanishedTiles(wall, seen);
+    drawWallHead(win, wall, metas, counts, shownCount, entries.length);
+    drawMarker(wall, shownCount);
+  }
+
+  function inGroup(wall, entry) {
+    return wall.group === ALL_GROUPS || entry.group === wall.group;
+  }
+
+  // With an item picked in the bag column, only recipes that use it.
+  function usesBagPick(wall, entry) {
+    return !wall.bagPick || entry.mats.some(function (m) { return Number(m.id) === wall.bagPick; });
+  }
+
+  function inWallFilter(filter, entry) {
+    if (filter === 'can') return entry.kind === 'now' || entry.kind === 'via';
+
+    if (filter === 'fav') return !!entry.recipe.isFav;
+
+    if (filter === 'kept') return keptFor(entry.recipe.recipeKey) > 0;
+
+    if (filter === 'unlocked') return entry.kind !== 'locked';
+
+    return true;
+  }
+
+  function countFilters(counts, entry) {
+    WALL_FILTERS.forEach(function (filter) {
+      if (inWallFilter(filter.id, entry)) counts[filter.id] = (counts[filter.id] || 0) + 1;
+    });
+  }
+
+  function isWallShown(wall, entry) {
+    return entry.hits !== null && inGroup(wall, entry) && usesBagPick(wall, entry) && inWallFilter(wall.filter, entry);
+  }
+
+  // A category's box: a coloured head with its icon, name and count, then its tiles. Made once per category.
+  function sectionFor(win, wall, meta) {
+    if (wall.sections[meta.id]) return wall.sections[meta.id];
+
+    var doc = win.document;
+    var color = GROUP_COLORS[meta.id] || GROUP_COLORS[0];
+    var node = el(doc, 'div', 'cc-wgrp');
+    var head = node.appendChild(el(doc, 'div', 'cc-wghead'));
+    var section = { node: node, name: null, count: null, body: null };
+
+    node.style.borderLeftColor = color;
+    node.style.display = 'none';
+    head.appendChild(groupIcon(doc, meta, color));
+    section.name = head.appendChild(el(doc, 'span', null, groupName(win, meta)));
+    section.count = head.appendChild(el(doc, 'em'));
+    section.body = node.appendChild(el(doc, 'div', 'cc-wtiles'));
+    wall.list.insertBefore(node, wall.marker);
+    wall.sections[meta.id] = section;
+
+    return section;
+  }
+
+  // The category's own icon from the game (NOTE_CAT_META's icon, the inside of a 24 by 24 line drawing), drawn in the
+  // category's colour; a coloured dot when the game gives none.
+  function groupIcon(doc, meta, color) {
+    if (typeof meta.icon !== 'string' || !meta.icon) {
+      var dot = el(doc, 'span', 'cc-wdot');
+
+      dot.style.cssText = 'display:inline-block;width:12px;height:12px;border-radius:6px;background:' + color;
+
+      return dot;
+    }
+
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + meta.icon + '</svg>';
+    var img = el(doc, 'img');
+
+    img.alt = '';
+    img.width = 20;
+    img.height = 20;
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+
+    return img;
+  }
+
+  // Six elements: the tile, its picture, the state mark, the favourite star, the keep bell and the count.
+  function makeTile(doc, key) {
+    var node = el(doc, 'div', 'cc-ic');
+    var tile = { node: node, key: key, img: null, mark: null, count: null, icon: '', name: '', kind: '', isFav: false, isKept: false, isPicked: false };
+
+    node.setAttribute('data-do', 'pick');
+    node.setAttribute('data-key', key);
+    tile.img = node.appendChild(el(doc, 'img', 'cc-ici'));
+    tile.img.alt = '';
+    tile.img.width = 34;
+    tile.img.height = 34;
+    tile.img.decoding = 'async';
+    tile.mark = node.appendChild(el(doc, 'b'));
+    node.appendChild(el(doc, 'u', null, STAR));
+    node.appendChild(el(doc, 'i'));
+    tile.count = node.appendChild(el(doc, 'em'));
+
+    return tile;
+  }
+
+  function updateTile(wall, tile, entry) {
+    var r = entry.recipe;
+    var kept = keptFor(r.recipeKey);
+    var owned = ownedOf(r.recipeKey);
+
+    if (r.icon && tile.icon !== r.icon) {
+      tile.icon = r.icon;
+      tile.img.src = r.icon;
+    }
+
+    if (tile.name !== r.name) {
+      tile.name = r.name;
+      tip(tile.node, r.name);
+    }
+
+    tile.kind = entry.kind;
+    tile.isFav = !!r.isFav;
+    tile.isKept = kept > 0;
+    tile.isPicked = r.recipeKey === wall.pick;
+    setClass(tile.node, tileClass(tile));
+    setText(tile.mark, STATE_MARK[entry.kind] || '');
+    drawTileCount(tile.count, owned, kept);
+  }
+
+  function tileClass(tile) {
+    return 'cc-ic k-' + tile.kind + (tile.isFav ? ' fav' : '') + (tile.isKept ? ' kept' : '') + (tile.isPicked ? ' sel' : '');
+  }
+
+  // Shown only when the home holds some or the recipe is kept in stock, never a bare 0. A kept recipe reads owned/kept,
+  // yellow while it is under the amount kept.
+  function drawTileCount(count, owned, kept) {
+    var text = kept > 0 ? owned + '/' + kept : owned > 0 ? String(owned) : '';
+    var isLow = kept > 0 && owned < kept;
+    var isLong = text.length > 5;
+
+    setText(count, text);
+    setClass(count, isLow && isLong ? 'low long' : isLow ? 'low' : isLong ? 'long' : '');
+  }
+
+  // A tip on a part the wall keeps, written only when it changed.
+  function setTip(node, text) {
+    if (text && node.getAttribute('data-slip-tip') !== text) node.setAttribute('data-slip-tip', text);
+  }
+
+  function dropVanishedTiles(wall, seen) {
+    Object.keys(wall.tiles).forEach(function (key) {
+      if (seen[key]) return;
+
+      wall.tiles[key].node.remove();
+      delete wall.tiles[key];
+    });
+  }
+
+  // A new pick changes two tiles, the one let go of and the one picked, and no other.
+  function markPick(wall) {
+    if (wall.pickDrawn === wall.pick) return;
+
+    [wall.tiles[wall.pickDrawn], wall.tiles[wall.pick]].forEach(function (tile) {
+      if (!tile) return;
+
+      tile.isPicked = tile.key === wall.pick;
+      setClass(tile.node, tileClass(tile));
+    });
+    wall.pickDrawn = wall.pick;
+  }
+
+  function drawWallHead(win, wall, metas, counts, shownCount, total) {
+    var isEmpty = shownCount === 0;
+
+    setText(wall.titleWord, say('recipes'));
+    setText(wall.count, say('countOf', shownCount, total));
+    if (wall.search.placeholder !== say('search')) wall.search.placeholder = say('search');
+    setTip(wall.clearSearch, say('clearSearch'));
+    setTip(wall.bagClear, say('usesItemTip'));
+    setText(wall.bagWord, wall.bagPick ? say('usesItem', wall.bagName) : '');
+    setDisplay(wall.bagLine, !!wall.bagPick);
+    drawCategoryRow(win, wall, metas);
+    WALL_FILTERS.forEach(function (filter) {
+      var chip = wall.chips[filter.id];
+
+      setClass(chip, 'cc-wchip' + (wall.filter === filter.id ? ' on' : ''));
+      setText(chip.children[0], say(filter.label));
+      setText(chip.children[1], String(counts[filter.id] || 0));
+      setDisplay(chip, filter.id !== 'kept' || view.keep.on);
+    });
+    setDisplay(wall.empty, isEmpty);
+    setText(wall.empty, isEmpty ? (wall.query ? say('noMatch', wall.query) : say('noRecipes')) : '');
+  }
+
+  // All, then one button per category in the game's order, each with its icon and name as the tip.
+  function drawCategoryRow(win, wall, metas) {
+    var doc = win.document;
+
+    if (!wall.cats.all) {
+      wall.cats.all = wall.catRow.appendChild(actionButton(doc, 'cc-wcat', null, 'group'));
+      wall.cats.all.setAttribute('data-group', String(ALL_GROUPS));
+    }
+
+    setText(wall.cats.all, say('filterAll'));
+    setTip(wall.cats.all, say('allGroups'));
+    setClass(wall.cats.all, 'cc-wcat' + (wall.group === ALL_GROUPS ? ' on' : ''));
+    metas.forEach(function (meta) {
+      var color = GROUP_COLORS[meta.id] || GROUP_COLORS[0];
+      var cat = wall.cats[meta.id];
+
+      if (!cat) {
+        cat = wall.cats[meta.id] = wall.catRow.appendChild(actionButton(doc, 'cc-wcat', null, 'group'));
+        cat.setAttribute('data-group', String(meta.id));
+        cat.style.borderBottomColor = color;
+        cat.appendChild(groupIcon(doc, meta, color));
+      }
+
+      setTip(cat, groupName(win, meta));
+      setClass(cat, 'cc-wcat' + (wall.group === meta.id ? ' on' : ''));
+    });
+  }
+
+  // The marker sits under the last tile shown and is there only while more tiles wait. It is watched again after each
+  // step, since the observer speaks only when the marker comes into view, and it may still be in view.
+  function drawMarker(wall, shownCount) {
+    var isShown = shownCount > wall.limit;
+    var wasShown = wall.isMarkerShown;
+
+    wall.isMarkerShown = isShown;
+    setDisplay(wall.marker, isShown);
+
+    if (!wall.observer || !isShown || wall.watchedLimit === wall.limit && wasShown) return;
+
+    wall.watchedLimit = wall.limit;
+    wall.observer.unobserve(wall.marker);
+    wall.observer.observe(wall.marker);
+  }
+
+  // ---------------------------------------------------------------- the picked recipe's details
+
+  function pickedEntry(win, key) {
+    var r = recipesOf(win).filter(function (recipe) { return recipe.recipeKey === key; })[0];
+
+    if (!r) return null;
+
+    var mats = materialsOf(win, r);
+
+    return { recipe: r, kind: kindOf(r, mats), mats: mats };
+  }
+
+  // The plugin's details are for one recipe, colour and amount; until it answers for the ones shown, the needs come
+  // from the game's list.
+  function wallPickFor(key, amount) {
+    var pick = view.wall && view.wall.pick;
+
+    return pick && pick.key === key && pick.crafts === amount ? pick : null;
+  }
+
+  function drawDetails(win, wall) {
+    var doc = win.document;
+    var box = wall.details;
+    var entry = wall.pick ? pickedEntry(win, wall.pick) : null;
+
+    box.innerHTML = '';
+
+    if (!entry) {
+      box.appendChild(el(doc, 'div', 'cc-whint', say('pickHint')));
+
+      return;
+    }
+
+    var colorKey = colorKeyFor(win, wall.pick);
+    var plan = wallPickFor(colorKey, wall.amount);
+    var icons = iconsOf(win);
+
+    box.appendChild(detailTop(win, entry, colorKey));
+    if (view.keep.on) box.appendChild(keepLine(doc, colorKey, entry.kind === 'locked'));
+    if (dyesOf(wall.pick).length) box.appendChild(dyeLine(win, wall.pick, colorKey));
+    box.appendChild(el(doc, 'div', 'cc-wh', say('needsHead')));
+    needLines(entry, plan, wall.amount).forEach(function (need) { box.appendChild(needLine(doc, icons, need)); });
+
+    if (plan && plan.missing.length) {
+      box.appendChild(el(doc, 'div', 'cc-wh', say('stillNeed')));
+      plan.missing.forEach(function (missing) { appendMissing(doc, box, icons, missing); });
+    }
+
+    if (plan && plan.first.length) {
+      box.appendChild(el(doc, 'div', 'cc-wh', say('madeFirst')));
+      plan.first.forEach(function (step) { box.appendChild(stepLine(doc, icons, step)); });
+    }
+
+    box.appendChild(buyLine(doc, wall, entry, plan));
+  }
+
+  function detailTop(win, entry, colorKey) {
+    var doc = win.document;
+    var r = entry.recipe;
+    var top = el(doc, 'div', 'cc-wdtop');
+    var plate = top.appendChild(el(doc, 'div', 'cc-wplate'));
+    var text = top.appendChild(el(doc, 'div'));
+    var each = yieldOf(colorKey);
+    var dye = dyesOf(r.recipeKey).filter(function (d) { return d.key === colorKey; })[0];
+    var fav = actionButton(doc, 'cc-wfav' + (r.isFav ? ' on' : ''), STAR, 'fav');
+
+    if (r.icon) plate.appendChild(sizedPicture(doc, r.icon, 56));
+    if (each > 1) plate.appendChild(el(doc, 'em', null, 'x' + each));
+    text.appendChild(el(doc, 'div', 'cc-wdname', dye ? r.name + ' (' + dye.color + ')' : r.name));
+    text.appendChild(el(doc, 'span', 'cc-wst k-' + entry.kind, stateWord(entry)));
+    text.appendChild(el(doc, 'div', 'cc-wown', say('youOwn', ownedOf(colorKey))));
+    tip(fav, r.isFav ? say('unfavoriteTip') : say('favoriteTip'));
+    top.appendChild(fav);
+
+    return top;
+  }
+
+  function stateWord(entry) {
+    if (entry.kind === 'locked') return entry.recipe.craftLockText || say('locked');
+
+    return say({ now: 'canMakeNow', via: 'filterVia', short: 'filterShort' }[entry.kind]);
+  }
+
+  function sizedPicture(doc, src, size) {
+    var img = el(doc, 'img');
+
+    img.alt = '';
+    img.width = size;
+    img.height = size;
+    img.decoding = 'async';
+    img.src = src;
+
+    return img;
+  }
+
+  function keepLine(doc, key, isLocked) {
+    var kept = keptFor(key);
+    var line = el(doc, 'div', 'cc-wkeep');
+
+    line.appendChild(el(doc, 'i'));
+    line.appendChild(el(doc, 'span', null, say('keepInStock')));
+    line.appendChild(stepButtons(doc, 'keep', kept ? String(kept) : say('keepOff'), isLocked));
+    tip(line, kept ? say('keepStopTip') : say('keepTip', DEFAULT_KEEP));
+
+    return line;
+  }
+
+  function stepButtons(doc, name, value, isDisabled) {
+    var box = el(doc, 'span', 'cc-wstep');
+    var less = box.appendChild(actionButton(doc, 'cc-wbtn', GLYPH.minus, name + '-less'));
+
+    box.appendChild(el(doc, 'span', 'cc-wval', value));
+
+    var more = box.appendChild(actionButton(doc, 'cc-wbtn', '+', name + '-more'));
+
+    tip(less, say('oneLess'));
+    tip(more, say('oneMore'));
+    less.disabled = !!isDisabled;
+    more.disabled = !!isDisabled;
+
+    return box;
+  }
+
+  function dyeLine(win, plainKey, pickedKey) {
+    var doc = win.document;
+    var row = el(doc, 'div', 'cc-wdyes');
+    var plainDot = row.appendChild(actionButton(doc, 'cc-wdye' + (pickedKey === plainKey ? ' on' : ''), null, 'dye'));
+
+    plainDot.setAttribute('data-key', '');
+    tip(plainDot, say('plainTip'));
+    dyesOf(plainKey).forEach(function (d) {
+      var isShort = (d.have || 0) < (d.need || 1);
+      var dot = row.appendChild(actionButton(doc, 'cc-wdye' + (d.key === pickedKey ? ' on' : '') + (isShort ? ' out' : ''), null, 'dye'));
+
+      dot.setAttribute('data-key', d.key);
+      tip(dot, say('dyeTip', d.color, d.need || 1, d.have || 0));
+      if (HEX.test(d.hex || '')) dot.style.background = d.hex;
+      dot.appendChild(el(doc, 'em', null, String(d.have || 0)));
+    });
+
+    return row;
+  }
+
+  // What the amount set takes and what the home holds, from the plugin once it has answered, else from the game's list.
+  function needLines(entry, plan, amount) {
+    if (plan) return plan.needs.map(function (need) { return { name: need.name, need: need.need, have: need.have }; });
+
+    return entry.mats.map(function (m) { return { name: m.name, need: (m.need || 0) * amount, have: m.have || 0, icon: m.icon }; });
+  }
+
+  function needLine(doc, icons, need) {
+    var line = el(doc, 'div', 'cc-wln');
+    var src = need.icon || icons.byName[need.name];
+
+    itemTip(line, need.name);
+    if (src) line.appendChild(sizedPicture(doc, src, 22));
+    line.appendChild(el(doc, 'span', null, need.name));
+    line.appendChild(el(doc, 'b', need.have >= need.need ? 'ok' : 'no', String(need.have)));
+    line.appendChild(el(doc, 'small', null, '/' + need.need));
+
+    return line;
+  }
+
+  function appendMissing(doc, box, icons, missing) {
+    var line = el(doc, 'div', 'cc-wln');
+    var src = icons.byName[missing.name];
+
+    itemTip(line, missing.name);
+    if (src) line.appendChild(sizedPicture(doc, src, 22));
+    line.appendChild(el(doc, 'span', null, missing.name));
+    line.appendChild(el(doc, 'b', 'no', say('shortCount', missing.short)));
+    box.appendChild(line);
+    box.appendChild(el(doc, 'div', 'cc-whow', missing.how));
+  }
+
+  function stepLine(doc, icons, step) {
+    var line = el(doc, 'div', 'cc-wln');
+    var src = icons.byKey[step.key];
+
+    if (src) line.appendChild(sizedPicture(doc, src, 22));
+    line.appendChild(el(doc, 'span', null, step.name));
+    line.appendChild(el(doc, 'small', null, say('craft', step.crafts)));
+
+    return line;
+  }
+
+  // The amount with minus, plus and Max, then Craft and Add to queue. Max waits for the plugin's count; Craft waits
+  // while the queue holds the bench.
+  function buyLine(doc, wall, entry, plan) {
+    var line = el(doc, 'div', 'cc-wbuy');
+    var isLocked = entry.kind === 'locked';
+    var most = plan ? plan.max : 0;
+    var max = actionButton(doc, 'cc-wbtn', say('max'), 'max');
+    var craft = actionButton(doc, 'cc-wgo', say('craftNow'), 'craft');
+    var add = actionButton(doc, 'cc-wgo add', say('addToQueue'), 'add');
+
+    line.appendChild(stepButtons(doc, 'amt', String(wall.amount), false));
+    tip(max, say('maxTip'));
+    max.disabled = most < 1;
+    line.appendChild(max);
+    tip(craft, say('craftNowTip'));
+    craft.disabled = isLocked || view.running;
+    line.appendChild(craft);
+    tip(add, say('addTip'));
+    add.disabled = isLocked;
+    line.appendChild(add);
+
+    return line;
+  }
+
+  // ---------------------------------------------------------------- the queue along the bottom
+
+  function drawWallQueue(win, wall) {
+    var doc = win.document;
+    var strip = wall.queue;
+    var head = el(doc, 'div', 'cc-wqhead');
+    var state = view.paused ? 'paused' : view.running ? 'running' : 'idle';
+    var note = !view.running && view.headsUp ? view.headsUp : view.status;
+    var list = el(doc, 'div', 'cc-wqlist');
+    var icons = iconsOf(win);
+
+    strip.innerHTML = '';
+    head.appendChild(el(doc, 'span', null, say('queueTab')));
+    head.appendChild(el(doc, 'span', 'cc-wpill ' + state, say({ idle: 'idle', running: 'crafting', paused: 'paused' }[state])));
+    head.appendChild(tip(el(doc, 'span', 'cc-wqnote' + (note === view.headsUp && note ? ' bad' : ''), note), note));
+    head.appendChild(wallQueueActions(doc));
+    strip.appendChild(head);
+    list.id = 'cc-wqlist';
+
+    if (!view.queue.length) list.appendChild(el(doc, 'div', 'cc-wqempty', say('wallQueueEmpty')));
+
+    view.queue.forEach(function (order, index) { list.appendChild(wallQueueRow(doc, icons, order, index)); });
+    strip.appendChild(list);
+  }
+
+  function wallQueueActions(doc) {
+    var bar = el(doc, 'div', 'cc-wqact');
+    var orders = view.queue.length;
+
+    if (view.running) {
+      bar.appendChild(tip(actionButton(doc, 'cc-wbtn', say('stop'), 'q-stop'), say('stopTip')));
+
+      return bar;
+    }
+
+    var clear = bar.appendChild(tip(actionButton(doc, 'cc-wbtn', say('clear'), 'q-clear'), say('clearTip')));
+    var start = bar.appendChild(tip(actionButton(doc, 'cc-wgo', say('craftQueue'), 'q-start'), say('craftQueueTip')));
+
+    clear.disabled = !orders;
+    start.disabled = !orders;
+
+    return bar;
+  }
+
+  // An order: drag handle, picture, name, crafts, and what it is waiting on when a part is missing.
+  function wallQueueRow(doc, icons, order, index) {
+    var look = STATE_LOOK[order.state] || '';
+    var isActive = view.running && order.id === view.activeId;
+    var row = el(doc, 'div', 'cc-wqrow' + (isActive ? ' active' : '') + (look === 'short' ? ' short' : ''));
+    var handle = row.appendChild(el(doc, 'span', 'cc-wqh', GLYPH.handle));
+    var main = el(doc, 'div', 'cc-wqmain');
+    var remove = actionButton(doc, 'cc-wx', GLYPH.cross, 'q-remove');
+    var stateText = order.state === 'ready' ? say('ready') : order.note;
+
+    row.setAttribute('data-index', index);
+    handle.setAttribute('data-drag', String(order.id));
+    handle.setAttribute('data-index', index);
+    tip(handle, say('dragTip'));
+    if (icons.byKey[order.key]) row.appendChild(sizedPicture(doc, icons.byKey[order.key], 30));
+    itemTip(main.appendChild(el(doc, 'div', 'cc-wqname', order.name)), order.name);
+    main.appendChild(el(doc, 'div', 'cc-wqsub', craftsLine(order)));
+    if (look) main.appendChild(tip(el(doc, 'div', 'cc-wqst ' + look, stateText), stateText));
+    row.appendChild(main);
+    remove.setAttribute('data-id', String(order.id));
+    row.appendChild(tip(remove, say('removeTip')));
+
+    return row;
+  }
+
+  // ---------------------------------------------------------------- the wall's input
+
+  // The element with data-do the event came from, or null; never past the wall's root.
+  function actionOf(wall, target) {
+    for (var node = target; node && node !== wall.root.parentElement; node = node.parentElement) {
+      if (node.getAttribute && node.getAttribute('data-do')) return node;
+    }
+
+    return null;
+  }
+
+  function wallClick(win, e) {
+    var wall = win.__ccWall;
+    var node = wall ? actionOf(wall, e.target) : null;
+
+    if (!node || node.disabled) return;
+
+    (WALL_ACTIONS[node.getAttribute('data-do')] || function () {})(win, wall, node);
+    scheduleWall(win);
+  }
+
+  var WALL_ACTIONS = {
+    pick: function (win, wall, node) { pickTile(win, wall, node.getAttribute('data-key')); },
+    group: function (win, wall, node) {
+      wall.group = Number(node.getAttribute('data-group'));
+      wall.list.scrollTop = 0;
+    },
+    filter: function (win, wall, node) {
+      wall.filter = node.getAttribute('data-filter');
+      wall.list.scrollTop = 0;
+    },
+    'clear-search': function (win, wall) {
+      wall.search.value = '';
+      wall.query = '';
+      wall.list.scrollTop = 0;
+      wall.search.focus();
+    },
+    'bag-clear': function (win, wall) {
+      wall.bagPick = 0;
+      wall.bagName = '';
+    },
+    fav: function (win, wall) { toggleFavorite(win, wall.pick); },
+    'amt-less': function (win, wall) { setAmount(win, wall, wall.amount - 1); },
+    'amt-more': function (win, wall) { setAmount(win, wall, wall.amount + 1); },
+    max: function (win, wall) {
+      var plan = wallPickFor(colorKeyFor(win, wall.pick), wall.amount);
+
+      if (plan && plan.max > 0) setAmount(win, wall, plan.max);
+    },
+    'keep-less': function (win, wall) { stepKeep(win, wall, -1); },
+    'keep-more': function (win, wall) { stepKeep(win, wall, 1); },
+    dye: function (win, wall, node) {
+      var colorKey = node.getAttribute('data-key');
+
+      if (colorKey) win.__ccUi.colors[wall.pick] = colorKey;
+      else delete win.__ccUi.colors[wall.pick];
+
+      postPick(win, wall);
+    },
+    craft: function (win, wall) { post('chain|' + encodeURIComponent(colorKeyFor(win, wall.pick)) + '|' + wall.amount); },
+    add: function (win, wall) { post('add|' + encodeURIComponent(colorKeyFor(win, wall.pick)) + '|' + wall.amount); },
+    'q-remove': function (win, wall, node) { post('remove|' + node.getAttribute('data-id')); },
+    'q-stop': function () { post('stop'); },
+    'q-clear': function () { post('clear'); },
+    'q-start': function () { post('start'); }
+  };
+
+  // Picking a tile shows its details and lays it on the bench, as a click on the game's list does.
+  function pickTile(win, wall, key) {
+    var r = recipesOf(win).filter(function (recipe) { return recipe.recipeKey === key; })[0];
+
+    if (!r) return;
+
+    if (wall.pick !== key) {
+      wall.pick = key;
+      wall.amount = 1;
+    }
+
+    postPick(win, wall);
+    pickRecipe(win, colorKeyFor(win, key), r.craftLocked);
+  }
+
+  // Tells the plugin which recipe, colour and amount the details are for, so it can say what is missing.
+  function postPick(win, wall) {
+    post('pick|' + encodeURIComponent(colorKeyFor(win, wall.pick)) + '|' + wall.amount);
+  }
+
+  function setAmount(win, wall, amount) {
+    var next = clamp(amount, 1, MAX_AMOUNT);
+
+    if (next === wall.amount) return;
+
+    wall.amount = next;
+    postPick(win, wall);
+  }
+
+  function stepKeep(win, wall, step) {
+    var key = colorKeyFor(win, wall.pick);
+    var kept = keptFor(key);
+    var next = clamp(kept + step, 0, MAX_KEEP);
+
+    if (next !== kept) post('keep|' + encodeURIComponent(key) + '|' + next);
+  }
+
+  // Through the page's own star (toggleRecipeFav), which tells the game and draws its list again; the page then hands
+  // the hub its recipes with the new mark.
+  function toggleFavorite(win, key) {
+    var r = recipesOf(win).filter(function (recipe) { return recipe.recipeKey === key; })[0];
+
+    if (!r) return;
+
+    if (typeof win.toggleRecipeFav === 'function') win.toggleRecipeFav(r, null);
+    else send(win, 'RECIPE_FAV', { recipeKey: key, fav: !r.isFav });
+  }
+
+  function wallInput(win, e) {
+    var wall = win.__ccWall;
+
+    if (!wall || !isSearchBox(e.target)) return;
+
+    wall.query = lower(e.target.value).trim();
+    wall.list.scrollTop = 0;
+    scheduleWall(win);
+  }
+
+  // The game's keys stay off while the player types; while the input method is open, Enter picks a word.
+  function wallKey(e) {
+    if (!isSearchBox(e.target)) return;
+
+    e.stopPropagation();
+
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) e.target.blur();
+  }
+
+  function wallPress(win, e) {
+    var wall = win.__ccWall;
+    var handle = wall ? dragHandleOf(wall, e.target) : null;
+
+    if (!wall) return;
+
+    wall.isPressed = true;
+
+    if (!handle) return;
+
+    e.preventDefault();
+    startWallDrag(win, wall, handle);
+  }
+
+  function dragHandleOf(wall, target) {
+    for (var node = target; node && node !== wall.root; node = node.parentElement) {
+      if (node.getAttribute && node.getAttribute('data-drag')) return node;
+    }
+
+    return null;
+  }
+
+  // The release ends a press and a drag. A release outside the page is never heard, so leaving the page or the page
+  // losing focus ends them too, without moving anything.
+  function wallRelease(win, isDrop) {
+    var wall = win.__ccWall;
+
+    if (!wall) return;
+
+    if (wall.drag) {
+      var drag = endWallDrag(wall);
+
+      if (isDrop && drag.to !== drag.from && !isNaN(drag.to)) post('move|' + drag.id + '|' + drag.to);
+    }
+
+    wall.isPressed = false;
+    if (wall.isDirty) scheduleWall(win);
+  }
+
+  // The mouse is followed only while an order is dragged.
+  function startWallDrag(win, wall, handle) {
+    var from = parseInt(handle.getAttribute('data-index'), 10);
+    var row = handle.parentElement;
+    var follow = function (e) { dragWallOver(wall, e.target); };
+
+    wall.drag = { id: handle.getAttribute('data-drag'), from: from, to: from, row: row, follow: follow, doc: win.document };
+    row.classList.add('drag');
+    win.document.addEventListener('mousemove', follow, true);
+  }
+
+  function dragWallOver(wall, target) {
+    var drag = wall.drag;
+    var row = drag && target && target.closest ? target.closest('.cc-wqrow') : null;
+
+    if (!row || !row.parentElement) return;
+
+    drag.to = parseInt(row.getAttribute('data-index'), 10);
+    Array.prototype.forEach.call(row.parentElement.children, function (other) {
+      other.classList.toggle('drop', other === row && drag.to !== drag.from);
+    });
+  }
+
+  function endWallDrag(wall) {
+    var drag = wall.drag;
+
+    if (!drag) return null;
+
+    wall.drag = null;
+    drag.doc.removeEventListener('mousemove', drag.follow, true);
+
+    if (drag.row && drag.row.parentElement) {
+      Array.prototype.forEach.call(drag.row.parentElement.children, function (row) {
+        row.classList.remove('drag');
+        row.classList.remove('drop');
+      });
+    }
+
+    return drag;
+  }
+
+  // ---------------------------------------------------------------- the bag column (Storage Hub)
+
+  // Storage Hub's bag column, when it is loaded with its BagColumn setting on (window.__slbagcolumn, version 1). Read
+  // at each draw, so it can arrive after the hub or leave again; the root page's slbagcolumn event asks for a draw.
+  function bagApi() {
+    var api = window.__slbagcolumn;
+
+    return api && api.v === 1 && typeof api.mount === 'function' ? api : null;
+  }
+
+  // Mounted only while the wall is up. A column that went away, or lost its host when the game rebuilt the page, is
+  // taken down and mounted again. Without the column the game's bag panel stays where it is.
+  function drawBag(win, wall) {
+    var bag = wall.bag;
+    var api = bagApi();
+
+    if (bag.handle && (bag.api !== api || !bag.host.isConnected)) dropBag(wall);
+    if (!api) bag.refusedBy = null;
+    if (!bag.handle && api && bag.refusedBy !== api) mountBag(win, wall, api);
+
+    showBagColumn(wall, !!bag.handle);
+
+    if (bag.handle) needFromBag(win, wall);
+  }
+
+  function mountBag(win, wall, api) {
+    var doc = win.document;
+    var container = doc.querySelector('.ui-container');
+    var bag = wall.bag;
+    var mount = {};
+    var handle = null;
+
+    if (!container) return;
+
+    var host = el(doc, 'div', 'cc-bagcol');
+
+    host.id = BAG_HOST;
+    container.insertBefore(host, container.children[0] || null);
+
+    try {
+      handle = api.mount(host, {
+        kind: 'workbench',
+        onPick: function (configId, name) {
+          if (win.__ccWall !== wall || bag.mount !== mount) return;
+
+          wall.bagPick = Number(configId) || 0;
+          wall.bagName = wall.bagPick ? String(name || '') : '';
+          wall.list.scrollTop = 0;
+          scheduleWall(win);
+        },
+        dropTarget: function () { return doc.getElementById('workbench-grid'); }
+      });
+    } catch (e) {
+      pageDiag(win, 'bag-mount', 'the bag column could not be added: ' + e);
+    }
+
+    if (!handle || typeof handle.unmount !== 'function') {
+      host.remove();
+      bag.refusedBy = api;
+
+      return;
+    }
+
+    bag.api = api;
+    bag.handle = handle;
+    bag.host = host;
+    bag.mount = mount;
+    bag.needKey = '';
+    sizeColumn(win, host, container);
+  }
+
+  function dropBag(wall) {
+    var bag = wall.bag;
+
+    if (bag.handle) {
+      try {
+        bag.handle.unmount();
+      } catch (e) {}
+    }
+
+    if (bag.host) bag.host.remove();
+
+    bag.api = null;
+    bag.handle = null;
+    bag.host = null;
+    bag.mount = null;
+    bag.needKey = '';
+    wall.bagPick = 0;
+    wall.bagName = '';
+  }
+
+  // The game's bag panel is hidden only while the column stands in for it; it stays in the page, since the column
+  // moves items through it.
+  function showBagColumn(wall, isShown) {
+    var container = wall.win.document.querySelector('.ui-container');
+
+    if (!container || container.classList.contains('cc-bagcol-on') === isShown) return;
+
+    container.classList.toggle('cc-bagcol-on', isShown);
+    wall.needsFit = true;
+  }
+
+  // The materials the picked recipe takes, told to the column only when that list changes.
+  function needFromBag(win, wall) {
+    var entry = wall.pick ? pickedEntry(win, wall.pick) : null;
+    var ids = entry ? entry.mats.map(function (m) { return Number(m.id); }).filter(function (id) { return id > 0; }) : [];
+    var key = ids.join(',');
+    var bag = wall.bag;
+
+    if (key === bag.needKey) return;
+
+    bag.needKey = key;
+
+    try {
+      bag.handle.need(ids);
+    } catch (e) {
+      pageDiag(win, 'bag-need', 'the bag column could not show what the recipe needs: ' + e);
+    }
+  }
+
+  function joinWalls(win) {
+    if (walls.indexOf(win) < 0) walls.push(win);
+
+    if (walls.length === 1 && typeof window.addEventListener === 'function') window.addEventListener('slbagcolumn', bagColumnChanged);
+  }
+
+  function leaveWalls(win) {
+    var index = walls.indexOf(win);
+
+    if (index >= 0) walls.splice(index, 1);
+
+    if (index >= 0 && !walls.length && typeof window.removeEventListener === 'function') window.removeEventListener('slbagcolumn', bagColumnChanged);
+  }
+
+  function bagColumnChanged() {
+    walls.slice().forEach(scheduleWall);
+  }
+
   // ---------------------------------------------------------------- drawing
 
   // A page the hub has failed to draw on RENDER_TRIES times in a row is left alone until the game or the plugin sends
@@ -2350,6 +3717,14 @@
     var ui = win.__ccUi;
 
     if (ui.renderFailures >= RENDER_TRIES) return;
+
+    if (view.wall) {
+      renderWall(win);
+
+      return;
+    }
+
+    if (win.__ccWall) leaveWall(win);
 
     try {
       if (!ensureLayout(win)) return;
@@ -2543,6 +3918,16 @@
     }
 
     var doc = win.document;
+
+    // The wall draws when something it shows changes. The poll only puts it back if the game rebuilt the page, and
+    // keeps the craft bar going as it does for the old screen.
+    if (view.wall || win.__ccWall) {
+      if (!doc.getElementById(WALL_ROOT)) renderOne(win);
+
+      resumeCraftBar(win);
+
+      return;
+    }
 
     if (!doc.getElementById('cc-mid') || !doc.getElementById('cc-panel')) renderOne(win);
 

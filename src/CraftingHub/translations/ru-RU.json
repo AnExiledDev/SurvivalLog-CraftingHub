@@ -772,6 +772,106 @@
       "en": "After kept items are topped up, start the queue by itself if nothing else was in it. Off: the crafts are only queued, and you press \"Craft queue\" yourself.",
       "zh": "补充库存后，如果队列里原本没有别的订单，就自动开始制作。关闭后只加入队列，需要你自己点「制作队列」。",
       "text": "После пополнения запаса запускать очередь самостоятельно, если в ней больше ничего не было. Если выключено, изготовление только встаёт в очередь, а «Изготовить очередь» вы нажимаете сами."
+    },
+    "CraftingHub.Texts.Page.filterFavorites": {
+      "en": "Favorites",
+      "zh": "收藏",
+      "text": "Избранное"
+    },
+    "CraftingHub.Texts.Page.pickHint": {
+      "en": "Pick a recipe to see what it needs.",
+      "zh": "选一个配方，看看它需要什么。",
+      "text": "Выберите рецепт, чтобы увидеть, что для него нужно."
+    },
+    "CraftingHub.Texts.Page.youOwn": {
+      "en": "You own {0}",
+      "zh": "你有 {0} 个",
+      "text": "У вас есть: {0}"
+    },
+    "CraftingHub.Texts.Page.favoriteTip": {
+      "en": "Mark as a favorite",
+      "zh": "加入收藏",
+      "text": "Добавить в избранное"
+    },
+    "CraftingHub.Texts.Page.unfavoriteTip": {
+      "en": "Take off your favorites",
+      "zh": "取消收藏",
+      "text": "Убрать из избранного"
+    },
+    "CraftingHub.Texts.Page.keepOff": {
+      "en": "Off",
+      "zh": "关",
+      "text": "Выкл."
+    },
+    "CraftingHub.Texts.Page.needsHead": {
+      "en": "Needs",
+      "zh": "需要",
+      "text": "Нужно"
+    },
+    "CraftingHub.Texts.Page.stillNeed": {
+      "en": "Still need",
+      "zh": "还缺",
+      "text": "Не хватает"
+    },
+    "CraftingHub.Texts.Page.madeFirst": {
+      "en": "Made first",
+      "zh": "先做",
+      "text": "Сначала изготовить"
+    },
+    "CraftingHub.Texts.Page.max": {
+      "en": "Max",
+      "zh": "最多",
+      "text": "Макс."
+    },
+    "CraftingHub.Texts.Page.maxTip": {
+      "en": "As many as you can make",
+      "zh": "能做多少做多少",
+      "text": "Сколько можно изготовить"
+    },
+    "CraftingHub.Texts.Page.craftNow": {
+      "en": "Craft",
+      "zh": "制作",
+      "text": "Изготовить"
+    },
+    "CraftingHub.Texts.Page.craftNowTip": {
+      "en": "Make this many now, making the parts first",
+      "zh": "现在做这么多，先做出需要的材料",
+      "text": "Изготовить столько сейчас, сначала сделав нужные детали"
+    },
+    "CraftingHub.Texts.Page.addToQueue": {
+      "en": "Add to queue",
+      "zh": "加入队列",
+      "text": "В очередь"
+    },
+    "CraftingHub.Texts.Page.usesItem": {
+      "en": "Uses {0}",
+      "zh": "用到{0}",
+      "text": "Нужен {0}"
+    },
+    "CraftingHub.Texts.Page.usesItemTip": {
+      "en": "Show every recipe again",
+      "zh": "重新显示所有配方",
+      "text": "Снова показать все рецепты"
+    },
+    "CraftingHub.Texts.Page.wallQueueEmpty": {
+      "en": "The queue is empty. Pick a recipe and press Add to queue.",
+      "zh": "队列是空的。选一个配方，点「加入队列」。",
+      "text": "Очередь пуста. Выберите рецепт и нажмите «В очередь»."
+    },
+    "CraftingHub.Texts.WallMakeFirst": {
+      "en": "Make it at the workbench first",
+      "zh": "先在工作台做出来",
+      "text": "Сначала изготовьте это на верстаке"
+    },
+    "CraftingHub.Texts.WallNotMadeHere": {
+      "en": "The workbench can't make this. Find or gather it.",
+      "zh": "工作台做不了这个。去找或去采集。",
+      "text": "Верстак не может это изготовить. Найдите или соберите."
+    },
+    "CraftingHub.config.Screen.NewLayout": {
+      "en": "Shows the workbench as a wall of recipe icons, grouped by category, with a details panel for the picked recipe, the bench, and the queue along the bottom. Off: the workbench screen looks as it does now.",
+      "zh": "把工作台显示成按分类排列的配方图标墙，旁边是所选配方的详情、工作台，队列在下方。关闭后工作台界面和现在一样。",
+      "text": "Показывает верстак как стену значков рецептов по категориям, с панелью подробностей выбранного рецепта, верстаком и очередью внизу. Выкл.: экран верстака остаётся как сейчас."
     }
   }
 }

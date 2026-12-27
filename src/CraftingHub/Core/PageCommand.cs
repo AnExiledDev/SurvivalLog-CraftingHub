@@ -44,6 +44,9 @@ public abstract record PageCommand
     /// <summary>Stop keeping an item stocked.</summary>
     public sealed record Unkeep(int ItemId) : PageCommand;
 
+    /// <summary>The recipe the new screen shows in its details, at this many crafts. An empty key clears it.</summary>
+    public sealed record Pick(string Key, int Crafts) : PageCommand;
+
     /// <summary>The page script just installed itself.</summary>
     public sealed record Ready : PageCommand;
 
@@ -78,6 +81,7 @@ public abstract record PageCommand
             ("move", 3) when TryId(parts[1], out var id) && TryInt(parts[2], out var to) => new Move(id, to),
             ("amount", 3) when TryId(parts[1], out var id) && TryCount(parts[2], out var crafts) => new Amount(id, crafts),
             ("keep", 3) when TryKey(parts[1], out var key) && TryInt(parts[2], out var count) && count <= KeepTarget.MaxCount => new Keep(key, count),
+            ("pick", 3) when TryCount(parts[2], out var crafts) => new Pick(TryKey(parts[1], out var key) ? key : "", crafts),
             ("unkeep", 2) when TryCount(parts[1], out var itemId) => new Unkeep(itemId),
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),

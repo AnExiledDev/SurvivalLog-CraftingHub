@@ -58,6 +58,10 @@ public static class Texts
     public static readonly Phrase MakesFirst = new("Makes first: {0}", "先制作：{0}");
     public static readonly Phrase Ready = new("Ready", "就绪");
 
+    // How to get a part the new screen says is missing.
+    public static readonly Phrase WallMakeFirst = new("Make it at the workbench first", "先在工作台做出来");
+    public static readonly Phrase WallNotMadeHere = new("The workbench can't make this. Find or gather it.", "工作台做不了这个。去找或去采集。");
+
     // Keeping items in stock.
     public static readonly Phrase WaitsCannotMake = new("the queue holds {0}, which this workbench cannot make", "队列里有{0}，这个工作台做不了");
     public static readonly Phrase WaitsLocked = new("the queue holds {0}, which is not unlocked yet", "队列里有{0}，它还没有解锁");
@@ -163,6 +167,23 @@ public static class Texts
         ("amountTip", new("How many crafts Add puts in the queue", "点「添加」时加入队列的制作次数")),
         ("plainTip", new("Plain, no dye", "原色，不染色")),
         ("dyeTip", new("{0}: takes {1} dye per craft, you have {2}", "{0}：每次制作用 {1} 份染料，你有 {2} 份")),
+        ("filterFavorites", new("Favorites", "收藏")),
+        ("pickHint", new("Pick a recipe to see what it needs.", "选一个配方，看看它需要什么。")),
+        ("youOwn", new("You own {0}", "你有 {0} 个")),
+        ("favoriteTip", new("Mark as a favorite", "加入收藏")),
+        ("unfavoriteTip", new("Take off your favorites", "取消收藏")),
+        ("keepOff", new("Off", "关")),
+        ("needsHead", new("Needs", "需要")),
+        ("stillNeed", new("Still need", "还缺")),
+        ("madeFirst", new("Made first", "先做")),
+        ("max", new("Max", "最多")),
+        ("maxTip", new("As many as you can make", "能做多少做多少")),
+        ("craftNow", new("Craft", "制作")),
+        ("craftNowTip", new("Make this many now, making the parts first", "现在做这么多，先做出需要的材料")),
+        ("addToQueue", new("Add to queue", "加入队列")),
+        ("usesItem", new("Uses {0}", "用到{0}")),
+        ("usesItemTip", new("Show every recipe again", "重新显示所有配方")),
+        ("wallQueueEmpty", new("The queue is empty. Pick a recipe and press Add to queue.", "队列是空的。选一个配方，点「加入队列」。")),
     };
 
     /// <summary>The panel's counts, sent as "name.one" and "name". {0} is the count.</summary>

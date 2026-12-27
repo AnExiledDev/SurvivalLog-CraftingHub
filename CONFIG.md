@@ -50,3 +50,11 @@ Either way, crafts the game finished before the close count against their order 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `UiScale` | `0` | How big Crafting Hub's own windows, panels and messages are drawn, in percent, from 75 to 200. At `0` they follow the UI size set in Exiled's Toolkit (its `UiScale`). |
+
+## Screen
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `NewLayout` | `false` | Shows the workbench as a wall of recipe icons, grouped by category, with a details panel for the picked recipe, the bench, and the queue along the bottom. `false` keeps the workbench screen as it is now. |
+
+The change shows at once, even with the workbench open. With `NewLayout` set to `true`, the game's recipe list is hidden and the wider two-column screen is not used. Turn it back to `false` and the workbench screen is the same as before. With Storage Hub's `BagColumn` on, its bag column takes the bag's place on the new screen.

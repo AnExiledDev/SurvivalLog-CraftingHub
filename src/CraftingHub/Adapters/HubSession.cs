@@ -10,7 +10,7 @@ using ExiledToolkit.Web;
 namespace CraftingHub.Adapters;
 
 /// <summary>The settings the session reads; fixed for the game session.</summary>
-internal sealed record HubSettings(int MaxDepth, bool ShowMarks, bool KeepStocked, bool AutoStartTopUps, bool ResumeOnReopen, bool ResumeAtOtherBenches);
+internal sealed record HubSettings(int MaxDepth, bool ShowMarks, bool KeepStocked, bool AutoStartTopUps, bool ResumeOnReopen, bool ResumeAtOtherBenches, bool NewLayout);
 
 /// <summary>What keep-stocked targets need from the game and the disk: home counts, the targets file, and which save is loaded.</summary>
 internal sealed record KeepPorts(HomeStock Stock, ITargetStore Store, Func<string?> SaveKey);
@@ -66,6 +66,10 @@ internal sealed class HubSession
     private int _loggedMarkCount = -1;
     private IReadOnlyList<string> _recipeKeys = NoRecipeKeys;
     private IReadOnlyList<DyeOption> _dyes = Array.Empty<DyeOption>();
+    private WallPick? _pick;
+    private IReadOnlyDictionary<int, int>? _home;
+    private string? _wall;
+    private WallStamp? _wallFor;
 
     public HubSession(Workbench bench, WorkbenchPage page, PageMailbox inbox, KeepPorts keep, HubSettings settings, Func<bool> takesUnitsOffStacks, Action<string> log, Action<string> logFileOnly)
     {
@@ -95,6 +99,15 @@ internal sealed class HubSession
         _runner.Use(settings.ResumeOnReopen, settings.ResumeAtOtherBenches);
         _seenRefreshes = -1;
         _outlookFor = null;
+        _wallFor = null;
+
+        // With the new screen off the page gets no wall at all, so it goes back to the screen it always had.
+        if (!settings.NewLayout)
+        {
+            _wall = null;
+            _home = null;
+            _pick = null;
+        }
 
         // Targets are read when a bench opens, so turning keep stocked on with one open reads them now.
         if (settings.KeepStocked && !wasKeeping && _bench.IsOpen) LoadTargets();
@@ -136,7 +149,11 @@ internal sealed class HubSession
 
         if (_settings.KeepStocked && _topUps.IsDue(isOpen, now, _isIdle)) TopUp();
 
-        if (isOpen) RefreshOutlook();
+        if (isOpen)
+        {
+            RefreshOutlook();
+            RefreshWall();
+        }
 
         Show();
     }
@@ -178,6 +195,9 @@ internal sealed class HubSession
                 break;
             case PageCommand.Unkeep unkeep:
                 Unkeep(unkeep.ItemId);
+                break;
+            case PageCommand.Pick pick:
+                _pick = pick.Key.Length > 0 ? new WallPick(pick.Key, Math.Min(pick.Crafts, WallView.MaxCrafts)) : null;
                 break;
             case PageCommand.Ready:
                 _log("page script running");
@@ -466,8 +486,39 @@ internal sealed class HubSession
         var targets = _slot.Targets.All;
 
         _keepByKey = read != null ? _slot.Targets.ByRecipe(read.Book) : NoKeeps;
-        _keepHave = targets.Count > 0 ? _keep.Stock.Count(targets.Select(target => target.ItemId)) : null;
+
+        // The new screen shows what the home holds of every recipe's item, so one count covers those and the targets.
+        _home = _settings.NewLayout && read != null ? _keep.Stock.Count(ProductIds(read.Book).Concat(targets.Select(target => target.ItemId))) : null;
+        _keepHave = targets.Count > 0 ? _home ?? _keep.Stock.Count(targets.Select(target => target.ItemId)) : null;
     }
+
+    private static HashSet<int> ProductIds(RecipeBook book)
+    {
+        var ids = new HashSet<int>();
+
+        foreach (var recipe in book.All) ids.Add(recipe.ProductId);
+
+        return ids;
+    }
+
+    /// <summary>
+    /// What the new screen needs from the plugin: home counts and the picked recipe's details. Planning the most crafts
+    /// takes a few plans, so it is redone only when the pick, the counts or the game's recipe list changed.
+    /// </summary>
+    private void RefreshWall()
+    {
+        if (!_settings.NewLayout) return;
+
+        var builtFor = new WallStamp(IsChinese, _bench.Refreshes, _pick, _home, _settings.MaxDepth);
+
+        if (_wallFor is { } built && built.Equals(builtFor) || ReadBench() is not { } read) return;
+
+        _wallFor = builtFor;
+        _wall = WallView.Json(read.Book, read.Stock, _home, _pick, _settings.MaxDepth, _itemName, IsChinese);
+    }
+
+    /// <summary>What the wall was built from. The counts are a new map after each recount, so comparing the map itself is enough.</summary>
+    private readonly record struct WallStamp(bool IsChinese, int Refreshes, WallPick? Pick, IReadOnlyDictionary<int, int>? Home, int MaxDepth);
 
     /// <summary>
     /// Costs the whole queue for the page. Reading the bench is not cheap, so it is redone only when the queue, the
@@ -559,7 +610,7 @@ internal sealed class HubSession
 
         var inputs = new ViewInputs(_marks, _queue, _queue.Version, _runner.IsRunning, _runner.IsPaused, ActiveOrderId(), _status,
             _settings.KeepStocked, _slot.Targets, _slot.Targets.Version, _keepByKey, _keepHave, _outlook, _yields, _recipeKeys, stamina, _takesUnits.Value, _dyes,
-            _runner.IsRunning ? _bench.CraftSpeed() : 0f);
+            _runner.IsRunning ? _bench.CraftSpeed() : 0f, _wall);
 
         if (_view.Next(inputs) is { } view) _page.Show(view);
     }

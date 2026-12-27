@@ -1,7 +1,9 @@
 # Changelog
 
-## 0.10.13
+## 0.11.0
 
+- New workbench screen, off by default. Turn on `NewLayout` under `[Screen]` to try it. Every recipe is a small icon, grouped by category under a colored heading. Green means you can make it, amber means parts get made first, red means you're short, and grey means it's locked. Pick one to see what it needs, what you're still missing and how to get it, then craft it or add it to the queue. The bench and the queue stay on screen. Turn the setting off and the workbench looks as it did before, even with the window open.
+- With Storage Hub's bag column on, the new screen shows it in place of the bag, lights the materials the picked recipe needs, and picking an item there shows only the recipes that use it.
 - When the queue is short of a part you can't make yet, it now says what unlocks it: "Can't make Wall Heater ×1: short of Fine Sheet Metal ×1 (Unlocked at Crafting Level 3)". Before, it only said you were short of it, even with plenty of materials.
 
 ## 0.10.12

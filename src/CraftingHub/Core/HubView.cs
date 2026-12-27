@@ -56,7 +56,8 @@ public static class HubView
         StaminaView? stamina = null,
         bool takesUnitsOffStacks = false,
         IReadOnlyList<DyeOption>? dyes = null,
-        float craftSpeed = 0f)
+        float craftSpeed = 0f,
+        string? wall = null)
     {
         var forecast = outlook ?? QueueOutlook.Empty;
         var json = _json ??= new StringBuilder(4096);
@@ -107,6 +108,9 @@ public static class HubView
         Stamina(json, stamina);
         json.Append(",\"takesUnits\":").Append(Bool(takesUnitsOffStacks)).Append(",\"dyes\":");
         Dyes(json, dyes ?? NoDyes);
+
+        // Only while the new screen is on, so with it off the page gets the view it always had.
+        if (wall != null) json.Append(",\"wall\":").Append(wall);
 
         return json.Append('}').ToString();
     }
@@ -226,7 +230,7 @@ public static class HubView
     }
 
     /// <summary>Key to count pairs in key order, leaving out any count below <paramref name="minimum"/>.</summary>
-    private static void Counts(StringBuilder json, IReadOnlyDictionary<string, int> counts, int minimum)
+    internal static void Counts(StringBuilder json, IReadOnlyDictionary<string, int> counts, int minimum)
     {
         var isFirst = true;
 
@@ -254,14 +258,14 @@ public static class HubView
         return keys;
     }
 
-    private static void Comma(StringBuilder json, ref bool isFirst)
+    internal static void Comma(StringBuilder json, ref bool isFirst)
     {
         if (!isFirst) json.Append(',');
 
         isFirst = false;
     }
 
-    private static StringBuilder Num(StringBuilder json, long value) => json.Append(CultureInfo.InvariantCulture, $"{value}");
+    internal static StringBuilder Num(StringBuilder json, long value) => json.Append(CultureInfo.InvariantCulture, $"{value}");
 
     private static string Bool(bool value) => value ? "true" : "false";
 
@@ -273,7 +277,7 @@ public static class HubView
     /// A JavaScript string literal, escaped as Exiled's Toolkit's JsText.Literal does, written straight into the view
     /// being built rather than made as a string of its own for every name in it.
     /// </summary>
-    private static StringBuilder Str(StringBuilder literal, string? text)
+    internal static StringBuilder Str(StringBuilder literal, string? text)
     {
         literal.Append('"');
 

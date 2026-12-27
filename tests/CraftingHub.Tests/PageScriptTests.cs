@@ -2125,8 +2125,9 @@ public class PageScriptTests
         bool takesUnits = false,
         IReadOnlyList<DyeOption>? dyes = null,
         IReadOnlyDictionary<string, string>? marks = null,
-        float craftSpeed = 0f) =>
-        HubView.Build(marks ?? Marks, queue ?? Array.Empty<QueueEntry>(), isRunning, status, keep ?? NoKeep, isPaused, outlook, yields, activeOrderId, takesUnitsOffStacks: takesUnits, dyes: dyes, craftSpeed: craftSpeed);
+        float craftSpeed = 0f,
+        string? wall = null) =>
+        HubView.Build(marks ?? Marks, queue ?? Array.Empty<QueueEntry>(), isRunning, status, keep ?? NoKeep, isPaused, outlook, yields, activeOrderId, takesUnitsOffStacks: takesUnits, dyes: dyes, craftSpeed: craftSpeed, wall: wall);
 
     /// <summary>The plugin's view with its stamina reading, which the plugin sends as the view's last field.</summary>
     private static string WithStamina(string view, string stamina) => view[..^1] + ",\"stamina\":" + stamina + "}";

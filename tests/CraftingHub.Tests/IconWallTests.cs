@@ -1,0 +1,466 @@
+using CraftingHub.Core;
+using Xunit;
+
+namespace CraftingHub.Tests;
+
+/// <summary>
+/// The icon wall page.js draws while [Screen] NewLayout is on: what it builds, what it writes when the view changes,
+/// that it leaves nothing behind, and how it uses Storage Hub's bag column.
+/// </summary>
+public class IconWallTests
+{
+    // Each material carries the item id the game sends in _mats, which the bag column's pick is matched against.
+    private const string Recipes = """
+        [
+          { recipeKey: 'plank', name: 'Plank', icon: 'plank.png', canCraft: true, noteCategory: 1,
+            _mats: [{ id: 1, icon: 'log.png', name: 'Log', need: 1, have: 5, hasEnough: true }] },
+          { recipeKey: 'rope', name: 'Rope', icon: 'rope.png', canCraft: false, noteCategory: 1,
+            _mats: [{ id: 3, name: 'Fibre', need: 3, have: 1, hasEnough: false }] },
+          { recipeKey: 'crate', name: 'Crate', icon: 'crate.png', canCraft: false, noteCategory: 2,
+            _mats: [{ id: 2, name: 'Plank', need: 4, have: 0, hasEnough: false }, { id: 4, name: 'Rope', need: 1, have: 0, hasEnough: false }] },
+          { recipeKey: 'shelf', name: 'Shelf', icon: 'shelf.png', canCraft: true, noteCategory: 2,
+            _mats: [{ id: 2, name: 'Plank', need: 2, have: 9, hasEnough: true }] },
+          { recipeKey: 'shirt', name: 'Shirt', icon: 'shirt.png', canCraft: false, craftLocked: true, craftLockText: 'Needs a loom', noteCategory: 3,
+            _mats: [{ id: 3, name: 'Fibre', need: 6, have: 1, hasEnough: false }] }
+        ]
+        """;
+
+    // The plugin's answer for one crate: 3 fibre short, which the bench cannot make, and 2 plank crafts first.
+    private const string CratePick = """
+        {"owned":{},"pick":{"key":"crate","crafts":1,"max":0,"needs":[],
+          "missing":[{"item":3,"name":"Fibre","short":3,"how":"Find or gather it."}],
+          "first":[{"key":"plank","name":"Plank","crafts":2}]}}
+        """;
+
+    private static readonly KeepView NoKeep = new(false, Array.Empty<KeepTarget>(), new Dictionary<string, int>());
+
+    // ---------------------------------------------------------------- the work a draw does
+
+    [Fact]
+    public void Opening_with_200_recipes_builds_only_the_first_tiles_and_more_as_the_list_scrolls()
+    {
+        var page = WallWith("manyRecipes(200)");
+
+        Assert.Equal(40, page.Number("wallTiles().length"));
+        Assert.Equal(40, page.Number("shownTiles().length"));
+        Assert.Equal(1, page.Number("watchedCount()"));
+
+        page.Run("seeMarkers()");
+        page.Frame();
+
+        Assert.Equal(80, page.Number("wallTiles().length"));
+    }
+
+    [Fact]
+    public void The_same_recipes_again_write_nothing_on_the_wall()
+    {
+        var page = WallWith("manyRecipes(60)");
+
+        page.Run("resetTouched()");
+        page.RecipeMsg("manyRecipes(60)");
+        page.Frame();
+
+        Assert.Equal(0, page.Number("wallWrites()"));
+    }
+
+    [Fact]
+    public void One_changed_count_touches_one_tile()
+    {
+        var page = WallWith("manyRecipes(60)");
+
+        page.Run("resetTouched()");
+        page.Show(View(Owned("\"r1\":3")));
+        page.Frame();
+
+        Assert.Equal(1, page.Number("tilesTouched()"));
+        Assert.Equal("3", page.Text("wallTile('r1').querySelector('em').textContent"));
+    }
+
+    [Fact]
+    public void A_new_pick_touches_two_tiles_and_lays_the_recipe_on_the_bench()
+    {
+        var page = WallWith("manyRecipes(60)");
+
+        page.Press("wallTile('r0')");
+        page.Frame();
+        page.Run("resetTouched()");
+        page.Press("wallTile('r1')");
+        page.Frame();
+
+        Assert.Equal(2, page.Number("tilesTouched()"));
+        Assert.False(page.Truth("wallTile('r0').classList.contains('sel')"));
+        Assert.True(page.Truth("wallTile('r1').classList.contains('sel')"));
+        Assert.Equal("r1", page.Text("sentActions('RECIPE_CLICK').slice(-1)[0].data.recipeKey"));
+        Assert.Equal(new PageCommand.Pick("r1", 1), page.Posted.OfType<PageCommand.Pick>().Last());
+    }
+
+    [Fact]
+    public void Search_only_shows_and_hides_tiles()
+    {
+        var page = WallWith("manyRecipes(30)");
+
+        page.Run("resetTouched()");
+        page.Run("searchWall('recipe 1')");
+        page.Frame();
+
+        Assert.Equal(0, page.Number("nodesMade"));
+        Assert.Equal(0, page.Number("tilesTouched()"));
+        Assert.Equal(11, page.Number("shownTiles().length"));
+        Assert.Equal("none", page.Text("wallTile('r2').style.display"));
+    }
+
+    [Fact]
+    public void Twenty_changes_in_one_frame_draw_once()
+    {
+        var page = WallWith("manyRecipes(30)");
+        var draws = page.Number("wallDraws()");
+
+        for (var i = 1; i <= 20; i++) page.Show(View(Owned($"\"r0\":{i}")));
+
+        Assert.Equal(1, page.Number("pendingFrames.length"));
+
+        page.Frame();
+
+        Assert.Equal(draws + 1, page.Number("wallDraws()"));
+        Assert.Equal("20", page.Text("wallTile('r0').querySelector('em').textContent"));
+    }
+
+    [Fact]
+    public void An_idle_wall_has_no_timers_or_frames_and_the_poll_does_not_draw_it()
+    {
+        var page = new PageScript();
+
+        page.OpenBench();
+        page.Advance(10_000);
+
+        var timers = page.Number("timers.length");
+
+        page.Show(View(Owned("")));
+        page.RecipeMsg("manyRecipes(30)");
+        page.Frame();
+        page.Advance(10_000);
+
+        Assert.Equal(timers, page.Number("timers.length"));
+        Assert.Equal(0, page.Number("pendingFrames.length"));
+        Assert.Equal(1, page.Number("intervals.length"));
+
+        var draws = page.Number("wallDraws()");
+
+        page.Run("resetTouched()");
+        page.Poll();
+        page.Poll();
+        page.Frame();
+
+        Assert.Equal(draws, page.Number("wallDraws()"));
+        Assert.Equal(0, page.Number("wallWrites()"));
+    }
+
+    // ---------------------------------------------------------------- on, off and closed
+
+    [Fact]
+    public void With_the_setting_off_the_old_screen_is_drawn_and_no_wall_is_set_up()
+    {
+        var page = new PageScript();
+
+        page.OpenBench();
+        page.RecipeMsg(Recipes);
+        page.Show(View(wall: null));
+        page.Frame();
+
+        Assert.True(page.Truth("!!$('cc-mid')"));
+        Assert.False(page.Truth("!!$('cc-wroot')"));
+        Assert.Equal(0, page.Number("pendingFrames.length"));
+        Assert.Equal(0, page.Number("window.listeners.length"));
+        Assert.Equal(0, page.Number("watchedCount()"));
+    }
+
+    [Fact]
+    public void Turning_the_setting_off_while_open_brings_the_old_screen_back_and_leaves_nothing()
+    {
+        var page = new PageScript();
+
+        page.OpenBench();
+        page.RecipeMsg(Recipes);
+        page.Show(View(wall: null));
+
+        var listeners = page.Number("listenerCount()");
+
+        page.Show(View(Owned("\"plank\":2")));
+        page.Frame();
+
+        Assert.True(page.Truth("!!$('cc-wroot')"));
+        Assert.False(page.Truth("!!$('cc-mid')"));
+        Assert.True(page.Truth("benchDoc().querySelector('.combined-panel').classList.contains('cc-walled')"));
+
+        page.Show(View(wall: null));
+        page.Frame();
+
+        Assert.False(page.Truth("!!$('cc-wroot')"));
+        Assert.True(page.Truth("!!$('cc-mid')"));
+        Assert.False(page.Truth("benchDoc().querySelector('.combined-panel').classList.contains('cc-walled')"));
+        Assert.Equal(listeners, page.Number("listenerCount()"));
+        Assert.Equal(0, page.Number("window.listeners.length"));
+        Assert.Equal(0, page.Number("watchedCount()"));
+        Assert.Equal(0, page.Number("pendingFrames.length"));
+    }
+
+    [Fact]
+    public void Closing_the_bench_leaves_no_listeners_observers_frames_or_bag_column()
+    {
+        var page = new PageScript();
+
+        page.OpenBench();
+        page.RecipeMsg(Recipes);
+
+        var onDocument = page.Number("benchDoc().listeners.length");
+        var onWindow = page.Number("bench().listeners.length");
+
+        page.Run("var column = fakeBagColumn()");
+        page.Show(View(Owned("")));
+        page.Frame();
+        page.Show(View(Owned("\"plank\":1")));
+        page.Run("closeBench()");
+
+        Assert.Equal(1, page.Number("column.unmounts"));
+        Assert.Equal(0, page.Number("window.listeners.length"));
+        Assert.Equal(0, page.Number("watchedCount()"));
+        Assert.Equal(0, page.Number("pendingFrames.length"));
+        Assert.Equal(onDocument, page.Number("benchDoc().listeners.length"));
+        Assert.Equal(onWindow, page.Number("bench().listeners.length"));
+        Assert.False(page.Truth("!!$('cc-wroot')"));
+    }
+
+    [Fact]
+    public void The_game_list_is_hidden_but_still_fed_so_turning_off_works()
+    {
+        var page = WallWith(Recipes);
+        var renders = page.Number("bench().renders");
+
+        page.RecipeMsg(Recipes);
+
+        Assert.Equal(renders + 1, page.Number("bench().renders"));
+        Assert.Equal("display:none!important", page.Text("cssRule('.combined-panel.cc-walled .notes-section')"));
+        Assert.True(page.Truth("!!benchDoc().querySelector('.notes-section')"));
+    }
+
+    [Fact]
+    public void The_furniture_plan_button_sits_in_the_wall_title_and_still_opens_the_plan()
+    {
+        var page = WallWith(Recipes);
+
+        Assert.True(page.Truth("$('cc-title').contains(benchDoc().querySelector('.fpx-entry'))"));
+
+        page.Press("benchDoc().querySelector('.fpx-entry')");
+
+        Assert.Equal(1, page.Number("bench().planOpens"));
+    }
+
+    // ---------------------------------------------------------------- tiles
+
+    [Fact]
+    public void A_tile_count_shows_only_what_is_owned_or_kept()
+    {
+        var keep = new KeepView(true, new[] { new KeepTarget(Bench.Rope, "rope", "Rope", 5) }, new Dictionary<string, int> { ["rope"] = 5 });
+        var page = WallWith(Recipes, View(Owned("\"rope\":3,\"shelf\":1234"), keep));
+
+        Assert.Equal("3/5", page.Text("wallTile('rope').querySelector('em').textContent"));
+        Assert.Equal("low", page.Text("wallTile('rope').querySelector('em').className"));
+        Assert.Equal("1234", page.Text("wallTile('shelf').querySelector('em').textContent"));
+        Assert.Equal("", page.Text("wallTile('plank').querySelector('em').textContent"));
+        Assert.Equal("", page.Text("wallControl('filter', 'data-filter', 'kept').style.display"));
+    }
+
+    [Fact]
+    public void The_kept_filter_is_hidden_while_keep_in_stock_is_off()
+    {
+        var page = WallWith(Recipes);
+
+        Assert.Equal("none", page.Text("wallControl('filter', 'data-filter', 'kept').style.display"));
+    }
+
+    [Fact]
+    public void Tiles_are_coloured_by_what_can_be_made()
+    {
+        var page = WallWith(Recipes, View(Owned(""), marks: new Dictionary<string, string> { ["crate"] = "Makes first: Plank x2" }));
+
+        Assert.True(page.Truth("wallTile('plank').classList.contains('k-now')"));
+        Assert.True(page.Truth("wallTile('crate').classList.contains('k-via')"));
+        Assert.True(page.Truth("wallTile('rope').classList.contains('k-short')"));
+        Assert.True(page.Truth("wallTile('shirt').classList.contains('k-locked')"));
+    }
+
+    [Fact]
+    public void The_can_make_filter_keeps_only_what_can_be_made_now_or_through_parts()
+    {
+        var page = WallWith(Recipes, View(Owned(""), marks: new Dictionary<string, string> { ["crate"] = "Makes first: Plank x2" }));
+
+        page.Press("wallControl('filter', 'data-filter', 'can')");
+        page.Frame();
+
+        Assert.Equal("plank,crate,shelf", page.Text("shownTiles().map(function (t) { return t.getAttribute('data-key'); }).join(',')"));
+    }
+
+    // ---------------------------------------------------------------- details
+
+    [Fact]
+    public void Add_to_queue_and_craft_send_the_picked_recipe_and_amount()
+    {
+        var page = WallWith(Recipes);
+
+        page.Press("wallTile('plank')");
+        page.Frame();
+        page.Press("wallControl('amt-more')");
+        page.Frame();
+        page.Press("wallControl('add')");
+        page.Press("wallControl('craft')");
+
+        Assert.Equal(new PageCommand.Pick("plank", 2), page.Posted.OfType<PageCommand.Pick>().Last());
+        Assert.Contains(new PageCommand.Add("plank", 2), page.Posted);
+        Assert.Contains(new PageCommand.CraftNow("plank", 2), page.Posted);
+    }
+
+    [Fact]
+    public void The_details_show_what_is_still_missing_and_how_to_get_it_from_the_plugin()
+    {
+        var page = WallWith(Recipes);
+
+        page.Press("wallTile('crate')");
+        page.Frame();
+        page.Show(View(CratePick));
+        page.Frame();
+
+        var details = page.Text("$('cc-wdet').textContent");
+        Assert.Contains("Fibre", details);
+        Assert.Contains("Find or gather it.", details);
+        Assert.Contains("Plank", details);
+        Assert.True(page.Truth("wallControl('max').disabled"));
+    }
+
+    // ---------------------------------------------------------------- the bag column
+
+    [Fact]
+    public void Without_the_bag_column_the_game_bag_stays_in_view()
+    {
+        var page = WallWith(Recipes);
+
+        Assert.False(page.Truth("!!$('cc-bagcol')"));
+        Assert.False(page.Truth("benchDoc().querySelector('.ui-container').classList.contains('cc-bagcol-on')"));
+    }
+
+    [Fact]
+    public void A_bag_column_that_arrives_later_is_mounted_for_the_workbench()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("var column = fakeBagColumn()");
+        page.Frame();
+
+        Assert.Equal(1, page.Number("column.mounts.length"));
+        Assert.Equal("workbench", page.Text("column.mounts[0].options.kind"));
+        Assert.Equal("cc-bagcol", page.Text("column.mounts[0].host.id"));
+        Assert.True(page.Truth("column.mounts[0].host.isConnected"));
+        Assert.True(page.Truth("benchDoc().querySelector('.ui-container').classList.contains('cc-bagcol-on')"));
+        Assert.Equal("workbench-grid", page.Text("column.mounts[0].options.dropTarget().id"));
+    }
+
+    [Fact]
+    public void The_bag_column_lights_what_the_picked_recipe_needs_once_per_change()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("var column = fakeBagColumn()");
+        page.Frame();
+        page.Press("wallTile('crate')");
+        page.Frame();
+        page.Show(View(Owned("\"crate\":1")));
+        page.Frame();
+
+        Assert.Equal("2,4", page.Text("column.needs.join('|')"));
+    }
+
+    [Fact]
+    public void An_item_picked_in_the_bag_column_shows_only_the_recipes_that_use_it()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("var column = fakeBagColumn()");
+        page.Frame();
+        page.Run("column.mounts[0].options.onPick(2, 'Plank')");
+        page.Frame();
+
+        Assert.Equal("crate,shelf", page.Text("shownTiles().map(function (t) { return t.getAttribute('data-key'); }).join(',')"));
+        Assert.Contains("Plank", page.Text("benchDoc().querySelector('.cc-wbag').textContent"));
+
+        page.Run("column.mounts[0].options.onPick(0, '')");
+        page.Frame();
+
+        Assert.Equal(5, page.Number("shownTiles().length"));
+    }
+
+    [Fact]
+    public void Turning_the_bag_column_off_unmounts_it_and_shows_the_game_bag()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("var column = fakeBagColumn()");
+        page.Frame();
+        page.Run("dropBagColumn()");
+        page.Frame();
+
+        Assert.Equal(1, page.Number("column.unmounts"));
+        Assert.False(page.Truth("!!$('cc-bagcol')"));
+        Assert.False(page.Truth("benchDoc().querySelector('.ui-container').classList.contains('cc-bagcol-on')"));
+    }
+
+    [Fact]
+    public void A_bag_column_that_refuses_the_workbench_is_asked_once_and_the_game_bag_stays()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("var column = fakeBagColumn(true)");
+        page.Frame();
+        page.Show(View(Owned("\"plank\":1")));
+        page.Frame();
+
+        Assert.Equal(1, page.Number("column.mounts.length"));
+        Assert.False(page.Truth("!!$('cc-bagcol')"));
+        Assert.False(page.Truth("benchDoc().querySelector('.ui-container').classList.contains('cc-bagcol-on')"));
+    }
+
+    [Fact]
+    public void A_bag_column_whose_host_was_lost_is_mounted_again()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("var column = fakeBagColumn()");
+        page.Frame();
+        page.Run("$('cc-bagcol').remove()");
+        page.Show(View(Owned("\"plank\":1")));
+        page.Frame();
+
+        Assert.Equal(1, page.Number("column.unmounts"));
+        Assert.Equal(2, page.Number("column.mounts.length"));
+        Assert.True(page.Truth("column.mounts[1].host.isConnected"));
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    /// <summary>A bench showing the wall over these recipes, drawn once.</summary>
+    private static PageScript WallWith(string recipes, string? view = null)
+    {
+        var page = new PageScript();
+
+        page.OpenBench();
+        page.Show(view ?? View(Owned("")));
+        page.RecipeMsg(recipes);
+        page.Frame();
+
+        return page;
+    }
+
+    /// <summary>The wall part of the plugin's view with these owned counts (JSON pairs without braces).</summary>
+    private static string Owned(string pairs) => "{\"owned\":{" + pairs + "}}";
+
+    private static string View(string? wall, KeepView? keep = null, IReadOnlyDictionary<string, string>? marks = null) =>
+        HubView.Build(marks ?? new Dictionary<string, string>(), Array.Empty<QueueEntry>(), false, "", keep ?? NoKeep, wall: wall);
+}

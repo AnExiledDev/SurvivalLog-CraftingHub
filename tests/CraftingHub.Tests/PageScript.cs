@@ -54,6 +54,9 @@ internal sealed class PageScript
 
     public void Advance(int ms) => Run($"advance({ms})");
 
+    /// <summary>The next animation frame: every callback the page asked for runs, as before the browser paints.</summary>
+    public void Frame() => Run("nextFrame()");
+
     /// <summary>The plugin's view, sent the way WorkbenchPage sends it: the JSON as a script literal.</summary>
     public void Show(string viewJson) => Run($"window.__craftinghub.setData({viewJson})");
 

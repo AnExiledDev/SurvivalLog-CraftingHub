@@ -20,7 +20,7 @@ namespace CraftingHub;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.craftinghub";
-    private const string Version = "0.10.13";
+    private const string Version = "0.11.0";
     private const string StackingGuid = "com.dev.survivallog.stacking";
 
     /// <summary>The oldest Exiled's Toolkit the mod loads with: its shared helpers, toasts, live settings and UI size all come from it.</summary>
@@ -61,6 +61,9 @@ public sealed class Plugin : BasePlugin
         var otherBenches = Config.Bind("Queue", "OtherBenches", true,
             "A paused queue carries on at whichever workbench you open next. Off: it waits for the workbench it was running on. Only matters when ResumeOnReopen is on.\n" +
             "暂停的队列会在你下一个打开的工作台继续，不一定是原来那台。关闭本选项后，只会在原来那台工作台继续。只在 ResumeOnReopen 开启时有用。");
+        var newLayout = Config.Bind("Screen", "NewLayout", false,
+            "Shows the workbench as a wall of recipe icons, grouped by category, with a details panel for the picked recipe, the bench, and the queue along the bottom. Off: the workbench screen looks as it does now.\n" +
+            "把工作台显示成按分类排列的配方图标墙，旁边是所选配方的详情、工作台，队列在下方。关闭后工作台界面和现在一样。");
 
         var log = new ModLog(Log, "crafting-hub.log") { MaxFileBytes = MaxLogBytes };
         var hooks = new PatchKit(new Harmony(Guid), log.Write, MaxLoggedHookFailures);
@@ -81,7 +84,7 @@ public sealed class Plugin : BasePlugin
         Workbench.Apply(hooks, log.Write);
         RecipeRefresh.Apply(hooks, log.Write);
         CraftTicker.Log = log.Write;
-        HubSettings ReadSettings() => new(Math.Max(0, maxDepth.Value), showMarks.Value, keepStocked.Value, autoStart.Value, resumeOnReopen.Value, otherBenches.Value);
+        HubSettings ReadSettings() => new(Math.Max(0, maxDepth.Value), showMarks.Value, keepStocked.Value, autoStart.Value, resumeOnReopen.Value, otherBenches.Value, newLayout.Value);
 
         var inbox = PageInbox.Listen(PageCommand.Prefix);
         var session = new HubSession(workbench, new WorkbenchPage(log.Write), inbox, keep, ReadSettings(), IsStackingLoaded, log.Write, log.WriteFileOnly);
@@ -92,7 +95,7 @@ public sealed class Plugin : BasePlugin
 
             session.UseSettings(settings);
             log.Write(Describe(settings));
-        }, maxDepth, showMarks, keepStocked, autoStart, resumeOnReopen, otherBenches);
+        }, maxDepth, showMarks, keepStocked, autoStart, resumeOnReopen, otherBenches, newLayout);
 
         CraftTicker.Session = session;
         AddComponent<CraftTicker>();
@@ -100,7 +103,7 @@ public sealed class Plugin : BasePlugin
     }
 
     private static string Describe(HubSettings settings) =>
-        $"intermediates {(settings.MaxDepth > 0 ? $"up to {settings.MaxDepth} deep" : "off")}, marks {OnOff(settings.ShowMarks)}, keep stocked {OnOff(settings.KeepStocked)}, auto start {OnOff(settings.AutoStartTopUps)}, resume on reopen {OnOff(settings.ResumeOnReopen)}, other workbenches {OnOff(settings.ResumeAtOtherBenches)}";
+        $"intermediates {(settings.MaxDepth > 0 ? $"up to {settings.MaxDepth} deep" : "off")}, marks {OnOff(settings.ShowMarks)}, keep stocked {OnOff(settings.KeepStocked)}, auto start {OnOff(settings.AutoStartTopUps)}, resume on reopen {OnOff(settings.ResumeOnReopen)}, other workbenches {OnOff(settings.ResumeAtOtherBenches)}, new layout {OnOff(settings.NewLayout)}";
 
     private static string OnOff(bool isOn) => isOn ? "on" : "off";
 
