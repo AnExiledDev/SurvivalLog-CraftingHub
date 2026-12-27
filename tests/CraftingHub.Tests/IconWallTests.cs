@@ -174,6 +174,7 @@ public class IconWallTests
         Assert.Equal(0, page.Number("pendingFrames.length"));
         Assert.Equal(0, page.Number("window.listeners.length"));
         Assert.Equal(0, page.Number("watchedCount()"));
+        Assert.Equal(0, page.Number("sizeObservers.length"));
     }
 
     [Fact]
@@ -204,6 +205,7 @@ public class IconWallTests
         Assert.Equal(listeners, page.Number("listenerCount()"));
         Assert.Equal(0, page.Number("window.listeners.length"));
         Assert.Equal(0, page.Number("watchedCount()"));
+        Assert.Equal(0, page.Number("sizeObservers.length"));
         Assert.Equal(0, page.Number("pendingFrames.length"));
     }
 
@@ -227,6 +229,7 @@ public class IconWallTests
         Assert.Equal(1, page.Number("column.unmounts"));
         Assert.Equal(0, page.Number("window.listeners.length"));
         Assert.Equal(0, page.Number("watchedCount()"));
+        Assert.Equal(0, page.Number("sizeObservers.length"));
         Assert.Equal(0, page.Number("pendingFrames.length"));
         Assert.Equal(onDocument, page.Number("benchDoc().listeners.length"));
         Assert.Equal(onWindow, page.Number("bench().listeners.length"));
@@ -415,6 +418,86 @@ public class IconWallTests
 
         Assert.False(page.Truth("!!$('cc-bagcol')"));
         Assert.False(page.Truth("benchDoc().querySelector('.ui-container').classList.contains('cc-bagcol-on')"));
+    }
+
+    // 1230 is a bag of 1.5 times the wall's 820, which the page would shrink everything for.
+    [Fact]
+    public void The_wall_grows_as_tall_as_a_big_game_bag()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("sizeBag(300, 700)");
+        page.Frame();
+
+        Assert.Equal(1, page.Number("wallScale()"));
+
+        page.Run("sizeBag(300, 1230)");
+        page.Frame();
+
+        Assert.Equal(1.5, page.Number("wallScale()"));
+
+        page.Run("sizeBag(300, 700)");
+        page.Frame();
+
+        Assert.Equal(1, page.Number("wallScale()"));
+    }
+
+    [Fact]
+    public void The_wall_does_not_grow_past_the_width_of_the_window()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("bench().innerWidth = 1048; bench().innerHeight = 848; sizeBag(300, 700); sizeBag(300, 1230)");
+        page.Frame();
+
+        // 1000 by 800 of room next to a bag 1230 tall is 1537 wide; less the bag and the gap, that is 1213 for 1076.
+        Assert.Equal(1.12, page.Number("wallScale()"));
+    }
+
+    [Fact]
+    public void The_same_bag_size_again_fits_nothing()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("sizeBag(300, 700); sizeBag(300, 1230)");
+        page.Frame();
+
+        var fits = page.Number("bench().fits");
+
+        page.Run("sizeBag(300, 1230)");
+
+        Assert.Equal(0, page.Number("pendingFrames.length"));
+        Assert.Equal(fits, page.Number("bench().fits"));
+    }
+
+    [Fact]
+    public void The_wall_waits_for_the_drop_before_it_grows()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("sizeBag(300, 700); gameDrag(true); sizeBag(300, 1230)");
+        page.Frame();
+
+        Assert.Equal(1, page.Number("wallScale()"));
+
+        page.Run("gameDrag(false)");
+        page.Show(View(Owned("\"plank\":1")));
+        page.Frame();
+
+        Assert.Equal(1.5, page.Number("wallScale()"));
+    }
+
+    [Fact]
+    public void The_wall_is_its_normal_size_beside_the_bag_column()
+    {
+        var page = WallWith(Recipes);
+
+        page.Run("sizeBag(300, 700); sizeBag(300, 1230)");
+        page.Frame();
+        page.Run("var column = fakeBagColumn()");
+        page.Frame();
+
+        Assert.Equal(1, page.Number("wallScale()"));
     }
 
     [Fact]

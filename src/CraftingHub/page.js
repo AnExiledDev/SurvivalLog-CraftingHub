@@ -643,6 +643,7 @@
     '.ui-container.cc-bagcol-on .combined-panel{border-radius:0 14px 14px 0}',
     '.cc-bagcol{width:410px;height:calc(max(820px,820px*var(--ccz))/var(--ccz));flex:none;box-sizing:border-box;min-height:0;padding:12px 10px;background:#1b2024;border:1px solid #ffffff1c;border-right:0;border-radius:14px 0 0 14px}',
     '.cc-wroot,.cc-wrow,.cc-wside{display:contents}',
+    '.cc-wroot>*{zoom:var(--ccg,1)}',
     '.cc-wall{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:10px 4px 0 12px}',
     '.cc-wtitle{display:none}',
     '.cc-wcats,.cc-wfilters{display:flex;gap:4px;padding-right:8px}',
@@ -691,7 +692,7 @@
     '.cc-ic em{position:absolute;right:1px;bottom:1px;max-width:48px;padding:0 3px;border-radius:5px;background:#14161a;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden}',
     '.cc-ic em:empty{display:none}',
     '.cc-ic em.low{color:#ffc933}',
-    '.cc-ic em.long{padding:0 1px;font-size:9px}',
+    '.cc-ic em.long{max-width:50px;padding:0 1px;font-size:9px;letter-spacing:-.5px}',
     '.cc-wtabs{grid-column:2;grid-row:1;display:flex;border-left:1px solid #ffffff1c;background:#17130f}',
     '.cc-wtab{flex:1;height:36px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a9a196;font:inherit;font-weight:700;cursor:pointer}',
     '.cc-wtab:hover{color:#f4efe6}',
@@ -862,7 +863,7 @@
   function showTip(win, target, x, y) {
     var doc = win.document;
     var box = doc.getElementById('cc-tip');
-    var zoom = uiZoom(target);
+    var zoom = uiZoom(target) * wallGrow(win, target);
     var scale = pageZoom(doc) * zoom;
 
     if (!box) {
@@ -1158,6 +1159,13 @@
     var toolkit = window.ExiledUi;
     if (!toolkit || typeof toolkit.zoomAt !== 'function') return 1;
     try { return Number(toolkit.zoomAt(node)) || 1; } catch (e) { return 1; }
+  }
+
+  // How much bigger the icon wall is drawn next to a tall bag; 1 for anything outside the wall.
+  function wallGrow(win, node) {
+    var wall = win.__ccWall;
+
+    return wall && wall.root.contains(node) ? wall.grow : 1;
   }
 
   // The zoom the workbench page sets on its body when its panels are too big for the window.
@@ -2580,6 +2588,9 @@
       isDirty: false,
       isPressed: false,
       needsFit: false,
+      zoom: 1,
+      grow: 1,
+      isBagHidden: false,
       filter: 'all',
       group: ALL_GROUPS,
       query: '',
@@ -2606,19 +2617,66 @@
       onZoom: function (zoom) { sizeWall(win, zoom); }
     });
     joinWalls(win);
+    watchBagSize(win, wall);
     // A page loaded afresh starts with nothing picked, so the plugin drops a pick left from the page before.
     post('pick||1');
-    win.__ccLayout = null;
-    refit(win);
+    fitWall(win, wall);
+  }
+
+  // The Toolkit has a new size for the wall.
+  function sizeWall(win, zoom) {
+    var wall = win.__ccWall;
+
+    if (!wall) return;
+
+    wall.zoom = zoom;
+    fitWall(win, wall);
   }
 
   // The panel's grid grows with the wall. The bench keeps the game's size, which its drags count on.
-  function sizeWall(win, zoom) {
+  // The page draws everything smaller when the game's bag panel is taller than the window, which a big bag is. With
+  // that panel next to it, the wall grows as tall as the bag, or as wide as the window allows, so its tiles stay big.
+  // The size of the wall at 1 is 1076 by 820 (its grid above); 24 is the page's margin and its gap to the bag.
+  function growWall(win, wall) {
     var container = win.document.querySelector('.ui-container');
+    var bag = win.document.querySelector('.backpack-panel');
 
-    if (container) container.style.setProperty('--ccz', String(zoom));
-    win.__ccLayout = null;
-    refit(win);
+    if (!container) return;
+
+    // The bag panel is stretched to the wall's height, so the wall goes back to its normal size before it is measured.
+    container.style.setProperty('--ccz', String(wall.zoom));
+
+    var bagHeight = bag && !container.classList.contains('cc-bagcol-on') ? bag.offsetHeight : 0;
+    var room = (win.innerWidth - 48) / (win.innerHeight - 48) * bagHeight - (bag ? bag.offsetWidth : 0) - 24;
+    var grow = Math.min(bagHeight / (820 * wall.zoom), room / (1076 * wall.zoom));
+
+    wall.grow = grow > 1 ? Math.floor(grow * 100) / 100 : 1;
+    container.style.setProperty('--ccz', String(wall.zoom * wall.grow));
+    container.style.setProperty('--ccg', String(wall.grow));
+  }
+
+  // Fits the wall again when the bag's grid changes size, say when a bigger bag is put on. The first call only gives
+  // the size the wall was just fitted to.
+  function watchBagSize(win, wall) {
+    var grid = win.document.getElementById('backpack-grid');
+    var last = '';
+
+    if (!grid || typeof win.ResizeObserver !== 'function') return;
+
+    var observer = new win.ResizeObserver(function () {
+      var size = grid.offsetWidth + 'x' + grid.offsetHeight;
+
+      if (size === last || wall.isBagHidden) return;
+      if (last) {
+        wall.needsFit = true;
+        scheduleWall(win);
+      }
+
+      last = size;
+    });
+
+    observer.observe(grid);
+    wall.removers.push(function () { observer.disconnect(); });
   }
 
   // Takes the wall off whole and leaves the page as the game drew it. Safe to call on a page that is going away.
@@ -2648,7 +2706,11 @@
     returnPlanButton(doc);
     if (wall.root) wall.root.remove();
     if (panel) panel.classList.remove('cc-walled', 'cc-wbench');
-    if (container) container.style.removeProperty('--ccz');
+    if (container) {
+      container.style.removeProperty('--ccz');
+      container.style.removeProperty('--ccg');
+    }
+
     win.__ccLayout = null;
     refit(win);
   }
@@ -2836,7 +2898,11 @@
   }
 
   function fitWall(win, wall) {
-    wall.needsFit = false;
+    // The page's drag counts on sizes staying as they are; the draw after the drop fits the wall.
+    wall.needsFit = isGameDragging(win);
+    if (wall.needsFit) return;
+
+    growWall(win, wall);
     win.__ccLayout = null;
     refit(win);
   }
@@ -3812,6 +3878,7 @@
     if (!container || container.classList.contains('cc-bagcol-on') === isShown) return;
 
     container.classList.toggle('cc-bagcol-on', isShown);
+    wall.isBagHidden = isShown;
     wall.needsFit = true;
   }
 

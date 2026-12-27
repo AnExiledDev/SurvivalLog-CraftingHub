@@ -116,6 +116,39 @@ var FakeObserver = class {
   }
 };
 
+// ResizeObserver, kept apart from the ones that watch for scrolling.
+var sizeObservers = [];
+
+var FakeResizeObserver = class {
+  constructor(callback) {
+    this.callback = callback;
+    this.targets = [];
+    sizeObservers.push(this);
+  }
+
+  observe(target) { this.targets.push(target); }
+
+  disconnect() {
+    var observer = this;
+
+    sizeObservers = sizeObservers.filter(function (o) { return o !== observer; });
+  }
+};
+
+// The game's bag panel as the browser would measure it, and the news that its grid changed size.
+function sizeBag(width, height) {
+  var panel = benchDoc().querySelector('.backpack-panel');
+  var grid = benchDoc().getElementById('backpack-grid');
+
+  panel.offsetWidth = width;
+  panel.offsetHeight = height;
+  grid.offsetWidth = width - 32;
+  grid.offsetHeight = height - 100;
+  sizeObservers.forEach(function (observer) { observer.callback([]); });
+}
+
+function wallScale() { return Number(benchDoc().querySelector('.ui-container').style['--ccz']); }
+
 // Every watched element scrolled into view.
 function seeMarkers() {
   observers.slice().forEach(function (observer) {
@@ -742,6 +775,9 @@ function benchWindow(doc) {
     pendingFrames = pendingFrames.filter(function (frame) { return frame.id !== id; });
   };
   win.IntersectionObserver = FakeObserver;
+  win.ResizeObserver = FakeResizeObserver;
+  win.innerWidth = 1536;
+  win.innerHeight = 864;
   // toggleRecipeFav (ToolTable.html:3659): flips the star, tells the game, and draws the list again.
   win.toggleRecipeFav = function (recipe) {
     recipe.isFav = !recipe.isFav;
