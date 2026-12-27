@@ -32,6 +32,8 @@ public class IconWallTests
           "first":[{"key":"plank","name":"Plank","crafts":2}]}}
         """;
 
+    private const string BenchShown = "benchDoc().querySelector('.combined-panel').classList.contains('cc-wbench')";
+
     private static readonly KeepView NoKeep = new(false, Array.Empty<KeepTarget>(), new Dictionary<string, int>());
 
     // ---------------------------------------------------------------- the work a draw does
@@ -198,6 +200,7 @@ public class IconWallTests
         Assert.False(page.Truth("!!$('cc-wroot')"));
         Assert.True(page.Truth("!!$('cc-mid')"));
         Assert.False(page.Truth("benchDoc().querySelector('.combined-panel').classList.contains('cc-walled')"));
+        Assert.True(page.Truth("!benchDoc().querySelector('.ui-container').style.getPropertyValue('--ccz')"));
         Assert.Equal(listeners, page.Number("listenerCount()"));
         Assert.Equal(0, page.Number("window.listeners.length"));
         Assert.Equal(0, page.Number("watchedCount()"));
@@ -334,6 +337,73 @@ public class IconWallTests
         Assert.Contains("Find or gather it.", details);
         Assert.Contains("Plank", details);
         Assert.True(page.Truth("wallControl('max').disabled"));
+    }
+
+    // ---------------------------------------------------------------- the bench beside the details
+
+    [Fact]
+    public void The_bench_shows_from_its_tab_and_picking_a_recipe_goes_back_to_the_details()
+    {
+        var page = WallWith(Recipes);
+
+        Assert.False(page.Truth(BenchShown));
+
+        page.Press("wallControl('side', 'data-side', 'bench')");
+        Assert.True(page.Truth(BenchShown));
+
+        page.Press("wallTile('plank')");
+        Assert.False(page.Truth(BenchShown));
+    }
+
+    [Fact]
+    public void A_craft_the_player_starts_shows_the_bench_until_its_result_is_closed()
+    {
+        var page = WallWith(Recipes);
+
+        page.Press("wallTile('plank')");
+        page.Run("$('crafting-overlay').style.display = 'flex'");
+        page.Poll();
+        Assert.True(page.Truth(BenchShown));
+
+        page.Run("$('crafting-overlay').style.display = 'none'");
+        page.Poll();
+        Assert.False(page.Truth(BenchShown));
+    }
+
+    [Fact]
+    public void A_player_who_was_on_the_bench_stays_there_after_a_craft()
+    {
+        var page = WallWith(Recipes);
+
+        page.Press("wallControl('side', 'data-side', 'bench')");
+        page.Run("$('crafting-overlay').style.display = 'flex'");
+        page.Poll();
+        page.Run("$('crafting-overlay').style.display = 'none'");
+        page.Poll();
+
+        Assert.True(page.Truth(BenchShown));
+    }
+
+    // ---------------------------------------------------------------- the queue
+
+    [Fact]
+    public void The_queue_buttons_change_an_order_and_a_refused_change_is_put_back()
+    {
+        var page = WallWith(Recipes);
+        var view = HubView.Build(new Dictionary<string, string>(), new[] { new QueueEntry("plank", "Plank", 2, Id: 4) }, false, "", NoKeep, wall: Owned(""));
+
+        page.Show(view);
+        page.Frame();
+        page.Press("wallControl('q-amt-more')");
+        page.Frame();
+
+        Assert.Contains(new PageCommand.Amount(4, 3), page.Posted);
+        Assert.Contains("3", page.Text("$('cc-wqlist').textContent"));
+
+        page.Show(view);
+        page.Frame();
+
+        Assert.DoesNotContain("3", page.Text("$('cc-wqlist').textContent"));
     }
 
     // ---------------------------------------------------------------- the bag column

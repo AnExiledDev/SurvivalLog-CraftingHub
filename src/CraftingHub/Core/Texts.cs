@@ -174,6 +174,7 @@ public static class Texts
         ("unfavoriteTip", new("Take off your favorites", "取消收藏")),
         ("keepOff", new("Off", "关")),
         ("needsHead", new("Needs", "需要")),
+        ("detailsTab", new("Details", "详情")),
         ("stillNeed", new("Still need", "还缺")),
         ("madeFirst", new("Made first", "先做")),
         ("max", new("Max", "最多")),

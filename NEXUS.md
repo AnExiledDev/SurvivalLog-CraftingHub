@@ -22,7 +22,7 @@ A workbench normally only uses its linked storages and makes one recipe at a tim
 [*][b]Closing pauses the queue[/b]: close the workbench mid-run and the queue waits. Open any workbench (you walk there yourself) and it carries on by itself. Crafts finished before the close are counted, so they are not made twice.[/*]
 [*][b]Keep stocked[/b]: press the bell on a recipe to keep 1 of it in your home, and raise the count in the Keep in stock tab (say 20 bandages). Each time you open a workbench, the crafts that bring your home back up to that count are queued, and started if the queue was empty. The tab shows how many your home holds, with an x to stop keeping an item.[/*]
 [*][b]Real crafts[/b]: every craft goes through the workbench buttons you would press yourself, so the game's usual checks and timings apply.[/*]
-[*][b]New icon screen (off by default)[/b]: turn on NewLayout under [Screen] for a workbench screen where every recipe is a small icon, grouped by category under a colored heading. Green means you can make it, amber means parts get made first, red means you are short, and grey means it is locked. Pick one to see what it needs, what is still missing and how to get it, then craft it or add it to the queue. The bench stays on screen and the queue runs along the bottom. Turn it off and the workbench looks as it did before.[/*]
+[*][b]New icon screen (off by default)[/b]: turn on NewLayout under [Screen] for a workbench screen where every recipe is a small icon, grouped by category under a colored heading. Green means you can make it, amber means parts get made first, red means you are short, and grey means it is locked. Pick one to see what it needs, what is still missing and how to get it, then craft it or add it to the queue. The bench is one tab away and the queue runs along the bottom with your stamina. Turn it off and the workbench looks as it did before.[/*]
 [/list]
 
 The mod adds no data of its own to your save (kept counts go in their own file in the BepInEx config folder). The crafts it runs are real, so they use up materials from any storage in your home. You can remove it at any time. Workbenches go back to their linked storages.
@@ -100,7 +100,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-CraftingH
 [*][b]关掉工作台会暂停队列[/b]：运行中关掉工作台，队列会等待。打开任意工作台（要你自己走过去）后它会自动继续。关闭前已完成的制作都会计数，不会重复制作。[/*]
 [*][b]保持库存[/b]：在配方上点铃铛，家里会保持 1 个这种物品，可以在「保持库存」标签页里调高数量（比如 20 个绷带）。每次打开工作台，都会把补回这个数量所需的制作加入队列。如果队列原本是空的，就会自动开始。标签页会显示家里现有的数量，点 x 就不再保持这种物品。[/*]
 [*][b]真实制作[/b]：每次制作都通过你自己也会点的工作台按钮，所以游戏平常的检查和时间都照常生效。[/*]
-[*][b]新的图标界面（默认关闭）[/b]：在 [Screen] 下打开 NewLayout，工作台会变成配方图标墙，按分类排在彩色标题下。绿色是能做，琥珀色是要先做材料，红色是材料不足，灰色是没解锁。选一个配方就能看到它需要什么、还缺什么、怎么拿到，然后直接制作或加入队列。工作台一直在界面上，队列在下方。关掉后工作台和以前一样。[/*]
+[*][b]新的图标界面（默认关闭）[/b]：在 [Screen] 下打开 NewLayout，工作台会变成配方图标墙，按分类排在彩色标题下。绿色是能做，琥珀色是要先做材料，红色是材料不足，灰色是没解锁。选一个配方就能看到它需要什么、还缺什么、怎么拿到，然后直接制作或加入队列。工作台在旁边的标签页里，队列和体力在下方。关掉后工作台和以前一样。[/*]
 [/list]
 
 模组不会在你的存档里加入自己的数据（保持库存的数量保存在 BepInEx 配置文件夹里的单独文件中），但它执行的制作是真实的：会用掉家里任意储物家具里的材料。你可以随时移除它，工作台会恢复为只使用接入的储物家具。

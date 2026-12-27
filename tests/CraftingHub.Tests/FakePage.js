@@ -129,6 +129,13 @@ function watchedCount() {
   return observers.reduce(function (sum, observer) { return sum + observer.targets.length; }, 0);
 }
 
+// How a style's custom properties are written.
+var STYLE = {
+  setProperty: function (name, value) { this[name] = value; },
+  removeProperty: function (name) { delete this[name]; },
+  getPropertyValue: function (name) { return this[name] || ''; }
+};
+
 var FakeElement = class {
   constructor(doc, tagName) {
     var element = this;
@@ -141,7 +148,7 @@ var FakeElement = class {
     this.text = '';
     this.attrs = {};
     this.classes = [];
-    this.style = {};
+    this.style = Object.create(STYLE);
     this.listeners = [];
     this.scrollTop = 0;
     this.scrollLeft = 0;

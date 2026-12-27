@@ -794,6 +794,11 @@
       "zh": "关",
       "text": "끔"
     },
+    "CraftingHub.Texts.Page.detailsTab": {
+      "en": "Details",
+      "zh": "详情",
+      "text": "상세"
+    },
     "CraftingHub.Texts.Page.needsHead": {
       "en": "Needs",
       "zh": "需要",

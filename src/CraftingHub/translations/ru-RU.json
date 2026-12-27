@@ -803,6 +803,11 @@
       "zh": "关",
       "text": "Выкл."
     },
+    "CraftingHub.Texts.Page.detailsTab": {
+      "en": "Details",
+      "zh": "详情",
+      "text": "Подробности"
+    },
     "CraftingHub.Texts.Page.needsHead": {
       "en": "Needs",
       "zh": "需要",

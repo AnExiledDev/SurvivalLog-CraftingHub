@@ -797,6 +797,11 @@
       "zh": "关",
       "text": "Non"
     },
+    "CraftingHub.Texts.Page.detailsTab": {
+      "en": "Details",
+      "zh": "详情",
+      "text": "Détails"
+    },
     "CraftingHub.Texts.Page.needsHead": {
       "en": "Needs",
       "zh": "需要",

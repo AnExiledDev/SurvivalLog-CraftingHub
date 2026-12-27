@@ -794,6 +794,11 @@
       "zh": "关",
       "text": "オフ"
     },
+    "CraftingHub.Texts.Page.detailsTab": {
+      "en": "Details",
+      "zh": "详情",
+      "text": "詳細"
+    },
     "CraftingHub.Texts.Page.needsHead": {
       "en": "Needs",
       "zh": "需要",
