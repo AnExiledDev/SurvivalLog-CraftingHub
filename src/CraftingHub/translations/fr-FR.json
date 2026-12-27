@@ -365,6 +365,11 @@
       "zh": "保持中",
       "text": "Gardées"
     },
+    "CraftingHub.Texts.Page.recent": {
+      "en": "Recent",
+      "zh": "最近制作",
+      "text": "Récentes"
+    },
     "CraftingHub.Texts.Page.oneLess": {
       "en": "One less",
       "zh": "少一个",

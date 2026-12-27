@@ -19,13 +19,29 @@ public static class WallView
     public const int MaxCrafts = 999;
 
     public static string Json(RecipeBook book, IReadOnlyDictionary<int, int> stock, IReadOnlyDictionary<int, int>? home, WallPick? pick, int maxDepth,
-        Func<int, string> itemName, bool isChinese)
+        Func<int, string> itemName, bool isChinese, string recentKeys = "")
     {
         var json = new StringBuilder(1024);
+        var recent = Recent(book, recentKeys);
 
         json.Append("{\"owned\":{");
         HubView.Counts(json, OwnedByKey(book, home), minimum: 1);
         json.Append('}');
+
+        if (recent.Count > 0)
+        {
+            var isFirst = true;
+
+            json.Append(",\"recent\":[");
+
+            foreach (var key in recent)
+            {
+                HubView.Comma(json, ref isFirst);
+                HubView.Str(json, key);
+            }
+
+            json.Append(']');
+        }
 
         if (pick is { } picked && book.Find(picked.Key) is { } recipe)
         {
@@ -34,6 +50,26 @@ public static class WallView
         }
 
         return json.Append('}').ToString();
+    }
+
+    /// <summary>
+    /// The recipes made last, newest first, from the list the game saves (keys joined with "|"). A dyed craft counts as
+    /// its plain recipe, which is the one with an icon, and recipes this bench doesn't list are left out.
+    /// </summary>
+    public static IReadOnlyList<string> Recent(RecipeBook book, string recentKeys)
+    {
+        var recent = new List<string>();
+
+        foreach (var made in recentKeys.Split('|', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (book.Find(made) is not { } recipe) continue;
+
+            var key = recipe.BaseKey ?? recipe.Key;
+
+            if (!recent.Contains(key)) recent.Add(key);
+        }
+
+        return recent;
     }
 
     /// <summary>How many of each recipe's item the home holds, by recipe key.</summary>

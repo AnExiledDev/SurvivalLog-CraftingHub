@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1
+
+- The new workbench screen has a Recent group at the top with the last four recipes you made, newest first. It shows while the list isn't searched or filtered.
+
 ## 0.11.0
 
 - New workbench screen, off by default. Turn on `NewLayout` under `[Screen]` to try it. Every recipe is a small icon, grouped by category under a colored heading. Green means you can make it, amber means parts get made first, red means you're short, and grey means it's locked. Pick one to see what it needs, what you're still missing and how to get it, then craft it or add it to the queue. The bench is one tab away, and the queue stays on screen with your stamina. Turn the setting off and the workbench looks as it did before, even with the window open.

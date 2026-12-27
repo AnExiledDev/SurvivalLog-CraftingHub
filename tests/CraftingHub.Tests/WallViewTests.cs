@@ -26,6 +26,30 @@ public class WallViewTests
     }
 
     [Fact]
+    public void Recent_recipes_keep_the_games_order_and_leave_out_what_the_bench_does_not_list()
+    {
+        using var json = Parse(WallView.Json(Bench.Book(), Bench.Mats(), null, null, MaxDepth, Bench.Name, isChinese: false, recentKeys: "rope|nope|plank"));
+
+        Assert.Equal(new[] { "rope", "plank" }, json.RootElement.GetProperty("recent").EnumerateArray().Select(key => key.GetString()));
+    }
+
+    [Fact]
+    public void A_dyed_craft_is_recent_as_its_plain_recipe_and_only_once()
+    {
+        var redCrate = new Recipe("crate-red", "Crate", Bench.Crate, 1, Bench.Mats((Bench.Plank, 4), (Bench.Rope, 1), (90, 1)), IsLocked: false, BaseKey: "crate", DyeId: 90);
+
+        Assert.Equal(new[] { "crate", "plank" }, WallView.Recent(Bench.Book(redCrate), "crate-red|plank|crate"));
+    }
+
+    [Fact]
+    public void Nothing_made_yet_sends_no_recent_list()
+    {
+        using var json = Parse(WallView.Json(Bench.Book(), Bench.Mats(), null, null, MaxDepth, Bench.Name, isChinese: false));
+
+        Assert.False(json.RootElement.TryGetProperty("recent", out _));
+    }
+
+    [Fact]
     public void A_pick_of_a_recipe_the_bench_does_not_have_sends_no_details()
     {
         using var json = Parse(WallView.Json(Bench.Book(), Bench.Mats(), null, new WallPick("nope", 1), MaxDepth, Bench.Name, isChinese: false));

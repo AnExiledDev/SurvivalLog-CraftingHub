@@ -598,6 +598,66 @@ public class IconWallTests
 
     // ---------------------------------------------------------------- helpers
 
+    // ---------------------------------------------------------------- the last recipes made
+
+    [Fact]
+    public void Recent_recipes_come_first_newest_first_and_count_once()
+    {
+        var page = WallWith(Recipes, View(Recent("crate", "plank")));
+
+        Assert.Equal("Recent", page.Text("recentGroup().querySelector('span').textContent"));
+        Assert.Equal("crate,plank", page.Text(RecentShown));
+        Assert.Equal(7, page.Number("shownTiles().length"));
+        Assert.Equal("2", page.Text("wallTiles()[2].parentNode.parentNode.querySelector('em').textContent"));
+    }
+
+    [Fact]
+    public void A_new_craft_moves_its_recipe_to_the_front_of_recent()
+    {
+        var page = WallWith(Recipes, View(Recent("crate", "plank")));
+
+        page.Show(View(Recent("rope", "crate")));
+        page.Frame();
+
+        Assert.Equal("rope,crate", page.Text(RecentShown));
+    }
+
+    [Fact]
+    public void Recent_hides_while_the_list_is_filtered_and_comes_back()
+    {
+        var page = WallWith(Recipes, View(Recent("crate")));
+
+        page.Press("wallControl('filter', 'data-filter', 'unlocked')");
+        page.Frame();
+        Assert.Equal("none", page.Text("recentGroup().style.display"));
+
+        page.Press("wallControl('filter', 'data-filter', 'all')");
+        page.Frame();
+        Assert.Equal("crate", page.Text(RecentShown));
+        Assert.NotEqual("none", page.Text("recentGroup().style.display"));
+    }
+
+    [Fact]
+    public void Picking_a_recent_recipe_marks_both_of_its_icons()
+    {
+        var page = WallWith(Recipes, View(Recent("crate")));
+
+        page.Press("recentGroup().querySelectorAll('.cc-ic')[0]");
+        page.Frame();
+
+        Assert.Equal(2, page.Number("wallTiles().filter(function (t) { return t.classList.contains('sel'); }).length"));
+    }
+
+    [Fact]
+    public void With_nothing_made_yet_there_is_no_recent_group()
+    {
+        Assert.True(WallWith(Recipes).Truth("recentGroup() === null"));
+    }
+
+    private const string RecentShown = "recentGroup().querySelectorAll('.cc-ic').map(function (t) { return t.getAttribute('data-key'); }).join(',')";
+
+    private static string Recent(params string[] keys) => "{\"owned\":{},\"recent\":[" + string.Join(",", keys.Select(key => "\"" + key + "\"")) + "]}";
+
     /// <summary>A bench showing the wall over these recipes, drawn once.</summary>
     private static PageScript WallWith(string recipes, string? view = null)
     {

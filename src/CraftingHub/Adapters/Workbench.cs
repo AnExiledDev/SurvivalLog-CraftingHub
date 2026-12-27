@@ -66,6 +66,12 @@ internal sealed class Workbench
     /// <summary>Goes up every time the game rebuilds the recipe list.</summary>
     public int Refreshes => _refreshes;
 
+    /// <summary>
+    /// The last recipes made, newest first, joined with "|". The game saves the last four. It updates the list before
+    /// it rebuilds the recipe list, so reading it after a rebuild is enough.
+    /// </summary>
+    public string RecentKeys => _state?.RecentRecipeKeys?.Value ?? "";
+
     public static void Apply(PatchKit hooks, Action<string> log)
     {
         hooks.Patch(typeof(Workbench), typeof(Reducer_Web_ToolTable), nameof(Reducer_Web_ToolTable.RefreshRecipeList), postfix: nameof(RememberState),

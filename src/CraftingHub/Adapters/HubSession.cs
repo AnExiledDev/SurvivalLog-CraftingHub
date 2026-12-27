@@ -514,7 +514,7 @@ internal sealed class HubSession
         if (_wallFor is { } built && built.Equals(builtFor) || ReadBench() is not { } read) return;
 
         _wallFor = builtFor;
-        _wall = WallView.Json(read.Book, read.Stock, _home, _pick, _settings.MaxDepth, _itemName, IsChinese);
+        _wall = WallView.Json(read.Book, read.Stock, _home, _pick, _settings.MaxDepth, _itemName, IsChinese, _bench.RecentKeys);
     }
 
     /// <summary>What the wall was built from. The counts are a new map after each recount, so comparing the map itself is enough.</summary>

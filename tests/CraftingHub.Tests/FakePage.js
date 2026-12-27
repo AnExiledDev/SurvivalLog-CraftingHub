@@ -977,6 +977,11 @@ function wallTile(key) {
   return wallTiles().filter(function (tile) { return tile.getAttribute('data-key') === key; })[0] || null;
 }
 
+// The box with the last recipes made, or null.
+function recentGroup() {
+  return benchDoc().querySelectorAll('.cc-wgrp').filter(function (box) { return box.querySelector('span').textContent === 'Recent'; })[0] || null;
+}
+
 // The wall's control for an action (its data-do), the first one, or the one whose given attribute has the value.
 function wallControl(action, attribute, value) {
   return benchDoc().all().filter(function (element) {

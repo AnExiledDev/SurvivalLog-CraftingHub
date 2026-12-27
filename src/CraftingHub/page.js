@@ -57,6 +57,7 @@
     filterVia: 'Parts first',
     filterShort: 'Short',
     filterKept: 'Kept',
+    recent: 'Recent',
     oneLess: 'One less',
     oneMore: 'One more',
     locked: 'Locked',
@@ -2546,6 +2547,9 @@
   ];
   // Each category's colour, by the game's category id (NOTE_CAT_META); 0 is "other".
   var GROUP_COLORS = { 0: '#b3a99b', 1: '#e0ad5b', 2: '#69b7f5', 3: '#ff8a4f', 4: '#74d162', 5: '#ffd23f', 6: '#f0668a', 7: '#b18cff', 8: '#4fd0b8' };
+  // The Recent group's clock, drawn as the game draws its category icons, and its colour.
+  var RECENT_ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+  var RECENT_COLOR = '#f2ece2';
   var STATE_MARK = { now: String.fromCharCode(0x2713), via: '+', short: GLYPH.cross, locked: '' };
   var STAR = String.fromCharCode(0x2605);
   // The pages showing the wall, so the one listener on the root page for the bag column reaches each of them.
@@ -2580,6 +2584,7 @@
       list: null,
       tiles: {},
       sections: {},
+      recentTiles: {},
       cats: {},
       chips: {},
       observer: null,
@@ -2910,7 +2915,7 @@
   function wallListInputs(win, wall) {
     var wallView = view.wall || {};
 
-    return [win.__ccUi.recipeVersion, wallView.owned, view.keep.on, view.keep.byKey, view.marks, view.takesUnits, wall.filter, wall.group, wall.query, wall.bagPick, wall.limit];
+    return [win.__ccUi.recipeVersion, wallView.owned, wallView.recent, view.keep.on, view.keep.byKey, view.marks, view.takesUnits, wall.filter, wall.group, wall.query, wall.bagPick, wall.limit];
   }
 
   function wallDetailInputs(win, wall) {
@@ -2977,9 +2982,47 @@
       setDisplay(section.node, visible > 0);
       setText(section.count, String(matches));
     });
-    dropVanishedTiles(wall, seen);
+    dropVanishedTiles(wall.tiles, seen);
+    drawRecent(win, wall, entries);
     drawWallHead(win, wall, metas, counts, shownCount, entries.length);
     drawMarker(wall, shownCount);
+  }
+
+  // The last recipes made, newest first, above the categories. Each is a second icon of a recipe the list below has
+  // too, so it's left out of every count, and shown only while the whole list is.
+  function drawRecent(win, wall, entries) {
+    var recent = view.wall && view.wall.recent || [];
+    var isShown = recent.length > 0 && wall.filter === 'all' && wall.group === ALL_GROUPS && !wall.query && !wall.bagPick;
+
+    if (!isShown) {
+      if (wall.sections.recent) setDisplay(wall.sections.recent.node, false);
+
+      return;
+    }
+
+    var section = wall.sections.recent || (wall.sections.recent = makeSection(win, RECENT_ICON, RECENT_COLOR, say('recent')));
+    var seen = {};
+    var place = 0;
+
+    if (section.node.parentNode !== wall.list) wall.list.insertBefore(section.node, wall.list.firstChild);
+
+    recent.forEach(function (key) {
+      var entry = entries.filter(function (each) { return each.recipe.recipeKey === key; })[0];
+
+      if (!entry) return;
+
+      var tile = wall.recentTiles[key] || (wall.recentTiles[key] = makeTile(win.document, key));
+
+      seen[key] = true;
+
+      if (section.body.children[place] !== tile.node) section.body.insertBefore(tile.node, section.body.children[place] || null);
+
+      place += 1;
+      updateTile(wall, tile, entry);
+    });
+    dropVanishedTiles(wall.recentTiles, seen);
+    setText(section.name, say('recent'));
+    setDisplay(section.node, place > 0);
   }
 
   function inGroup(wall, entry) {
@@ -3017,21 +3060,27 @@
   function sectionFor(win, wall, meta) {
     if (wall.sections[meta.id]) return wall.sections[meta.id];
 
+    var section = makeSection(win, meta.icon, GROUP_COLORS[meta.id] || GROUP_COLORS[0], groupName(win, meta));
+
+    wall.list.insertBefore(section.node, wall.marker);
+    wall.sections[meta.id] = section;
+
+    return section;
+  }
+
+  function makeSection(win, icon, color, name) {
     var doc = win.document;
-    var color = GROUP_COLORS[meta.id] || GROUP_COLORS[0];
     var node = el(doc, 'div', 'cc-wgrp');
     var head = node.appendChild(el(doc, 'div', 'cc-wghead'));
     var section = { node: node, name: null, count: null, body: null };
 
     node.style.borderLeftColor = color;
     node.style.display = 'none';
-    head.appendChild(groupIcon(doc, meta, color));
-    section.name = head.appendChild(el(doc, 'span', null, groupName(win, meta)));
+    head.appendChild(groupIcon(doc, { icon: icon }, color));
+    section.name = head.appendChild(el(doc, 'span', null, name));
     section.name.style.color = color;
     section.count = head.appendChild(el(doc, 'em'));
     section.body = node.appendChild(el(doc, 'div', 'cc-wtiles'));
-    wall.list.insertBefore(node, wall.marker);
-    wall.sections[meta.id] = section;
 
     return section;
   }
@@ -3122,20 +3171,20 @@
     if (text && node.getAttribute('data-slip-tip') !== text) node.setAttribute('data-slip-tip', text);
   }
 
-  function dropVanishedTiles(wall, seen) {
-    Object.keys(wall.tiles).forEach(function (key) {
+  function dropVanishedTiles(tiles, seen) {
+    Object.keys(tiles).forEach(function (key) {
       if (seen[key]) return;
 
-      wall.tiles[key].node.remove();
-      delete wall.tiles[key];
+      tiles[key].node.remove();
+      delete tiles[key];
     });
   }
 
-  // A new pick changes two tiles, the one let go of and the one picked, and no other.
+  // A new pick changes the tiles of the recipe let go of and of the one picked, and no other.
   function markPick(wall) {
     if (wall.pickDrawn === wall.pick) return;
 
-    [wall.tiles[wall.pickDrawn], wall.tiles[wall.pick]].forEach(function (tile) {
+    [wall.tiles[wall.pickDrawn], wall.recentTiles[wall.pickDrawn], wall.tiles[wall.pick], wall.recentTiles[wall.pick]].forEach(function (tile) {
       if (!tile) return;
 
       tile.isPicked = tile.key === wall.pick;

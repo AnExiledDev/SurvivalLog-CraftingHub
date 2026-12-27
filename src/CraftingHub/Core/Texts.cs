@@ -102,6 +102,7 @@ public static class Texts
         ("filterVia", new("Parts first", "先做材料")),
         ("filterShort", new("Short", "材料不足")),
         ("filterKept", new("Kept", "保持中")),
+        ("recent", new("Recent", "最近制作")),
         ("oneLess", new("One less", "少一个")),
         ("oneMore", new("One more", "多一个")),
         ("locked", new("Locked", "已锁定")),
