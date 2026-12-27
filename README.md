@@ -28,7 +28,7 @@ A workbench in Survival Log only takes materials from the storages linked to it,
 - **Stamina**: the queue shows your stamina and how much the orders take ("queue needs 18"), and the details show what one craft takes. The queue's number leaves out the parts made on the way, so the real cost can be higher.
 - **Status line**: the top of the queue says what is crafting now, what was topped up, and why a run stopped.
 - **Log file**: every step and every stop is written to `BepInEx\crafting-hub.log`.
-- **Storage Hub's bag column**: with [Storage Hub](https://github.com/AnExiledDev/SurvivalLog-StorageHub) and its bag column on, it takes the bag's place on the left. The materials the picked recipe needs light up in it, and picking an item there shows only the recipes that use it. Without it, the game's bag stays there.
+- **Storage Hub's bag column**: with [Storage Hub](https://github.com/AnExiledDev/SurvivalLog-StorageHub) 0.18.0 or later installed, its bag column takes the bag's place on the left. The materials the picked recipe needs light up in it, and picking an item there shows only the recipes that use it. Without it, the game's bag stays there.
 
 Every craft goes through the same clicks you would make on the workbench (pick the recipe, set the quantity, craft, close the result), so the game's usual checks, locks and timings still apply.
 

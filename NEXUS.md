@@ -21,7 +21,7 @@ A workbench normally only uses its linked storages and makes one recipe at a tim
 [*][b]Closing pauses the queue[/b]: close the workbench mid-run and the queue waits. Open any workbench (you walk there yourself) and it carries on by itself. Crafts finished before the close are counted, so they are not made twice.[/*]
 [*][b]Keep stocked[/b]: set how many of an item to keep at home (say 20 bandages). Each time you open a workbench, the crafts that bring you back up to that count are queued, and started if the queue was empty.[/*]
 [*][b]Real crafts[/b]: every craft goes through the workbench buttons you would press yourself, so the game's usual checks and timings apply.[/*]
-[*][b]Works with Storage Hub[/b]: turn on its bag column and it sits on the left of the workbench. The materials you need light up in it, and picking an item shows only the recipes that use it.[/*]
+[*][b]Works with Storage Hub[/b]: install version 0.18.0 or later and its bag column sits on the left of the workbench, with every storage in your home. The materials you need light up in it, and picking an item shows only the recipes that use it.[/*]
 [/list]
 
 The mod adds no data of its own to your save (kept counts go in their own file in the BepInEx config folder). The crafts it runs are real, so they use up materials from any storage in your home. You can remove it at any time. Workbenches go back to their linked storages.
@@ -98,7 +98,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-CraftingH
 [*][b]关掉工作台会暂停队列[/b]：运行中关掉工作台，队列会等待。打开任意工作台（要你自己走过去）后它会自动继续。关闭前已完成的制作都会计数，不会重复制作。[/*]
 [*][b]保持库存[/b]：设定家里要保持多少个某种物品（比如 20 个绷带）。每次打开工作台，都会把补回这个数量所需的制作加入队列。如果队列原本是空的，就会自动开始。[/*]
 [*][b]真实制作[/b]：每次制作都通过你自己也会点的工作台按钮，所以游戏平常的检查和时间都照常生效。[/*]
-[*][b]可搭配 Storage Hub[/b]：打开它的背包栏后，背包栏会显示在工作台左侧。需要的材料会在里面亮起，点一个物品就只显示用到它的配方。[/*]
+[*][b]可搭配 Storage Hub[/b]：安装 0.18.0 或更高版本后，它的背包栏会显示在工作台左侧，家里的所有储物都在里面。需要的材料会在里面亮起，点一个物品就只显示用到它的配方。[/*]
 [/list]
 
 模组不会在你的存档里加入自己的数据（保持库存的数量保存在 BepInEx 配置文件夹里的单独文件中），但它执行的制作是真实的：会用掉家里任意储物家具里的材料。你可以随时移除它，工作台会恢复为只使用接入的储物家具。
