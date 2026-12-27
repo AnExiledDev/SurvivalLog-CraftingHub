@@ -10,7 +10,7 @@ using ExiledToolkit.Web;
 namespace CraftingHub.Adapters;
 
 /// <summary>The settings the session reads; fixed for the game session.</summary>
-internal sealed record HubSettings(int MaxDepth, bool ShowMarks, bool KeepStocked, bool AutoStartTopUps, bool ResumeOnReopen, bool ResumeAtOtherBenches, bool NewLayout);
+internal sealed record HubSettings(int MaxDepth, bool ShowMarks, bool KeepStocked, bool AutoStartTopUps, bool ResumeOnReopen, bool ResumeAtOtherBenches);
 
 /// <summary>What keep-stocked targets need from the game and the disk: home counts, the targets file, and which save is loaded.</summary>
 internal sealed record KeepPorts(HomeStock Stock, ITargetStore Store, Func<string?> SaveKey);
@@ -100,14 +100,6 @@ internal sealed class HubSession
         _seenRefreshes = -1;
         _outlookFor = null;
         _wallFor = null;
-
-        // With the new screen off the page gets no wall at all, so it goes back to the screen it always had.
-        if (!settings.NewLayout)
-        {
-            _wall = null;
-            _home = null;
-            _pick = null;
-        }
 
         // Targets are read when a bench opens, so turning keep stocked on with one open reads them now.
         if (settings.KeepStocked && !wasKeeping && _bench.IsOpen) LoadTargets();
@@ -487,8 +479,8 @@ internal sealed class HubSession
 
         _keepByKey = read != null ? _slot.Targets.ByRecipe(read.Book) : NoKeeps;
 
-        // The new screen shows what the home holds of every recipe's item, so one count covers those and the targets.
-        _home = _settings.NewLayout && read != null ? _keep.Stock.Count(ProductIds(read.Book).Concat(targets.Select(target => target.ItemId))) : null;
+        // The screen shows what the home holds of every recipe's item, so one count covers those and the targets.
+        _home = read != null ? _keep.Stock.Count(ProductIds(read.Book).Concat(targets.Select(target => target.ItemId))) : null;
         _keepHave = targets.Count > 0 ? _home ?? _keep.Stock.Count(targets.Select(target => target.ItemId)) : null;
     }
 
@@ -502,13 +494,11 @@ internal sealed class HubSession
     }
 
     /// <summary>
-    /// What the new screen needs from the plugin: home counts and the picked recipe's details. Planning the most crafts
+    /// What the icon wall needs from the plugin: home counts and the picked recipe's details. Planning the most crafts
     /// takes a few plans, so it is redone only when the pick, the counts or the game's recipe list changed.
     /// </summary>
     private void RefreshWall()
     {
-        if (!_settings.NewLayout) return;
-
         var builtFor = new WallStamp(IsChinese, _bench.Refreshes, _pick, _home, _settings.MaxDepth);
 
         if (_wallFor is { } built && built.Equals(builtFor) || ReadBench() is not { } read) return;

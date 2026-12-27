@@ -44,7 +44,7 @@ public abstract record PageCommand
     /// <summary>Stop keeping an item stocked.</summary>
     public sealed record Unkeep(int ItemId) : PageCommand;
 
-    /// <summary>The recipe the new screen shows in its details, at this many crafts. An empty key clears it.</summary>
+    /// <summary>The recipe the workbench screen shows in its details, at this many crafts. An empty key clears it.</summary>
     public sealed record Pick(string Key, int Crafts) : PageCommand;
 
     /// <summary>The page script just installed itself.</summary>

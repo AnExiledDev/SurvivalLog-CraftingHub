@@ -588,31 +588,6 @@ function dropBagColumn() {
   window.dispatchEvent(new CustomEvent('slbagcolumn'));
 }
 
-// Exiled's Toolkit (ui.js) as far as the hub uses it, once a test loads it: what was handed to it, and the zoom it reads
-// off the style of a node and of each element around it.
-var handed = [];
-
-function fakeToolkit() {
-  window.ExiledUi = {
-    version: 1,
-    scale: 1,
-    size: function (el, options) { handed.push({ el: el, options: options }); },
-    zoomAt: function (el) {
-      var zoom = 1;
-
-      for (var node = el; node; node = node.parentElement) {
-        if (node.style && node.style.zoom) zoom *= Number(node.style.zoom);
-      }
-
-      return zoom;
-    }
-  };
-}
-
-function handedId(id) {
-  return handed.filter(function (entry) { return entry.el.id === id; });
-}
-
 // ---------------------------------------------------------------- the workbench page
 
 // The page's groups in the order it lists them (NOTE_CAT_META, ToolTable.html:3345): 1 to 4, 8 (animals), 5 to 7, then 0
@@ -908,54 +883,14 @@ function recipeMsg(isShown, recipes) {
   }
 }
 
-// The hub's recipe cards in the order shown, by key.
-function cardKeys() {
-  return benchDoc().querySelectorAll('.cc-card').map(function (card) { return card.getAttribute('data-key'); }).join(',');
-}
-
-function card(key) {
-  return benchDoc().querySelectorAll('.cc-card').filter(function (card) { return card.getAttribute('data-key') === key; })[0] || null;
-}
-
-function cardPart(key, selector) {
-  return card(key).querySelector(selector);
-}
-
-// A color dot on a dyeable card, by the colored recipe's key.
-function dyeDot(key, colorKey) {
-  return card(key).querySelectorAll('.cc-dye').filter(function (dot) { return dot.getAttribute('data-key') === colorKey; })[0] || null;
-}
-
-function filterChip(label) {
-  return $('cc-filters').children.filter(function (chip) { return chip.textContent.indexOf(label + ' ') === 0; })[0] || null;
-}
-
-function groupChip(label) {
-  return $('cc-groups').children.filter(function (chip) { return chip.textContent.indexOf(label + ' ') === 0; })[0] || null;
-}
-
-function queueRow(index) {
-  return $('cc-qlist').querySelectorAll('.cc-qrow')[index];
-}
-
-// Puts an element on screen at a spot, as the browser would have laid it out.
-function placeAt(element, left, top, width, height) {
-  element.rect = { left: left, top: top, right: left + width, bottom: top + height, width: width, height: height };
+// The orders in the queue along the bottom, in order.
+function queueRows() {
+  return $('cc-wqlist').querySelectorAll('.cc-wqrow');
 }
 
 // The page's own drag of an item from one of its grids, begun or ended.
 function gameDrag(isDragging) {
   bench().values.dragCoord.dragging = isDragging;
-}
-
-// The mouse moving to a point on the workbench page.
-function moveMouse(x, y) {
-  fire(benchDoc().body, 'mousemove', { clientX: x, clientY: y });
-}
-
-// Whether the bag panel shows the bench rather than the game's tab.
-function isBenchShown() {
-  return benchDoc().querySelector('.backpack-panel').classList.contains('cc-bench-view');
 }
 
 function sentActions(action) {

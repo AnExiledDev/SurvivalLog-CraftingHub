@@ -73,7 +73,7 @@ internal sealed class PageScript
     /// <summary>A whole mouse click on the element the expression names.</summary>
     public void Press(string element) => Run($"press({element})");
 
-    public void Type(string text) => Run($"typeInto($('cc-search'), {JsText.Literal(text)})");
+    public void Type(string text) => Run($"typeInto($('cc-wsearch'), {JsText.Literal(text)})");
 
     /// <summary>Takes what the script posted since the last look.</summary>
     private void Hear()

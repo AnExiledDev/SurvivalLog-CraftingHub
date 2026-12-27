@@ -109,7 +109,7 @@ public static class HubView
         json.Append(",\"takesUnits\":").Append(Bool(takesUnitsOffStacks)).Append(",\"dyes\":");
         Dyes(json, dyes ?? NoDyes);
 
-        // Only while the new screen is on, so with it off the page gets the view it always had.
+        // Missing until the recipe list has been read for the first time.
         if (wall != null) json.Append(",\"wall\":").Append(wall);
 
         return json.Append('}').ToString();

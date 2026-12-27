@@ -1,12 +1,22 @@
 # Changelog
 
+## 0.11.2
+
+- The new workbench screen is now the only one. The old recipe list and the `NewLayout` setting are gone.
+- New Materials tab: what the whole queue uses, what is short, and everything you keep in stock.
+- The furniture plan button is on the new screen.
+- Category names show in full, and a category with no recipes has no button.
+- Fixed: the queue jumped back to its first order each time something in it changed.
+- Fixed: after dragging an item, the screen could stay at the wrong size.
+- Fixed: the queue's heading was mistranslated in Korean, Japanese, Russian and French.
+
 ## 0.11.1
 
 - The new workbench screen has a Recent group at the top with the last four recipes you made, newest first. It shows while the list isn't searched or filtered.
 
 ## 0.11.0
 
-- New workbench screen, off by default. Turn on `NewLayout` under `[Screen]` to try it. Every recipe is a small icon, grouped by category under a colored heading. Green means you can make it, amber means parts get made first, red means you're short, and grey means it's locked. Pick one to see what it needs, what you're still missing and how to get it, then craft it or add it to the queue. The bench is one tab away, and the queue stays on screen with your stamina. Turn the setting off and the workbench looks as it did before, even with the window open.
+- New workbench screen. Every recipe is a small picture, grouped by category under a colored heading. Green means you can make it, amber means parts get made first, red means you're short, and grey means it's locked. Pick one to see what it needs, what you're still missing and how to get it, then craft it or add it to the queue. The workbench grid is one tab away, and the queue stays on screen with your stamina.
 - With Storage Hub's bag column on, the new screen shows it in place of the bag, lights the materials the picked recipe needs, and picking an item there shows only the recipes that use it.
 - When the queue is short of a part you can't make yet, it now says what unlocks it: "Can't make Wall Heater ×1: short of Fine Sheet Metal ×1 (Unlocked at Crafting Level 3)". Before, it only said you were short of it, even with plenty of materials.
 

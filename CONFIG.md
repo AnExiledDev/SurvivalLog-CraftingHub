@@ -15,20 +15,20 @@ With `false`, workbenches use only their linked storages, as in the unmodded gam
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `MaxDepth` | `4` | How many layers of intermediates can be crafted for one recipe. Making planks for a crate is one layer, and `0` turns intermediates off. |
-| `ShowMarks` | `true` | Mark recipes you can make once their intermediates are crafted: they show "Makes first" in amber and get a "Craft with intermediates" button. |
+| `ShowMarks` | `true` | Mark recipes you can make once their intermediates are crafted: they turn amber and show under "Parts first". `false` shows them as short. |
 
 `MaxDepth` takes a whole number. A negative number counts as `0`. With `0`, recipes are never marked and the queue only crafts what the house can make directly. Intermediates come only from recipes the workbench lists. Every workbench lists the same recipes, so it does not matter which one you use.
 
-With `ShowMarks` set to `false`, recipes get no mark, so they show under Short instead of Parts first, and the "Craft with intermediates" button does not show. Queued orders still make their intermediates, up to `MaxDepth`.
+With `ShowMarks` set to `false`, recipes get no mark, so they show red, as short. Craft and queued orders still make their intermediates, up to `MaxDepth`.
 
 ## Targets
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `KeepStocked` | `true` | Adds a bell to every recipe card and a "Keep in stock" tab beside the queue. Each time you open a workbench, crafts are queued to bring kept items back up to their counts. |
+| `KeepStocked` | `true` | Adds a "Keep in stock" line to every recipe's details and a Kept filter. Each time you open a workbench, crafts are queued to bring kept items back up to their counts. |
 | `AutoStart` | `true` | After kept items are topped up, start the queue by itself if nothing else was in it. `false` only queues the crafts, and you press Craft queue yourself. |
 
-With `KeepStocked` set to `false`, the bells, the Kept filter and the Keep in stock tab are hidden and nothing is topped up. The counts you already set stay in `BepInEx\config\com.dev.survivallog.craftinghub.targets.txt` and come back when you turn it on again.
+With `KeepStocked` set to `false`, the Keep in stock line, the Kept filter and the kept list on the Materials tab are hidden and nothing is topped up. The counts you already set stay in `BepInEx\config\com.dev.survivallog.craftinghub.targets.txt` and come back when you turn it on again.
 
 `AutoStart` never starts orders you queued yourself: when the queue already has something in it, top-ups are added to the end and wait for Craft queue.
 
@@ -50,11 +50,3 @@ Either way, crafts the game finished before the close count against their order 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `UiScale` | `0` | How big Crafting Hub's own windows, panels and messages are drawn, in percent, from 75 to 200. At `0` they follow the UI size set in Exiled's Toolkit (its `UiScale`). |
-
-## Screen
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| `NewLayout` | `false` | Shows the workbench as a wall of recipe icons, grouped by category, with a details panel for the picked recipe, the bench, and the queue along the bottom. `false` keeps the workbench screen as it is now. |
-
-The change shows at once, even with the workbench open. With `NewLayout` set to `true`, the game's recipe list is hidden and the wider two-column screen is not used. Turn it back to `false` and the workbench screen is the same as before. With Storage Hub's `BagColumn` on, its bag column takes the bag's place on the new screen.

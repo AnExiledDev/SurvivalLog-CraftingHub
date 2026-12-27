@@ -390,11 +390,6 @@
       "zh": "现在能做",
       "text": "今作れる"
     },
-    "CraftingHub.Texts.Page.cannotMake": {
-      "en": "Cannot make now",
-      "zh": "现在做不了",
-      "text": "今は作れない"
-    },
     "CraftingHub.Texts.Page.clearSearch": {
       "en": "Clear the search",
       "zh": "清空搜索",
@@ -420,11 +415,6 @@
       "zh": "保持库存",
       "text": "在庫を維持"
     },
-    "CraftingHub.Texts.Page.keepInStockAside": {
-      "en": "topped up when you open a workbench",
-      "zh": "打开工作台时补充",
-      "text": "作業台を開くと補充"
-    },
     "CraftingHub.Texts.Page.craftQueue": {
       "en": "Craft queue",
       "zh": "制作队列",
@@ -434,16 +424,6 @@
       "en": "Materials",
       "zh": "材料",
       "text": "素材"
-    },
-    "CraftingHub.Texts.Page.materialsAside": {
-      "en": "need / you have",
-      "zh": "需要 / 拥有",
-      "text": "必要 / 所持"
-    },
-    "CraftingHub.Texts.Page.countOf": {
-      "en": "{0} of {1}",
-      "zh": "{0} / {1}",
-      "text": "{0} / {1}"
     },
     "CraftingHub.Texts.Page.noMatch": {
       "en": "No recipes match \"{0}\".",
@@ -459,11 +439,6 @@
       "en": "All groups",
       "zh": "全部分组",
       "text": "すべてのグループ"
-    },
-    "CraftingHub.Texts.Page.canMakeCount": {
-      "en": "{0} / {1} can make",
-      "zh": "{0} / {1} 可制作",
-      "text": "{0} / {1} 作れる"
     },
     "CraftingHub.Texts.Page.staminaCost": {
       "en": "{0} stamina",
@@ -485,16 +460,6 @@
       "zh": "在家里保持 {0} 个。打开任意工作台时，会把补回数量所需的制作加入队列。",
       "text": "家にこれを{0}個保ちます。どの作業台でも、開くと足りない分の製作がキューに入ります。"
     },
-    "CraftingHub.Texts.Page.keepStopTip": {
-      "en": "Stop keeping this in stock",
-      "zh": "不再保持这个的库存",
-      "text": "この在庫の維持をやめる"
-    },
-    "CraftingHub.Texts.Page.queueEmptyHint": {
-      "en": "The queue is empty. Use Add on any recipe.",
-      "zh": "队列是空的。在任意配方上点「添加」。",
-      "text": "キューは空です。レシピの「追加」を押してください。"
-    },
     "CraftingHub.Texts.Page.idle": {
       "en": "Idle",
       "zh": "空闲",
@@ -510,20 +475,10 @@
       "zh": "已暂停",
       "text": "一時停止中"
     },
-    "CraftingHub.Texts.Page.stamina": {
-      "en": "Stamina",
-      "zh": "精力",
-      "text": "スタミナ"
-    },
     "CraftingHub.Texts.Page.staminaHave": {
       "en": "Stamina {0}",
       "zh": "精力 {0}",
       "text": "スタミナ {0}"
-    },
-    "CraftingHub.Texts.Page.staminaOut": {
-      "en": "{0} (out)",
-      "zh": "{0}（不足）",
-      "text": "{0}（不足）"
     },
     "CraftingHub.Texts.Page.dragTip": {
       "en": "Drag to change the order",
@@ -539,11 +494,6 @@
       "en": "{0}, {1}",
       "zh": "{0}，{1}",
       "text": "{0}、{1}"
-    },
-    "CraftingHub.Texts.Page.itemSep": {
-      "en": ", ",
-      "zh": "、",
-      "text": "、"
     },
     "CraftingHub.Texts.Page.workbench": {
       "en": "Workbench",
@@ -565,26 +515,6 @@
       "zh": "队列里没有东西。",
       "text": "キューは空です。"
     },
-    "CraftingHub.Texts.Page.shortN": {
-      "en": "short {0}",
-      "zh": "缺 {0}",
-      "text": "{0} 不足"
-    },
-    "CraftingHub.Texts.Page.shortItem": {
-      "en": "{0} short {1}",
-      "zh": "{0}缺 {1}",
-      "text": "{0}が{1}不足"
-    },
-    "CraftingHub.Texts.Page.enough": {
-      "en": "ok",
-      "zh": "足够",
-      "text": "足りる"
-    },
-    "CraftingHub.Texts.Page.craftingNow": {
-      "en": "Crafting...",
-      "zh": "制作中…",
-      "text": "製作中..."
-    },
     "CraftingHub.Texts.Page.stop": {
       "en": "Stop",
       "zh": "停止",
@@ -605,40 +535,20 @@
       "zh": "清空队列",
       "text": "キューを空にする"
     },
-    "CraftingHub.Texts.Page.queueIsEmpty": {
-      "en": "Queue is empty",
-      "zh": "队列是空的",
-      "text": "キューは空です"
-    },
     "CraftingHub.Texts.Page.craftQueueTip": {
       "en": "Craft everything in the queue, making intermediates as needed",
       "zh": "制作队列里的所有物品，需要时先做中间材料",
       "text": "キューの物をすべて製作し、必要なら中間材料も作ります"
-    },
-    "CraftingHub.Texts.Page.nothingKept": {
-      "en": "Nothing kept in stock. Use the bell on any recipe.",
-      "zh": "还没有保持库存的物品。在任意配方上点铃铛。",
-      "text": "在庫を維持している物はありません。レシピのベルを押してください。"
     },
     "CraftingHub.Texts.Page.unkeepTip": {
       "en": "Stop keeping {0} in stock",
       "zh": "不再保持{0}的库存",
       "text": "{0}の在庫の維持をやめる"
     },
-    "CraftingHub.Texts.Page.craftChain": {
-      "en": "Craft with intermediates",
-      "zh": "连同中间材料一起制作",
-      "text": "中間材料ごと製作"
-    },
-    "CraftingHub.Texts.Page.craftChainTip": {
-      "en": "Make the missing intermediates first, then this, using the amount set on its recipe card",
-      "zh": "先做缺少的中间材料，再按配方卡上设定的数量制作这个",
-      "text": "足りない中間材料を先に作り、レシピカードで決めた数だけこれを作ります"
-    },
     "CraftingHub.Texts.Page.queueTab": {
       "en": "Queue",
       "zh": "队列",
-      "text": "キューへ"
+      "text": "キュー"
     },
     "CraftingHub.Texts.Page.queueNeeds": {
       "en": "queue needs {0}",
@@ -654,26 +564,6 @@
       "en": "{0} short",
       "zh": "{0} 种不足",
       "text": "{0}種類不足"
-    },
-    "CraftingHub.Texts.Page.allCovered": {
-      "en": "Nothing missing",
-      "zh": "不缺材料",
-      "text": "不足なし"
-    },
-    "CraftingHub.Texts.Page.showAll": {
-      "en": "show all {0}",
-      "zh": "显示全部 {0}",
-      "text": "{0}件すべて表示"
-    },
-    "CraftingHub.Texts.Page.materialsTip": {
-      "en": "Show or hide every material the queue uses",
-      "zh": "显示或隐藏队列用到的所有材料",
-      "text": "キューが使う材料をすべて表示、または隠す"
-    },
-    "CraftingHub.Texts.Page.amountTip": {
-      "en": "How many crafts Add puts in the queue",
-      "zh": "点「添加」时加入队列的制作次数",
-      "text": "「追加」でキューに入る製作の回数"
     },
     "CraftingHub.Texts.Page.plainTip": {
       "en": "Plain, no dye",
@@ -735,9 +625,9 @@
       "text": "1つのレシピのために、中間材料を何段階まで作るかです。木箱に使う板を作るのが1段階で、0なら中間材料を作りません。"
     },
     "CraftingHub.config.Chain.ShowMarks": {
-      "en": "Mark recipes you can make once their intermediates are crafted: they show \"Makes first\" in amber and get a \"Craft with intermediates\" button. Off hides both, and queued orders still make intermediates.",
-      "zh": "给先做中间材料就能做的配方加上标记：以琥珀色显示「先制作」，并提供「连同中间材料一起制作」按钮。关闭后两者都不显示，队列里的订单仍会先做中间材料。",
-      "text": "中間材料を作れば製作できるレシピに印を付けます。オレンジ色で「先に作る」と表示され、「中間材料ごと製作」ボタンが付きます。オフにすると両方隠れますが、キューの注文では中間材料を作ります。"
+      "en": "Mark recipes you can make once their parts are crafted: they turn amber and show under \"Parts first\". Off: they show as short, and queued orders still make the parts.",
+      "zh": "给先做材料就能做的配方加上标记：变成琥珀色，并显示「先做材料」。关闭后它们显示为材料不足，队列里的订单仍会先做材料。",
+      "text": "先に部品を作れば作れるレシピに印を付けます。琥珀色になり、「材料から」と表示されます。オフにすると材料不足として表示されますが、キューの注文では部品も先に作ります。"
     },
     "CraftingHub.config.Interface.UiScale": {
       "en": "How big Crafting Hub's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
@@ -760,9 +650,9 @@
       "text": "作業台が、つながっている収納だけでなく、家のすべての収納の材料を使います。オフの場合はMODなしと同じく、つながっている収納だけを使います。"
     },
     "CraftingHub.config.Targets.KeepStocked": {
-      "en": "Adds a bell to every recipe card and a \"Keep in stock\" tab beside the queue. Each time you open a workbench, crafts are queued to bring kept items back up to their counts.",
-      "zh": "在每张配方卡上加一个铃铛，并在队列旁边加「保持库存」标签页。每次打开工作台，都会把需要的制作加入队列，让这些物品补回你设定的数量。",
-      "text": "すべてのレシピカードにベルを、キューの横に「在庫を維持」タブを追加します。作業台を開くたびに、決めた数に戻す分の製作がキューに入ります。"
+      "en": "Adds a \"Keep in stock\" line to every recipe and a Kept filter. Each time you open a workbench, crafts are queued to bring kept items back up to their counts.",
+      "zh": "在每个配方的详情里加一行「保持库存」，并加上「保持中」筛选。每次打开工作台，都会把需要的制作加入队列，让这些物品补回你设定的数量。",
+      "text": "各レシピの詳細に「在庫を維持」の行を、一覧に「維持中」の絞り込みを追加します。作業台を開くたびに、設定した数まで補充する分がキューに入ります。"
     },
     "CraftingHub.config.Targets.AutoStart": {
       "en": "After kept items are topped up, start the queue by itself if nothing else was in it. Off: the crafts are only queued, and you press \"Craft queue\" yourself.",
@@ -868,11 +758,6 @@
       "en": "The workbench can't make this. Find or gather it.",
       "zh": "工作台做不了这个。去找或去采集。",
       "text": "作業台では作れません。探すか採集してください。"
-    },
-    "CraftingHub.config.Screen.NewLayout": {
-      "en": "Shows the workbench as a wall of recipe icons, grouped by category, with a details panel for the picked recipe, the bench, and the queue along the bottom. Off: the workbench screen looks as it does now.",
-      "zh": "把工作台显示成按分类排列的配方图标墙，旁边是所选配方的详情、工作台，队列在下方。关闭后工作台界面和现在一样。",
-      "text": "作業台をカテゴリ別に並んだレシピアイコンの一覧で表示し、選んだレシピの詳細、作業台、下にキューを並べます。オフ: 作業台の画面は今のままです。"
     }
   }
 }

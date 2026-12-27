@@ -4,7 +4,7 @@ using Xunit;
 namespace CraftingHub.Tests;
 
 /// <summary>
-/// The icon wall page.js draws while [Screen] NewLayout is on: what it builds, what it writes when the view changes,
+/// The icon wall page.js draws: what it builds, what it writes when the view changes,
 /// that it leaves nothing behind, and how it uses Storage Hub's bag column.
 /// </summary>
 public class IconWallTests
@@ -157,57 +157,7 @@ public class IconWallTests
         Assert.Equal(0, page.Number("wallWrites()"));
     }
 
-    // ---------------------------------------------------------------- on, off and closed
-
-    [Fact]
-    public void With_the_setting_off_the_old_screen_is_drawn_and_no_wall_is_set_up()
-    {
-        var page = new PageScript();
-
-        page.OpenBench();
-        page.RecipeMsg(Recipes);
-        page.Show(View(wall: null));
-        page.Frame();
-
-        Assert.True(page.Truth("!!$('cc-mid')"));
-        Assert.False(page.Truth("!!$('cc-wroot')"));
-        Assert.Equal(0, page.Number("pendingFrames.length"));
-        Assert.Equal(0, page.Number("window.listeners.length"));
-        Assert.Equal(0, page.Number("watchedCount()"));
-        Assert.Equal(0, page.Number("sizeObservers.length"));
-    }
-
-    [Fact]
-    public void Turning_the_setting_off_while_open_brings_the_old_screen_back_and_leaves_nothing()
-    {
-        var page = new PageScript();
-
-        page.OpenBench();
-        page.RecipeMsg(Recipes);
-        page.Show(View(wall: null));
-
-        var listeners = page.Number("listenerCount()");
-
-        page.Show(View(Owned("\"plank\":2")));
-        page.Frame();
-
-        Assert.True(page.Truth("!!$('cc-wroot')"));
-        Assert.False(page.Truth("!!$('cc-mid')"));
-        Assert.True(page.Truth("benchDoc().querySelector('.combined-panel').classList.contains('cc-walled')"));
-
-        page.Show(View(wall: null));
-        page.Frame();
-
-        Assert.False(page.Truth("!!$('cc-wroot')"));
-        Assert.True(page.Truth("!!$('cc-mid')"));
-        Assert.False(page.Truth("benchDoc().querySelector('.combined-panel').classList.contains('cc-walled')"));
-        Assert.True(page.Truth("!benchDoc().querySelector('.ui-container').style.getPropertyValue('--ccz')"));
-        Assert.Equal(listeners, page.Number("listenerCount()"));
-        Assert.Equal(0, page.Number("window.listeners.length"));
-        Assert.Equal(0, page.Number("watchedCount()"));
-        Assert.Equal(0, page.Number("sizeObservers.length"));
-        Assert.Equal(0, page.Number("pendingFrames.length"));
-    }
+    // ---------------------------------------------------------------- opened and closed
 
     [Fact]
     public void Closing_the_bench_leaves_no_listeners_observers_frames_or_bag_column()
@@ -237,7 +187,7 @@ public class IconWallTests
     }
 
     [Fact]
-    public void The_game_list_is_hidden_but_still_fed_so_turning_off_works()
+    public void The_normal_list_is_hidden_but_still_fed_so_it_can_come_back()
     {
         var page = WallWith(Recipes);
         var renders = page.Number("bench().renders");
@@ -250,11 +200,11 @@ public class IconWallTests
     }
 
     [Fact]
-    public void The_furniture_plan_button_sits_in_the_wall_title_and_still_opens_the_plan()
+    public void The_furniture_plan_button_sits_with_the_filters_and_still_opens_the_plan()
     {
         var page = WallWith(Recipes);
 
-        Assert.True(page.Truth("$('cc-title').contains(benchDoc().querySelector('.fpx-entry'))"));
+        Assert.True(page.Truth("benchDoc().querySelector('.cc-wfilters').contains(benchDoc().querySelector('.fpx-entry'))"));
 
         page.Press("benchDoc().querySelector('.fpx-entry')");
 
@@ -595,8 +545,6 @@ public class IconWallTests
         Assert.Equal(2, page.Number("column.mounts.length"));
         Assert.True(page.Truth("column.mounts[1].host.isConnected"));
     }
-
-    // ---------------------------------------------------------------- helpers
 
     // ---------------------------------------------------------------- the last recipes made
 
