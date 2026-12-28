@@ -1072,6 +1072,40 @@ public class QueueRunnerTests
     }
 
     [Fact]
+    public void A_started_craft_that_never_moves_is_said_once_and_finishes_when_the_game_lets_it()
+    {
+        var runner = CraftingRunner();
+        var crafting = new BenchView(true, true, false, 0, Empty, 0, RunBench, IsCrafting: true);
+
+        Assert.IsType<RunnerCommand.None>(runner.Tick(crafting, 1, PlankNext));
+        Assert.IsType<RunnerCommand.None>(runner.Tick(crafting, 1 + QueueRunner.StalledNoticeSeconds - 0.1, PlankNext));
+
+        var notice = Assert.IsType<RunnerCommand.Notice>(runner.Tick(crafting, 1 + QueueRunner.StalledNoticeSeconds, PlankNext));
+
+        Assert.Contains("Plank", notice.Text);
+        Assert.Contains("game time", notice.Text);
+        Assert.IsType<RunnerCommand.None>(runner.Tick(crafting, 90, PlankNext));
+        Assert.True(runner.IsRunning);
+
+        Assert.IsType<RunnerCommand.None>(runner.Tick(Idle(), 91, PlankNext));
+        Assert.IsType<RunnerCommand.StepDone>(runner.Tick(Idle(), 91 + QueueRunner.QuietDoneSeconds, PlankNext));
+    }
+
+    [Fact]
+    public void A_batch_that_keeps_finishing_crafts_is_never_called_stalled()
+    {
+        var runner = CraftingRunner();
+        RunnerCommand At(int batchDone, double now) => runner.Tick(new BenchView(true, true, false, 0, Empty, batchDone, RunBench, BatchActive: true, BatchSuccess: batchDone, IsCrafting: true), now, PlankNext);
+
+        Assert.IsType<RunnerCommand.None>(At(0, 1));
+        Assert.IsType<RunnerCommand.Made>(At(1, 20));
+        Assert.IsType<RunnerCommand.None>(At(1, 21));
+        Assert.IsType<RunnerCommand.None>(At(1, 40));
+        Assert.IsType<RunnerCommand.None>(At(1, 21 + QueueRunner.StalledNoticeSeconds - 0.1));
+        Assert.IsType<RunnerCommand.Notice>(At(1, 21 + QueueRunner.StalledNoticeSeconds));
+    }
+
+    [Fact]
     public void The_order_a_step_counts_for_is_known_only_while_that_step_is_in_progress()
     {
         var runner = new QueueRunner();

@@ -50,6 +50,11 @@
       "zh": "正在等待工作台。它显示制作中已经有一段时间了，没有变化。",
       "text": "En attente de l'établi. Il affiche une fabrication en cours depuis un moment, sans changement."
     },
+    "CraftingHub.Texts.CraftStalled": {
+      "en": "Still crafting {0}, with no change for a while. The workbench only crafts while game time is running.",
+      "zh": "{0}还在制作中，已经有一段时间没有变化了。工作台只在游戏时间走动时制作。",
+      "text": "Fabrication toujours en cours : {0}, sans changement depuis un moment. L'établi ne fabrique que pendant que le temps du jeu avance."
+    },
     "CraftingHub.Texts.StuckPaused": {
       "en": "The workbench got stuck after the last craft. Close it and open it again to carry on with the queue.",
       "zh": "上一次制作后工作台卡住了。关掉再打开，队列就会继续。",

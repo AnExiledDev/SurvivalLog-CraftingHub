@@ -161,7 +161,8 @@ public enum CraftNowPlace
 /// Drives the workbench through the clicks a player makes: pick a recipe (the game lays out the materials), craft,
 /// confirm the result, repeat. One step at a time and re-planned before every step, so a failed craft or a short
 /// batch is planned around rather than tracked. Every wait has a timeout, so a game that does not respond stops the
-/// run with a reason instead of leaving it stuck. The game cancels a craft whose window closes, so a closed workbench
+/// run with a reason instead of leaving it stuck. A craft already started is the one exception: the game finishes it
+/// once game time runs, so a long one is said on the status line and waited out. The game cancels a craft whose window closes, so a closed workbench
 /// pauses the run (or stops it, when resuming is off) and the run carries on once a workbench is open again: any
 /// workbench, or only the one it was running on when other workbenches are off. Every workbench lists the same
 /// recipes (the game builds the list from the whole recipe table, filtered by the player's level and unlocks, never by
@@ -186,6 +187,12 @@ public sealed class QueueRunner
 
     /// <summary>A workbench that stays busy and unchanged this long gets a status line, so a stall is not silent.</summary>
     public const double BusyNoticeSeconds = 30;
+
+    /// <summary>
+    /// A craft that started and stays unchanged this long gets a status line. A craft takes a few seconds of game time,
+    /// and the game moves it on only while game time runs, so this is a craft waiting for the clock.
+    /// </summary>
+    public const double StalledNoticeSeconds = 30;
 
     /// <summary>A hand held this long, with nothing crafting, is taken as stuck until the workbench is opened again.</summary>
     public const double HeldHandSeconds = 10;
@@ -227,6 +234,9 @@ public sealed class QueueRunner
     private (bool IsCrafting, bool BatchActive, bool HasResult, int BatchDone)? _busyWith;
     private double _busySince;
     private bool _hasToldBusy;
+    private (bool IsCrafting, bool BatchActive, bool HasResult, int BatchDone, int Results)? _craftWith;
+    private double _craftSince;
+    private bool _hasToldStalled;
     private bool _hasStarted;
     private double _stageSince;
     private double? _settledSince;
@@ -531,6 +541,7 @@ public sealed class QueueRunner
         _resultsAtSend = bench.Results;
         _made = 0;
         _credited = 0;
+        _craftWith = null;
         Enter(Stage.Crafting, now);
 
         return new RunnerCommand.Craft(_sentQuantity);
@@ -622,13 +633,39 @@ public sealed class QueueRunner
         {
             _quietSince = null;
 
-            return CreditMade(bench);
+            var made = CreditMade(bench);
+
+            return made is RunnerCommand.None ? WatchForStall(bench, now) : made;
         }
 
         // Started, and now neither crafting nor showing a result: the game finished without a result screen.
         _quietSince ??= now;
 
         return now - _quietSince >= QuietDoneSeconds ? FinishStep(bench, now) : CreditMade(bench);
+    }
+
+    /// <summary>
+    /// A craft in progress that shows no change for a long while is said once on the status line, and again after the
+    /// next change if it stalls again. The run keeps waiting: the game finishes the craft once game time runs again.
+    /// </summary>
+    private RunnerCommand WatchForStall(BenchView bench, double now)
+    {
+        var craftWith = (bench.IsCrafting, bench.BatchActive, bench.HasResult, bench.BatchDone, bench.Results?.All ?? 0);
+
+        if (_craftWith != craftWith)
+        {
+            _craftWith = craftWith;
+            _craftSince = now;
+            _hasToldStalled = false;
+
+            return RunnerCommand.None.Instance;
+        }
+
+        if (_hasToldStalled || now - _craftSince < StalledNoticeSeconds) return RunnerCommand.None.Instance;
+
+        _hasToldStalled = true;
+
+        return new RunnerCommand.Notice(Texts.CraftStalled.Say(IsChinese, Current.Step.Recipe.Name));
     }
 
     /// <summary>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.3
+
+- When a queued craft starts but doesn't finish, the queue now tells you after 30 seconds instead of waiting with no message. The workbench only crafts while game time is running, so a craft started while time is stopped finishes once it runs again.
+
 ## 0.11.2
 
 - The new workbench screen is now the only one. The old recipe list and the `NewLayout` setting are gone.

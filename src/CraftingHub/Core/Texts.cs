@@ -21,6 +21,7 @@ public static class Texts
     public static readonly Phrase Elsewhere = new("The queue carries on at the workbench it was running on. To run it here, press Stop, then Craft queue.", "队列会在原来的工作台继续。想在这里制作，先点「停止」，再点「制作队列」。");
     public static readonly Phrase StaleBatch = new("The workbench shows a batch in progress, but nothing is being made. Moving on to the next craft.", "工作台显示有一批正在制作，但实际没有在做。继续下一次制作。");
     public static readonly Phrase Busy = new("Waiting for the workbench. It has shown a craft in progress for a while with no change.", "正在等待工作台。它显示制作中已经有一段时间了，没有变化。");
+    public static readonly Phrase CraftStalled = new("Still crafting {0}, with no change for a while. The workbench only crafts while game time is running.", "{0}还在制作中，已经有一段时间没有变化了。工作台只在游戏时间走动时制作。");
     public static readonly Phrase StuckPaused = new("The workbench got stuck after the last craft. Close it and open it again to carry on with the queue.", "上一次制作后工作台卡住了。关掉再打开，队列就会继续。");
     public static readonly Phrase StuckStopped = new("The workbench got stuck after the last craft. Close it and open it again, then press Craft queue.", "上一次制作后工作台卡住了。关掉再打开，然后点「制作队列」。");
     public static readonly Phrase QueueFinished = new("Queue finished", "队列已完成");
