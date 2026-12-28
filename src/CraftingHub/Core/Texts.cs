@@ -80,6 +80,7 @@ public static class Texts
 
     // The queue's buttons and the session around them.
     public static readonly Phrase RepeatedErrors = new($"The craft queue stopped after repeated errors. Details are in {Log}", $"制作队列多次出错后已停止。详情见 {Log}");
+    public static readonly Phrase UpgradesQueued = new("Queued for your upgrades: {0}", "已为升级加入队列：{0}");
     public static readonly Phrase Queued = new("Queued {0} ×{1}", "已加入队列：{0} ×{1}");
     public static readonly Phrase QueueEmpty = new("The queue is empty", "队列是空的");
     public static readonly Phrase Running = new("Running the queue", "正在运行队列");

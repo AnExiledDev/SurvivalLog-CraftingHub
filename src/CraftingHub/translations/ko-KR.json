@@ -275,6 +275,11 @@
       "zh": "制作队列多次出错后已停止。详情见 BepInEx/crafting-hub.log",
       "text": "오류가 반복되어 제작 대기열을 멈췄습니다. 자세한 내용은 BepInEx/crafting-hub.log에 있습니다"
     },
+    "CraftingHub.Texts.UpgradesQueued": {
+      "en": "Queued for your upgrades: {0}",
+      "zh": "已为升级加入队列：{0}",
+      "text": "업그레이드용으로 대기열에 추가: {0}"
+    },
     "CraftingHub.Texts.Queued": {
       "en": "Queued {0} ×{1}",
       "zh": "已加入队列：{0} ×{1}",

@@ -22,14 +22,19 @@ internal sealed class PartLocks
     }
 
     /// <summary>Null when the item has no recipe, when one of its recipes is unlocked, or when the game does not answer.</summary>
-    public string? For(int itemId)
+    public string? For(int itemId) => Read(itemId).Lock;
+
+    /// <summary>Whether one of the item's recipes is unlocked. This works with no workbench open.</summary>
+    public bool CanCraft(int itemId) => Read(itemId).CanCraft;
+
+    private (bool CanCraft, string? Lock) Read(int itemId)
     {
         try
         {
             var tools = GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager;
             var config = GameSingleton.Existing<ConfigManager>();
 
-            if (tools == null || config == null || (_makersOf ??= ReadMakers(config)) is not { } makersOf || !makersOf.TryGetValue(itemId, out var makers)) return null;
+            if (tools == null || config == null || (_makersOf ??= ReadMakers(config)) is not { } makersOf || !makersOf.TryGetValue(itemId, out var makers)) return (false, null);
 
             string? text = null;
 
@@ -40,12 +45,12 @@ internal sealed class PartLocks
 
                 var reason = tools.GetProductionCraftLockReason(maker);
 
-                if (reason == ProductionCraftLockReason.None) return null;
+                if (reason == ProductionCraftLockReason.None) return (true, null);
 
                 text ??= Text(config, maker, reason);
             }
 
-            return text;
+            return (false, text);
         }
         catch (Exception ex)
         {
@@ -53,7 +58,7 @@ internal sealed class PartLocks
 
             _hasLoggedFailure = true;
 
-            return null;
+            return (false, null);
         }
     }
 

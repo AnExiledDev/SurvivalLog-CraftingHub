@@ -25,6 +25,7 @@ A workbench in Survival Log only takes materials from the storages linked to it,
 - **Keep in stock**: set how many of an item to keep at home with the - and + on its Keep in stock line in the details. The Materials tab lists everything you keep, with an x to stop keeping it.
 - **Tooltips**: point at a recipe, an order or a material for its name, or at a button for what it does. With [Info Pack](https://www.nexusmods.com/survivallog/mods/81) 0.8.5 or newer installed, items get the full item tooltip.
 - **Topping up**: each time you open a workbench, it counts what your home holds of each kept item and queues the crafts that bring it back up to its count. With `AutoStart` on and nothing else in the queue, the queue starts by itself.
+- **Furniture upgrades**: on the upgrade screen of furniture that mods add upgrades to, "Queue what's missing at the workbench" adds the materials you're short of to the queue, for as many upgrades as you like. They show up in the queue about a second and a half after you open a workbench, once it's free. What you have at home and what is already queued counts. Orders you don't have the materials for go last. Press Craft queue to make them. Upgrades waiting for a workbench are forgotten when you quit the game or load another save.
 - **Stamina**: the queue shows your stamina and how much the orders take ("queue needs 18"), and the details show what one craft takes. The queue's number leaves out the parts made on the way, so the real cost can be higher.
 - **Status line**: the top of the queue says what is crafting now, what was topped up, and why a run stopped.
 - **Log file**: every step and every stop is written to `BepInEx\crafting-hub.log`.
@@ -91,11 +92,11 @@ Kept counts belong to the save you are playing. They are stored in `BepInEx\conf
 
 ## Requirements
 
-- Survival Log 1.2.25264. It's built for this version, and a game update can break it until the mod is updated.
+- Survival Log 1.3.25706. It's built for this version, and a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Not together with BetterCrafting. Both change which storages a workbench uses, so remove BetterCrafting before installing this. While BetterCrafting is installed, BepInEx does not load Crafting Hub, and the Mod Manager lists BetterCrafting under DOES NOT WORK WITH.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Crafting Hub does not load without it. The Toolkit shows the queue's messages as pop-ups while the workbench is closed, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting draws the workbench screen bigger or smaller. Crafting Hub's own `UiScale` under Interface sets a size for this mod alone. At 0, the default, it follows the Toolkit's size.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.52.0 or newer. Crafting Hub does not load without it. The Toolkit shows the queue's messages as pop-ups while the workbench is closed, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting draws the workbench screen bigger or smaller. Crafting Hub's own `UiScale` under Interface sets a size for this mod alone. At 0, the default, it follows the Toolkit's size.
 - Optional: [Info Pack](https://www.nexusmods.com/survivallog/mods/81) 0.8.5 or newer. With it, recipes, queued orders and materials show the full item tooltip. Without it, Crafting Hub shows the item's name in a tooltip of its own.
 
 ## Install

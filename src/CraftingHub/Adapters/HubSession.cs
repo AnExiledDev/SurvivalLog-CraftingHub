@@ -5,6 +5,7 @@ using System.Linq;
 using CraftingHub.Core;
 using ExiledToolkit;
 using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
 using ExiledToolkit.Web;
 
 namespace CraftingHub.Adapters;
@@ -41,6 +42,8 @@ internal sealed class HubSession
     private readonly Action<string> _log;
     private readonly Action<string> _logFileOnly;
     private readonly CraftQueue _queue = new();
+    private readonly UpgradeQueue _upgrades = new();
+    private double _openedAt;
     private readonly QueueRunner _runner;
     private readonly TopUpTiming _topUps = new();
     private readonly KeepSlot _slot;
@@ -121,6 +124,7 @@ internal sealed class HubSession
         {
             _seenRefreshes = -1;
             _outlookFor = null;
+            _openedAt = now;
             LoadTargets();
         }
 
@@ -138,6 +142,9 @@ internal sealed class HubSession
         }
 
         if (_runner.IsRunning) Apply(_runner.Tick(_bench.View(), now, _next));
+
+        // Before the top-ups, so a queue that starts by itself never starts with orders the player has yet to look at.
+        if (_upgrades.HasWaiting && isOpen && now - _openedAt >= TopUpTiming.SettleSeconds && IsIdle()) PlaceUpgrades();
 
         if (_settings.KeepStocked && _topUps.IsDue(isOpen, now, _isIdle)) TopUp();
 
@@ -173,6 +180,7 @@ internal sealed class HubSession
                 if (_runner.IsRunning) Apply(_runner.Stop(Texts.QueueCleared.Pick(IsChinese)));
 
                 _queue.Clear();
+                _upgrades.QueueCleared();
                 _hasStoppedForStamina = false;
                 break;
             case PageCommand.Move move:
@@ -257,6 +265,36 @@ internal sealed class HubSession
         _status = Texts.Queued.Say(IsChinese, order.Name, order.Crafts);
     }
 
+    /// <summary>The upgrade screen asks for an upgrade's missing materials. They are queued when a workbench is open and free.</summary>
+    public void QueueUpgrade(string id, string name, Func<IReadOnlyDictionary<int, int>?> stillNeeds)
+    {
+        // Another save may have loaded since a workbench was last open, and what waited for the old one goes first.
+        LoadTargets();
+        _upgrades.Add(id, stillNeeds);
+        _logFileOnly("upgrade waits for a workbench: " + name);
+    }
+
+    public bool IsUpgradeQueued(string id)
+    {
+        LoadTargets();
+
+        return _upgrades.IsQueued(id, _queue.Entries);
+    }
+
+    private void PlaceUpgrades()
+    {
+        if (ReadBench() is not { } read) return;
+
+        var placed = _upgrades.Place(_queue, read.Book, read.Stock, _keep.Stock.Count, _slot.Targets.All, _settings.MaxDepth);
+
+        if (placed.Count == 0) return;
+
+        var list = JoinTexts.List(IsChinese, placed.Select(order => $"{order.Name} \u00d7{order.Crafts}"));
+
+        _status = Texts.UpgradesQueued.Say(IsChinese, list);
+        _logFileOnly("queued for upgrades: " + list);
+    }
+
     private void CraftNow(string key, int crafts)
     {
         var name = RecipeName(key);
@@ -288,6 +326,11 @@ internal sealed class HubSession
     private void RemoveOrder(long orderId)
     {
         if (_runner.CraftingFor == orderId) Apply(_runner.Stop(Texts.OrderRemoved.Pick(IsChinese)));
+
+        foreach (var order in _queue.Entries)
+        {
+            if (order.Id == orderId) _upgrades.OrderRemoved(order.Key);
+        }
 
         _queue.Remove(orderId);
     }
@@ -467,6 +510,7 @@ internal sealed class HubSession
         if (_runner.IsRunning) Apply(_runner.Stop(Texts.AnotherSave.Pick(IsChinese)));
 
         _queue.Clear();
+        _upgrades.Clear();
         _hasStoppedForStamina = false;
         _logFileOnly("another save was loaded; the queue was emptied");
     }

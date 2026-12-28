@@ -275,6 +275,11 @@
       "zh": "制作队列多次出错后已停止。详情见 BepInEx/crafting-hub.log",
       "text": "エラーが続いたので製作のキューを停止しました。詳しくはBepInEx/crafting-hub.logにあります"
     },
+    "CraftingHub.Texts.UpgradesQueued": {
+      "en": "Queued for your upgrades: {0}",
+      "zh": "已为升级加入队列：{0}",
+      "text": "アップグレード用にキューに追加：{0}"
+    },
     "CraftingHub.Texts.Queued": {
       "en": "Queued {0} ×{1}",
       "zh": "已加入队列：{0} ×{1}",

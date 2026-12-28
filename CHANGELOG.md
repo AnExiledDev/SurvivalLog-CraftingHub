@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0
+
+- Furniture upgrades: when you're short of materials, a new button on the upgrade screen queues the ones you can craft. Press it on as many upgrades as you like, then open a workbench and press Craft queue.
+- Now needs Exiled's Toolkit 0.52.0 or newer.
+
 ## 0.11.3
 
 - When a queued craft starts but doesn't finish, the queue now tells you after 30 seconds instead of waiting with no message. The workbench only crafts while game time is running, so a craft started while time is stopped finishes once it runs again.

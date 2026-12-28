@@ -70,6 +70,16 @@ public static class QueueForecast
         return orders;
     }
 
+    /// <summary>What the stock would be once every queued order ran, each planned as the run plans it.</summary>
+    public static IReadOnlyDictionary<int, int> Left(IReadOnlyList<QueueEntry> queue, RecipeBook book, IReadOnlyDictionary<int, int> stock, IReadOnlyList<KeepTarget> kept, int maxDepth)
+    {
+        var walk = new QueueWalk(book, stock, kept, maxDepth, _ => "", isChinese: false);
+
+        foreach (var queued in queue) walk.Order(queued);
+
+        return walk.Left;
+    }
+
     // The short note ends with the missing list, so the heads-up reads it back from after the note's prefix.
     private static string HeadsUp(QueueEntry order, OrderOutlook outlook, bool isChinese) => outlook.State switch
     {
@@ -100,6 +110,8 @@ public static class QueueForecast
             _isChinese = isChinese;
             _left = stock.ToDictionary(pair => pair.Key, pair => pair.Value);
         }
+
+        public IReadOnlyDictionary<int, int> Left => _left;
 
         public OrderOutlook Order(QueueEntry order)
         {

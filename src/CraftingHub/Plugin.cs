@@ -8,6 +8,7 @@ using CraftingHub.Core;
 using ExiledToolkit;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
+using ExiledToolkit.Upgrades;
 using ExiledToolkit.Web;
 using HarmonyLib;
 
@@ -20,12 +21,12 @@ namespace CraftingHub;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.craftinghub";
-    private const string Version = "0.11.3";
+    private const string Version = "0.12.0";
     private const string StackingGuid = "com.dev.survivallog.stacking";
 
-    /// <summary>The oldest Exiled's Toolkit the mod loads with: its shared helpers, toasts, live settings and UI size all come from it.</summary>
+    /// <summary>The oldest Exiled's Toolkit the mod loads with: its shared helpers, toasts, live settings, UI size and upgrade screen all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.38.0";
+    private const string ToolkitVersion = ">=0.52.0";
 
     /// <summary>Past this the log file is moved to crafting-hub.log.1 and started again.</summary>
     private const long MaxLogBytes = 1024 * 1024;
@@ -95,6 +96,7 @@ public sealed class Plugin : BasePlugin
         }, maxDepth, showMarks, keepStocked, autoStart, resumeOnReopen, otherBenches);
 
         CraftTicker.Session = session;
+        FurnitureUpgrades.Crafter = new UpgradeCrafter(session, new PartLocks(log.Write));
         AddComponent<CraftTicker>();
         HubWarmUp.Start(log.WriteFileOnly);
     }
