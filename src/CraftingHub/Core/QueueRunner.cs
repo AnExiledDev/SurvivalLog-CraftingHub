@@ -256,6 +256,7 @@ public sealed class QueueRunner
     private int _made;
     private int _credited;
     private int _emptySteps;
+    private bool _isDropped;
 
     /// <param name="resumesOnReopen">Off, a closed workbench stops the run, as it did before runs could pause.</param>
     /// <param name="resumesAtOtherBenches">
@@ -541,6 +542,7 @@ public sealed class QueueRunner
         _resultsAtSend = bench.Results;
         _made = 0;
         _credited = 0;
+        _isDropped = false;
         _craftWith = null;
         Enter(Stage.Crafting, now);
 
@@ -822,9 +824,16 @@ public sealed class QueueRunner
         return new RunnerCommand.Paused(Texts.Elsewhere.Pick(IsChinese));
     }
 
+    /// <summary>The game dropped the craft under way without making it, so the step is not credited on trust.</summary>
+    public void NoteCraftDropped()
+    {
+        if (_stage == Stage.Crafting) _isDropped = true;
+    }
+
     /// <summary>
     /// A step that finished whole. Without a trusted result count, nothing counted by the batch means the step went
     /// as sent. With one, nothing counted means nothing was made, since the game posts a result for every craft.
+    /// A craft the game dropped made nothing either.
     /// </summary>
     private RunnerCommand FinishStep(BenchView bench, double now)
     {
@@ -832,7 +841,7 @@ public sealed class QueueRunner
 
         if (counted > 0) return FinishStep(counted, now);
 
-        return IsCountTrusted(bench) ? NothingMade(now) : FinishStep(_sentQuantity, now);
+        return _isDropped || IsCountTrusted(bench) ? NothingMade(now) : FinishStep(_sentQuantity, now);
     }
 
     private RunnerCommand FinishStep(int crafts, double now)

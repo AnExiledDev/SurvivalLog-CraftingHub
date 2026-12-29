@@ -54,6 +54,8 @@ internal sealed class Workbench
     private StaminaRead? _stamina;
     private readonly ReadThrottle _staminaReads = new(StaminaReadMs);
     private bool _hasLoggedStaminaFailure;
+    private readonly StuckCraft _stuckCraft = new();
+    private bool _hasLoggedStuckFailure;
     private bool _hasLoggedStamina;
     private bool _hasLoggedUnproven;
 
@@ -263,6 +265,41 @@ internal sealed class Workbench
             Results: Results(state.CurrentFurnitureId),
             Refreshes: _refreshes,
             ResultsProven: _resultsProven);
+    }
+
+    /// <summary>
+    /// Lets go of a craft the game dropped without telling the screen (see <see cref="StuckCraft"/>). True when it did.
+    /// The window is set back to what it holds when a workbench with nothing going is opened.
+    /// </summary>
+    public bool FreeStuckCraft(double now)
+    {
+        var state = _state;
+
+        if (state == null || state.HandMadeState != HandMadeState.Making || !IsOpen) return false;
+
+        try
+        {
+            var tools = GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager;
+            var benchId = state.CurrentFurnitureId;
+            var isBenchIdle = tools != null && tools.GetToolTableState(benchId) == HandMadeState.Idle;
+
+            if (!_stuckCraft.IsStuck(screenSaysMaking: true, isBenchIdle, benchId, now)) return false;
+
+            state.HandMadeState = HandMadeState.Idle;
+            state.IsCrafting.Value = false;
+            Reducer_Web_ToolTable.ResetBatch(state);
+            _log("the workbench dropped a craft without telling its screen, so the screen was let go");
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            if (!_hasLoggedStuckFailure) _log("could not check for a dropped craft: " + ex.Message);
+
+            _hasLoggedStuckFailure = true;
+
+            return false;
+        }
     }
 
     /// <summary>

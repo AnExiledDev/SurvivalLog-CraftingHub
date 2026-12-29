@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1
+
+- If the game drops a craft before it finishes, the workbench screen no longer stays stuck. Before, recipes and the Craft button did nothing until you closed the workbench, and the queue waited forever. Now the queue tries the craft once more, then stops and tells you if that fails too.
+
 ## 0.12.0
 
 - Furniture upgrades: when you're short of materials, a new button on the upgrade screen queues the ones you can craft. Press it on as many upgrades as you like, then open a workbench and press Craft queue.

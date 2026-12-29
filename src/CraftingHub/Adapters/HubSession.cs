@@ -141,6 +141,8 @@ internal sealed class HubSession
             RefreshKeeps(read);
         }
 
+        if (isOpen && _bench.FreeStuckCraft(now)) _runner.NoteCraftDropped();
+
         if (_runner.IsRunning) Apply(_runner.Tick(_bench.View(), now, _next));
 
         // Before the top-ups, so a queue that starts by itself never starts with orders the player has yet to look at.
