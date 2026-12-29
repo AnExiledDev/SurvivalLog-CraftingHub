@@ -275,7 +275,14 @@ internal sealed class Workbench
     {
         var state = _state;
 
-        if (state == null || state.HandMadeState != HandMadeState.Making || !IsOpen) return false;
+        if (state == null || !IsOpen) return false;
+
+        if (state.HandMadeState != HandMadeState.Making)
+        {
+            _stuckCraft.IsStuck(screenSaysMaking: false, isBenchIdle: true, state.CurrentFurnitureId, now);
+
+            return false;
+        }
 
         try
         {

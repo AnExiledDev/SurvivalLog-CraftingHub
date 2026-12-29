@@ -17,7 +17,8 @@ public class StuckCraftTests
     {
         var stuck = new StuckCraft();
 
-        Assert.False(stuck.IsStuck(screenSaysMaking: true, isBenchIdle: true, Bench1, 10));
+        Assert.False(stuck.IsStuck(screenSaysMaking: true, isBenchIdle: false, Bench1, 5));
+        Assert.False(stuck.IsStuck(true, true, Bench1, 10));
         Assert.False(stuck.IsStuck(true, true, Bench1, 10.9));
         Assert.True(stuck.IsStuck(true, true, Bench1, 11));
     }
@@ -34,13 +35,36 @@ public class StuckCraftTests
     }
 
     [Fact]
+    public void A_craft_the_host_runs_for_a_friend_is_never_stuck()
+    {
+        var stuck = new StuckCraft();
+
+        // The friend's bench never shows the craft, only the screen does.
+        Assert.False(stuck.IsStuck(screenSaysMaking: true, isBenchIdle: true, Bench1, 0));
+        Assert.False(stuck.IsStuck(true, true, Bench1, 600));
+    }
+
+    [Fact]
+    public void A_craft_seen_earlier_does_not_count_for_the_next_one()
+    {
+        var stuck = new StuckCraft();
+
+        stuck.IsStuck(true, false, Bench1, 0);
+        stuck.IsStuck(screenSaysMaking: false, true, Bench1, 1);
+        stuck.IsStuck(true, true, Bench1, 2);
+        Assert.False(stuck.IsStuck(true, true, Bench1, 600));
+    }
+
+    [Fact]
     public void The_grace_time_starts_over_after_a_craft_starts_and_at_another_bench()
     {
         var stuck = new StuckCraft();
 
-        stuck.IsStuck(true, true, Bench1, 0);
+        stuck.IsStuck(true, false, Bench1, 0);
+        stuck.IsStuck(true, true, Bench1, 0.1);
         stuck.IsStuck(true, false, Bench1, 0.5);
         Assert.False(stuck.IsStuck(true, true, Bench1, 1.2));
+        stuck.IsStuck(true, false, Bench2, 2);
         Assert.False(stuck.IsStuck(true, true, Bench2, 2.1));
         Assert.True(stuck.IsStuck(true, true, Bench2, 3.2));
     }
