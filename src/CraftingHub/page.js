@@ -416,6 +416,9 @@
     '.cc-ic em:empty{display:none}',
     '.cc-ic em.low{color:#ffc933}',
     '.cc-ic em.long{max-width:100%;padding:1px 1px 2px;font-size:9px;line-height:11px;letter-spacing:-.5px;text-align:right;white-space:normal}',
+    // The smallest icons have less room for the count and the NEW badge.
+    '.cc-small .cc-ic em:not(.long){padding:0 2px;font-size:9px;letter-spacing:-.5px}',
+    '.cc-small .cc-ic.new:not(.fav):not(.kept)::after{padding:0 2px;font-size:8px;letter-spacing:-.5px}',
     '.cc-wtabs{grid-column:2;grid-row:1;display:flex;border-left:1px solid #ffffff1c;background:#17130f}',
     '.cc-wtab{flex:1;height:36px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a9a196;font:inherit;font-weight:700;cursor:pointer}',
     '.cc-wtab:hover{color:#f4efe6}',
@@ -1522,6 +1525,7 @@
     var details = wall.details.style;
 
     wall.sizeDrawn = percent;
+    wall.column.classList.toggle('cc-small', percent < 90);
     style.setProperty('--cci', String(scale));
     style.setProperty('--ccm', String(Math.max(1, (1 + scale) / 2)));
     details.setProperty('--cci', String(scale));
@@ -2513,6 +2517,15 @@
 
     wall.isPressed = false;
     if (wall.isDirty) scheduleWall(win);
+    dropSliderFocus(win, wall);
+  }
+
+  // A click on the slider that leaves the size as it was sends no change event, and the game ignores its keys while an
+  // input has focus. It waits for the mouse up to finish, so a real change is saved first.
+  function dropSliderFocus(win, wall) {
+    if (win.document.activeElement !== wall.sizer) return;
+
+    setTimeout(function () { wall.sizer.blur(); }, 0);
   }
 
   // The mouse is followed only while an order is dragged.

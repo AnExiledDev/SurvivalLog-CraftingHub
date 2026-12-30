@@ -676,6 +676,33 @@ public class IconWallTests
     }
 
     [Fact]
+    public void Only_the_smallest_icons_get_smaller_marks()
+    {
+        var page = WallWith("manyRecipes(10)");
+
+        page.Run("typeInto($('cc-wsizer'), '75')");
+        Assert.True(page.Truth("$('cc-wall').classList.contains('cc-small')"));
+
+        page.Run("typeInto($('cc-wsizer'), '100')");
+        Assert.False(page.Truth("$('cc-wall').classList.contains('cc-small')"));
+    }
+
+    [Fact]
+    public void A_click_that_leaves_the_size_as_it_was_gives_the_keys_back_to_the_game()
+    {
+        var page = WallWith("manyRecipes(10)");
+
+        page.Run("$('cc-wsizer').focus()");
+        Assert.Equal("cc-wsizer", page.Text("benchDoc().activeElement.id"));
+
+        page.Run("fire($('cc-wsizer'), 'mouseup')");
+        page.Run("advance(1)");
+
+        Assert.False(page.Truth("benchDoc().activeElement === $('cc-wsizer')"));
+        Assert.Empty(page.Posted.OfType<PageCommand.IconSize>());
+    }
+
+    [Fact]
     public void The_slider_covers_the_sizes_the_plugin_takes()
     {
         var page = WallWith("manyRecipes(1)");
