@@ -52,9 +52,10 @@ public readonly record struct ViewInputs(
     bool TakesUnits,
     IReadOnlyList<DyeOption> Dyes,
     float CraftSpeed = 0f,
-    string? Wall = null)
+    string? Wall = null,
+    int IconSize = IconSizes.Normal)
 {
-    public string Build() => HubView.Build(Marks, Queue.Entries, IsRunning, Status, new KeepView(KeepOn, Targets.All, KeepByKey, KeepHave), IsPaused, Outlook, Yields, ActiveOrderId, Stamina?.For(RecipeKeys), TakesUnits, Dyes, CraftSpeed, Wall);
+    public string Build() => HubView.Build(Marks, Queue.Entries, IsRunning, Status, new KeepView(KeepOn, Targets.All, KeepByKey, KeepHave), IsPaused, Outlook, Yields, ActiveOrderId, Stamina?.For(RecipeKeys), TakesUnits, Dyes, CraftSpeed, Wall, IconSize);
 }
 
 /// <summary>

@@ -619,6 +619,76 @@ public class IconWallTests
         return page;
     }
 
+    // ---------------------------------------------------------------- the icon size slider
+
+    [Fact]
+    public void The_slider_starts_at_the_saved_size_and_the_icons_have_it()
+    {
+        var page = WallWith("manyRecipes(10)");
+
+        page.Show(IconView(150));
+        page.Frame();
+
+        Assert.Equal("150", page.Text("$('cc-wsizer').value"));
+        Assert.Equal("1.5", IconScale(page));
+        Assert.Equal("Icon size: 150%", page.Text("benchDoc().querySelector('.cc-wsize').getAttribute('data-slip-tip')"));
+    }
+
+    [Fact]
+    public void Dragging_the_slider_resizes_at_once_without_drawing_tiles_and_saves_when_let_go()
+    {
+        var page = WallWith("manyRecipes(60)");
+
+        page.Run("resetTouched()");
+        page.Run("typeInto($('cc-wsizer'), '130')");
+
+        Assert.Equal("1.3", IconScale(page));
+        Assert.Equal(0, page.Number("tilesTouched()"));
+        Assert.Empty(page.Posted.OfType<PageCommand.IconSize>());
+
+        page.Run("fire($('cc-wsizer'), 'change')");
+
+        Assert.Equal(new[] { new PageCommand.IconSize(130) }, page.Posted.OfType<PageCommand.IconSize>());
+    }
+
+    [Fact]
+    public void A_view_sent_during_a_drag_does_not_pull_the_slider_back()
+    {
+        var page = WallWith("manyRecipes(10)");
+
+        page.Run("typeInto($('cc-wsizer'), '180')");
+        page.Show(View(Owned("\"r1\":3")));
+        page.Frame();
+
+        Assert.Equal("1.8", IconScale(page));
+        Assert.Equal("180", page.Text("$('cc-wsizer').value"));
+    }
+
+    [Fact]
+    public void Small_icons_keep_their_marks_readable()
+    {
+        var page = WallWith("manyRecipes(10)");
+
+        page.Run("typeInto($('cc-wsizer'), '75')");
+
+        Assert.Equal("0.75", IconScale(page));
+        Assert.Equal("1", page.Text("$('cc-wall').style.getPropertyValue('--ccm')"));
+    }
+
+    [Fact]
+    public void The_slider_covers_the_sizes_the_plugin_takes()
+    {
+        var page = WallWith("manyRecipes(1)");
+
+        Assert.Equal(IconSizes.Smallest, page.Number("$('cc-wsizer').min"));
+        Assert.Equal(IconSizes.Biggest, page.Number("$('cc-wsizer').max"));
+    }
+
+    private static string IconScale(PageScript page) => page.Text("$('cc-wall').style.getPropertyValue('--cci')");
+
+    private static string IconView(int percent) =>
+        HubView.Build(new Dictionary<string, string>(), Array.Empty<QueueEntry>(), false, "", NoKeep, wall: Owned(""), iconSize: percent);
+
     /// <summary>The wall part of the plugin's view with these owned counts (JSON pairs without braces).</summary>
     private static string Owned(string pairs) => "{\"owned\":{" + pairs + "}}";
 

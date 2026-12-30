@@ -162,6 +162,7 @@ public static class Texts
         ("craftNow", new("Craft", "制作")),
         ("craftNowTip", new("Make this many now, making the parts first", "现在做这么多，先做出需要的材料")),
         ("addToQueue", new("Add to queue", "加入队列")),
+        ("iconSize", new("Icon size: {0}%", "图标大小：{0}%")),
         ("usesItem", new("Uses {0}", "用到{0}")),
         ("usesItemTip", new("Show every recipe again", "重新显示所有配方")),
         ("wallQueueEmpty", new("The queue is empty. Pick a recipe and press Add to queue.", "队列是空的。选一个配方，点「加入队列」。")),

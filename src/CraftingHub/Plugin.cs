@@ -21,7 +21,7 @@ namespace CraftingHub;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.craftinghub";
-    private const string Version = "0.12.1";
+    private const string Version = "0.13.0";
     private const string StackingGuid = "com.dev.survivallog.stacking";
 
     /// <summary>The oldest Exiled's Toolkit the mod loads with: its shared helpers, toasts, live settings, UI size and upgrade screen all come from it.</summary>
@@ -63,6 +63,10 @@ public sealed class Plugin : BasePlugin
             "A paused queue carries on at whichever workbench you open next. Off: it waits for the workbench it was running on. Only matters when ResumeOnReopen is on.\n" +
             "暂停的队列会在你下一个打开的工作台继续，不一定是原来那台。关闭本选项后，只会在原来那台工作台继续。只在 ResumeOnReopen 开启时有用。");
 
+        var iconSize = Config.Bind("Interface", "IconSize", IconSizes.Normal,
+            new ConfigDescription("How big the recipe and material icons on the workbench screen are, in percent, from 75 to 200. The slider next to the workbench's search box changes this too.\n" +
+            "工作台界面上配方和材料图标的大小（百分比），从 75 到 200。工作台搜索框旁边的滑块也会改这个设置。", new AcceptableValueRange<int>(IconSizes.Smallest, IconSizes.Biggest)));
+
         var log = new ModLog(Log, "crafting-hub.log") { MaxFileBytes = MaxLogBytes };
         var hooks = new PatchKit(new Harmony(Guid), log.Write, MaxLoggedHookFailures);
         var keep = new KeepPorts(new HomeStock(log.Write), new KeepStore(Path.Combine(Paths.ConfigPath, Guid + ".targets.txt"), log.Write), SaveSlot.CurrentKey);
@@ -85,7 +89,10 @@ public sealed class Plugin : BasePlugin
         HubSettings ReadSettings() => new(Math.Max(0, maxDepth.Value), showMarks.Value, keepStocked.Value, autoStart.Value, resumeOnReopen.Value, otherBenches.Value);
 
         var inbox = PageInbox.Listen(PageCommand.Prefix);
-        var session = new HubSession(workbench, new WorkbenchPage(log.Write), inbox, keep, ReadSettings(), IsStackingLoaded, log.Write, log.WriteFileOnly);
+        var session = new HubSession(workbench, new WorkbenchPage(log.Write), inbox, keep, ReadSettings(), IsStackingLoaded, log.Write, log.WriteFileOnly)
+        {
+            SaveIconSize = percent => iconSize.Value = percent,
+        };
 
         LiveSettings.Watch(() =>
         {
@@ -94,6 +101,8 @@ public sealed class Plugin : BasePlugin
             session.UseSettings(settings);
             log.Write(Describe(settings));
         }, maxDepth, showMarks, keepStocked, autoStart, resumeOnReopen, otherBenches);
+
+        LiveSettings.Watch(iconSize, session.UseIconSize);
 
         CraftTicker.Session = session;
         FurnitureUpgrades.Crafter = new UpgradeCrafter(session, new PartLocks(log.Write));

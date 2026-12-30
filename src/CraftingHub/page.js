@@ -105,6 +105,7 @@
     craftNow: 'Craft',
     craftNowTip: 'Make this many now, making the parts first',
     addToQueue: 'Add to queue',
+    iconSize: 'Icon size: {0}%',
     usesItem: 'Uses {0}',
     usesItemTip: 'Show every recipe again',
     wallQueueEmpty: 'The queue is empty. Pick a recipe and press Add to queue.'
@@ -116,7 +117,7 @@
   // The plugin's order states, as the colours the wall uses for the same meaning.
   var STATE_LOOK = { ready: 'now', via: 'via', short: 'short', locked: 'short', unlisted: 'short' };
 
-  var view = { marks: {}, queue: [], running: false, paused: false, activeId: 0, status: '', headsUp: '', totals: [], yields: {}, keep: { on: false, targets: [], byKey: {} }, takesUnits: false, dyes: {}, craftSpeed: 0 };
+  var view = { marks: {}, queue: [], running: false, paused: false, activeId: 0, status: '', headsUp: '', totals: [], yields: {}, keep: { on: false, targets: [], byKey: {} }, takesUnits: false, dyes: {}, craftSpeed: 0, iconSize: 100 };
   // The plugin's last view as it was sent, so the same view sent again draws nothing.
   var lastViewText = '';
   var isQueueActing = false;
@@ -371,7 +372,12 @@
     '.cc-wchip b{margin-left:6px;color:#a9a196}',
     '.cc-wchip.on{background:#ffc933;color:#17110a}',
     '.cc-wchip.on b{color:#17110a}',
-    '.cc-wfind{display:flex;align-items:center;gap:6px;height:32px;margin-right:8px;padding:0 6px;background:#0e0b09;border:1px solid #ffffff1c;border-radius:8px}',
+    '.cc-wsrow{display:flex;align-items:center;gap:12px;padding-right:8px}',
+    '.cc-wsize{flex:none;display:flex;align-items:center;gap:6px}',
+    '.cc-wsize input{width:110px;height:16px;margin:0;accent-color:#ffc933;cursor:pointer}',
+    '.cc-wsize i{flex:none;width:9px;height:9px;box-sizing:border-box;border:2px solid #a9a196;border-radius:3px}',
+    '.cc-wsize i:last-child{width:17px;height:17px;border-radius:4px}',
+    '.cc-wfind{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:32px;padding:0 6px;background:#0e0b09;border:1px solid #ffffff1c;border-radius:8px}',
     '.cc-wfind input{flex:1;min-width:0;padding:0 4px;border:0;outline:none;background:transparent;color:#f4efe6;font:inherit}',
     '.cc-wx{padding:2px 6px;border:0;background:transparent;color:#a9a196;font-size:14px;cursor:pointer}',
     '.cc-wx:hover{color:#ff6b57}',
@@ -384,15 +390,17 @@
     '.cc-wtiles{display:flex;flex-wrap:wrap;gap:6px}',
     '.cc-wmore{height:1px}',
     '.cc-wempty{padding:24px 8px;color:#a9a196;text-align:center}',
-    '.cc-ic{position:relative;width:54px;height:54px;box-sizing:border-box;border:2px solid #5a5650;border-radius:10px;background:#0f0c0a;cursor:pointer;contain:strict}',
+    // --cci is the icon size the player picked. The marks on a tile grow half as much, and never get smaller to read.
+    '.cc-ic{position:relative;width:calc(54px*var(--cci,1));height:calc(54px*var(--cci,1));box-sizing:border-box;border:2px solid #5a5650;border-radius:10px;background:#0f0c0a;cursor:pointer;contain:strict}',
     '.cc-ic:hover{background:#352d25}',
     '.cc-ic.k-now{border-color:#4f8e43}',
     '.cc-ic.k-via{border-color:#a87420}',
     '.cc-ic.k-short{border-color:#8f4337}',
     '.cc-ic.sel{background:#51442f;border-color:#fff}',
-    '.cc-ici{position:absolute;left:5px;top:5px;width:40px;height:40px;object-fit:contain}',
+    '.cc-ici{position:absolute;left:5px;top:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}',
     '.cc-ic.k-short .cc-ici{opacity:.6}',
     '.cc-ic.k-locked .cc-ici{opacity:.35}',
+    '.cc-ic b,.cc-ic u,.cc-ic i,.cc-ic em,.cc-ic::after{zoom:var(--ccm,1)}',
     '.cc-ic b{position:absolute;right:0;top:0;width:15px;border-radius:0 7px 0 7px;font-size:11px;line-height:15px;font-weight:900;text-align:center;color:#17110a}',
     '.cc-ic b:empty{display:none}',
     '.cc-ic.k-now b{background:#74d162}',
@@ -404,10 +412,10 @@
     '.cc-ic.kept i{display:block}',
     '.cc-ic.fav.kept i{top:16px}',
     '.cc-ic.new:not(.fav):not(.kept)::after{content:"NEW";position:absolute;left:1px;top:1px;padding:0 3px;border-radius:5px;background:#ffc933;color:#17110a;font-size:9px;font-weight:700;line-height:12px}',
-    '.cc-ic em{position:absolute;right:1px;bottom:1px;max-width:48px;padding:0 3px;border-radius:5px;background:#14161a;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden}',
+    '.cc-ic em{position:absolute;right:1px;bottom:1px;max-width:calc(100% - 2px);box-sizing:border-box;padding:0 3px;border-radius:5px;background:#14161a;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden}',
     '.cc-ic em:empty{display:none}',
     '.cc-ic em.low{color:#ffc933}',
-    '.cc-ic em.long{max-width:50px;padding:0 1px;font-size:9px;letter-spacing:-.5px}',
+    '.cc-ic em.long{max-width:100%;padding:1px 1px 2px;font-size:9px;line-height:11px;letter-spacing:-.5px;text-align:right;white-space:normal}',
     '.cc-wtabs{grid-column:2;grid-row:1;display:flex;border-left:1px solid #ffffff1c;background:#17130f}',
     '.cc-wtab{flex:1;height:36px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a9a196;font:inherit;font-weight:700;cursor:pointer}',
     '.cc-wtab:hover{color:#f4efe6}',
@@ -417,8 +425,8 @@
     '.cc-wdet{grid-column:2;grid-row:2;min-height:0;border-left:1px solid #ffffff1c;background:#2c251e;display:flex;flex-direction:column;gap:7px;padding:12px 14px 0;overflow-y:auto;contain:content}',
     '.cc-whint{margin:auto;padding:20px 6px;color:#a9a196;text-align:center}',
     '.cc-wdtop{display:flex;align-items:flex-start;gap:12px}',
-    '.cc-wplate{position:relative;width:76px;height:76px;flex:none;background:#0f0c0a;border-radius:14px}',
-    '.cc-wplate img{position:absolute;left:8px;top:8px;width:60px;height:60px;object-fit:contain}',
+    '.cc-wplate{position:relative;width:calc(76px*var(--ccp,1));height:calc(76px*var(--ccp,1));flex:none;background:#0f0c0a;border-radius:14px}',
+    '.cc-wplate img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}',
     '.cc-wplate em{position:absolute;right:3px;bottom:3px;padding:0 4px;border-radius:5px;background:#14161a;color:#fff;font-style:normal;font-size:12px;font-weight:700}',
     '.cc-wdname{font-size:16px;font-weight:700;line-height:1.2}',
     '.cc-wst{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:10px;background:#7f858d;color:#17110a;font-size:12px;font-weight:700}',
@@ -430,12 +438,12 @@
     '.cc-wfav.on,.cc-wfav:hover{color:#ffc933}',
     '.cc-wh{margin-top:3px;font-weight:700;color:#d9cfc0}',
     '.cc-wln{display:flex;align-items:center;gap:8px}',
-    '.cc-wln img{width:26px;height:26px;flex:none;object-fit:contain}',
+    '.cc-wln img{width:calc(26px*var(--cci,1));height:calc(26px*var(--cci,1));flex:none;object-fit:contain}',
     '.cc-wln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.cc-wln b.ok{color:#74d162}',
     '.cc-wln b.no{color:#ff6b57}',
     '.cc-wln small{margin-left:-7px;color:#a9a196}',
-    '.cc-whow{padding-left:34px;color:#a9a196;font-size:12px}',
+    '.cc-whow{padding-left:calc(26px*var(--cci,1) + 8px);color:#a9a196;font-size:12px}',
     '.cc-wdyes{display:flex;flex-wrap:wrap;gap:9px}',
     '.cc-wdye{position:relative;width:24px;height:24px;padding:0;border:2px solid #0f0c0a;border-radius:12px;background:#d8cbb4;cursor:pointer}',
     '.cc-wdye.on{border-color:#ffc933}',
@@ -1092,6 +1100,10 @@
   // The Recent group's clock, drawn as the game draws its category icons, and its colour.
   var RECENT_ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
   var RECENT_COLOR = '#f2ece2';
+  // The icon size slider, in percent; IconSizes in the plugin has the same limits.
+  var ICONS_MIN = 75;
+  var ICONS_MAX = 200;
+  var ICONS_STEP = 5;
   var STATE_MARK = { now: String.fromCharCode(0x2713), via: '+', short: GLYPH.cross, locked: '' };
   var STAR = String.fromCharCode(0x2605);
   // The pages showing the wall, so the one listener on the root page for the bag column reaches each of them.
@@ -1121,6 +1133,7 @@
     var wall = {
       win: win,
       root: null,
+      column: null,
       list: null,
       side: 'details',
       progress: null,
@@ -1137,6 +1150,10 @@
       needsFit: false,
       zoom: 1,
       grow: 1,
+      sizer: null,
+      sizeBox: null,
+      sizeDrawn: 0,
+      sizeSent: 0,
       isBagHidden: false,
       filter: 'all',
       group: ALL_GROUPS,
@@ -1274,6 +1291,7 @@
 
     listen(wall, root, 'click', function (e) { wallClick(win, e); });
     listen(wall, root, 'input', function (e) { wallInput(win, e); });
+    listen(wall, root, 'change', function (e) { saveIconSize(wall, e.target); });
     listen(wall, root, 'keydown', function (e) { wallKey(e); });
     listen(wall, wall.queueList, 'wheel', function (e) { scrollSideways(wall.queueList, e); });
     listen(wall, root, 'mousedown', function (e) { wallPress(win, e); });
@@ -1366,6 +1384,7 @@
     var bagLine = el(doc, 'div', 'cc-wbag');
 
     column.id = 'cc-wall';
+    wall.column = column;
     wall.catRow = column.appendChild(el(doc, 'div', 'cc-wcats'));
     wall.filterRow = column.appendChild(el(doc, 'div', 'cc-wfilters'));
     input.id = 'cc-wsearch';
@@ -1374,7 +1393,7 @@
     input.autocomplete = 'off';
     wall.search = find.appendChild(input);
     wall.clearSearch = find.appendChild(actionButton(doc, 'cc-wx', GLYPH.cross, 'clear-search'));
-    column.appendChild(find);
+    column.appendChild(buildSearchRow(doc, wall, find));
     wall.bagWord = bagLine.appendChild(el(doc, 'span'));
     wall.bagClear = bagLine.appendChild(actionButton(doc, 'cc-wx', GLYPH.cross, 'bag-clear'));
     bagLine.style.display = 'none';
@@ -1396,6 +1415,26 @@
     });
 
     return column;
+  }
+
+  // The search box with the icon size slider at its end, between a small and a big square.
+  function buildSearchRow(doc, wall, find) {
+    var row = el(doc, 'div', 'cc-wsrow');
+    var box = el(doc, 'div', 'cc-wsize');
+    var sizer = el(doc, 'input');
+
+    sizer.id = 'cc-wsizer';
+    sizer.type = 'range';
+    sizer.min = String(ICONS_MIN);
+    sizer.max = String(ICONS_MAX);
+    sizer.step = String(ICONS_STEP);
+    row.appendChild(find);
+    box.appendChild(el(doc, 'i'));
+    wall.sizer = box.appendChild(sizer);
+    box.appendChild(el(doc, 'i'));
+    wall.sizeBox = row.appendChild(box);
+
+    return row;
   }
 
   function buildWallQueue(doc, wall) {
@@ -1448,6 +1487,7 @@
     wall.draws += 1;
 
     try {
+      drawIconSize(wall);
       drawBag(win, wall);
       redraw(wall.list, wallListInputs(win, wall), function () { drawWallList(win, wall); });
       markPick(wall);
@@ -1461,6 +1501,40 @@
       leaveWall(win);
       pageDiag(win, 'wall', 'could not draw the icon wall: ' + e);
     }
+  }
+
+  // Takes the size from the plugin only when the plugin's changed, so a view sent while the slider is being dragged
+  // doesn't pull it back to the last saved size.
+  function drawIconSize(wall) {
+    if (wall.sizeSent !== view.iconSize) {
+      wall.sizeSent = view.iconSize;
+      wall.sizer.value = String(view.iconSize);
+      showIconSize(wall, view.iconSize);
+    }
+
+    setTip(wall.sizeBox, say('iconSize', wall.sizeDrawn));
+  }
+
+  // Only the style changes, so no tile is drawn again however many there are.
+  function showIconSize(wall, percent) {
+    var scale = percent / 100;
+    var style = wall.column.style;
+    var details = wall.details.style;
+
+    wall.sizeDrawn = percent;
+    style.setProperty('--cci', String(scale));
+    style.setProperty('--ccm', String(Math.max(1, (1 + scale) / 2)));
+    details.setProperty('--cci', String(scale));
+    // The details' big picture shares its line with the name, so it stops growing sooner.
+    details.setProperty('--ccp', String(Math.min(scale, 1.5)));
+  }
+
+  function saveIconSize(wall, node) {
+    if (node !== wall.sizer) return;
+
+    post('icons|' + wall.sizeDrawn);
+    // Without focus the arrow keys go back to the game.
+    node.blur();
   }
 
   function fitWall(win, wall) {
@@ -1737,7 +1811,8 @@
     var isLow = kept > 0 && owned < kept;
     var isLong = text.length > 5;
 
-    setText(count, text);
+    // A long count breaks after the slash when small icons have no room for it on one line.
+    setText(count, isLong ? text.replace('/', '/\u200b') : text);
     setClass(count, isLow && isLong ? 'low long' : isLow ? 'low' : isLong ? 'long' : '');
   }
 
@@ -2376,7 +2451,16 @@
   function wallInput(win, e) {
     var wall = win.__ccWall;
 
-    if (!wall || !isSearchBox(e.target)) return;
+    if (!wall) return;
+
+    if (e.target === wall.sizer) {
+      showIconSize(wall, Number(e.target.value));
+      setTip(wall.sizeBox, say('iconSize', wall.sizeDrawn));
+
+      return;
+    }
+
+    if (!isSearchBox(e.target)) return;
 
     wall.query = lower(e.target.value).trim();
     wall.list.scrollTop = 0;

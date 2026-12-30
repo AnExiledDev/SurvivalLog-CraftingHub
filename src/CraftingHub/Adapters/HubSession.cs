@@ -73,6 +73,7 @@ internal sealed class HubSession
     private IReadOnlyDictionary<int, int>? _home;
     private string? _wall;
     private WallStamp? _wallFor;
+    private int _iconSize = IconSizes.Normal;
 
     public HubSession(Workbench bench, WorkbenchPage page, PageMailbox inbox, KeepPorts keep, HubSettings settings, Func<bool> takesUnitsOffStacks, Action<string> log, Action<string> logFileOnly)
     {
@@ -107,6 +108,12 @@ internal sealed class HubSession
         // Targets are read when a bench opens, so turning keep stocked on with one open reads them now.
         if (settings.KeepStocked && !wasKeeping && _bench.IsOpen) LoadTargets();
     }
+
+    /// <summary>Saves an icon size picked with the page's slider. The setting's own watch then calls <see cref="UseIconSize"/>.</summary>
+    public Action<int>? SaveIconSize { get; init; }
+
+    /// <summary>The page is told at the next tick. Apart from <see cref="UseSettings"/>, since no recipe has to be worked out again for it.</summary>
+    public void UseIconSize(int percent) => _iconSize = percent;
 
     public void Tick(float now)
     {
@@ -200,6 +207,9 @@ internal sealed class HubSession
                 break;
             case PageCommand.Pick pick:
                 _pick = pick.Key.Length > 0 ? new WallPick(pick.Key, Math.Min(pick.Crafts, WallView.MaxCrafts)) : null;
+                break;
+            case PageCommand.IconSize size:
+                SaveIconSize?.Invoke(size.Percent);
                 break;
             case PageCommand.Ready:
                 _log("page script running");
@@ -646,7 +656,7 @@ internal sealed class HubSession
 
         var inputs = new ViewInputs(_marks, _queue, _queue.Version, _runner.IsRunning, _runner.IsPaused, ActiveOrderId(), _status,
             _settings.KeepStocked, _slot.Targets, _slot.Targets.Version, _keepByKey, _keepHave, _outlook, _yields, _recipeKeys, stamina, _takesUnits.Value, _dyes,
-            _runner.IsRunning ? _bench.CraftSpeed() : 0f, _wall);
+            _runner.IsRunning ? _bench.CraftSpeed() : 0f, _wall, _iconSize);
 
         if (_view.Next(inputs) is { } view) _page.Show(view);
     }

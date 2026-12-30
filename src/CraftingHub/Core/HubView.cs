@@ -57,7 +57,8 @@ public static class HubView
         bool takesUnitsOffStacks = false,
         IReadOnlyList<DyeOption>? dyes = null,
         float craftSpeed = 0f,
-        string? wall = null)
+        string? wall = null,
+        int iconSize = IconSizes.Normal)
     {
         var forecast = outlook ?? QueueOutlook.Empty;
         var json = _json ??= new StringBuilder(4096);
@@ -108,6 +109,7 @@ public static class HubView
         Stamina(json, stamina);
         json.Append(",\"takesUnits\":").Append(Bool(takesUnitsOffStacks)).Append(",\"dyes\":");
         Dyes(json, dyes ?? NoDyes);
+        Num(json.Append(",\"iconSize\":"), iconSize);
 
         // Missing until the recipe list has been read for the first time.
         if (wall != null) json.Append(",\"wall\":").Append(wall);

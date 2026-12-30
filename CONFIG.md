@@ -50,3 +50,4 @@ Either way, crafts the game finished before the close count against their order 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `UiScale` | `0` | How big Crafting Hub's own windows, panels and messages are drawn, in percent, from 75 to 200. At `0` they follow the UI size set in Exiled's Toolkit (its `UiScale`). |
+| `IconSize` | `100` | How big the recipe and material icons on the workbench screen are, in percent, from 75 to 200. The slider next to the workbench's search box changes this too. |

@@ -771,6 +771,16 @@
       "en": "The workbench can't make this. Find or gather it.",
       "zh": "工作台做不了这个。去找或去采集。",
       "text": "L'établi ne peut pas fabriquer ça. Trouvez-le ou récoltez-le."
+    },
+    "CraftingHub.Texts.Page.iconSize": {
+      "en": "Icon size: {0}%",
+      "zh": "图标大小：{0}%",
+      "text": "Taille des icônes : {0} %"
+    },
+    "CraftingHub.config.Interface.IconSize": {
+      "en": "How big the recipe and material icons on the workbench screen are, in percent, from 75 to 200. The slider next to the workbench's search box changes this too.",
+      "zh": "工作台界面上配方和材料图标的大小（百分比），从 75 到 200。工作台搜索框旁边的滑块也会改这个设置。",
+      "text": "Taille des icônes de recettes et de matériaux sur l'écran de l'établi, en pourcentage, de 75 à 200. Le curseur à côté de la recherche de l'établi change aussi ce réglage."
     }
   }
 }

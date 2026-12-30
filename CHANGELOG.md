@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- You can now make the icons on the workbench screen bigger or smaller. Drag the new slider next to the search box, from 75% to 200%. It changes the recipe icons and the materials in a recipe's details, and the size you pick is kept. You can also set it with the new `IconSize` setting.
+
 ## 0.12.1
 
 - If the game drops a craft before it finishes, the workbench screen no longer stays stuck. Before, recipes and the Craft button did nothing until you closed the workbench, and the queue waited forever. Now the queue tries the craft once more, then stops and tells you if that fails too.

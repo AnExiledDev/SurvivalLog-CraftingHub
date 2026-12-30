@@ -1281,6 +1281,23 @@ public class QueueRunnerTests
 
 public class PageCommandTests
 {
+    [Theory]
+    [InlineData("75", 75)]
+    [InlineData("200", 200)]
+    public void An_icon_size_the_slider_can_give_is_taken(string sent, int percent)
+    {
+        Assert.Equal(new PageCommand.IconSize(percent), PageCommand.Parse(PageCommand.Prefix + "icons|" + sent));
+    }
+
+    [Theory]
+    [InlineData("74")]
+    [InlineData("201")]
+    [InlineData("NaN")]
+    public void An_icon_size_outside_the_slider_is_refused(string sent)
+    {
+        Assert.IsType<PageCommand.Unknown>(PageCommand.Parse(PageCommand.Prefix + "icons|" + sent));
+    }
+
     [Fact]
     public void Recipe_keys_survive_encoding_even_with_separators_inside()
     {
@@ -1509,7 +1526,7 @@ public class HubViewTests
         var json = HubView.Build(marks, queue, true, "go", keep, isPaused: true, outlook, new Dictionary<string, int> { ["rope"] = 1, ["plank"] = 2 }, 4, stamina, takesUnitsOffStacks: true, dyes, craftSpeed: 0.25f);
 
         Assert.Equal(
-            """{"marks":{"a":"x","b":"y"},"queue":[{"id":4,"key":"crate","name":"Crate","crafts":2,"topUp":false,"state":"ready","note":"Ready"},{"id":9,"key":"rope","name":"Rope","crafts":1,"topUp":true,"state":"","note":""}],"running":true,"paused":true,"activeId":4,"craftSpeed":0.25,"status":"go","headsUp":"Heads up","totals":[{"item":3,"name":"Fibre","need":3,"have":1,"short":2}],"yields":{"plank":2},"keep":{"on":true,"targets":[{"item":5,"key":"plank","name":"Plank","count":10,"have":3},{"item":6,"key":"rope","name":"Rope","count":2,"have":null}],"byKey":{"plank":10,"rope":2}},"stamina":{"have":3,"out":false,"cost":{"plank":8}},"takesUnits":true,"dyes":{"bed":[{"key":"bed_blue","dye":12,"hex":"#0000ff","color":"Blue","need":1,"have":0}],"chair":[{"key":"chair_red","dye":11,"hex":"#ff0000","color":"Red","need":1,"have":2},{"key":"chair_blue","dye":12,"hex":"#0000ff","color":"Blue","need":1,"have":0}]}}""",
+            """{"marks":{"a":"x","b":"y"},"queue":[{"id":4,"key":"crate","name":"Crate","crafts":2,"topUp":false,"state":"ready","note":"Ready"},{"id":9,"key":"rope","name":"Rope","crafts":1,"topUp":true,"state":"","note":""}],"running":true,"paused":true,"activeId":4,"craftSpeed":0.25,"status":"go","headsUp":"Heads up","totals":[{"item":3,"name":"Fibre","need":3,"have":1,"short":2}],"yields":{"plank":2},"keep":{"on":true,"targets":[{"item":5,"key":"plank","name":"Plank","count":10,"have":3},{"item":6,"key":"rope","name":"Rope","count":2,"have":null}],"byKey":{"plank":10,"rope":2}},"stamina":{"have":3,"out":false,"cost":{"plank":8}},"takesUnits":true,"dyes":{"bed":[{"key":"bed_blue","dye":12,"hex":"#0000ff","color":"Blue","need":1,"have":0}],"chair":[{"key":"chair_red","dye":11,"hex":"#ff0000","color":"Red","need":1,"have":2},{"key":"chair_blue","dye":12,"hex":"#0000ff","color":"Blue","need":1,"have":0}]},"iconSize":100}""",
             json);
     }
 
@@ -1522,7 +1539,7 @@ public class HubViewTests
         var json = HubView.Build(new Dictionary<string, string>(), Array.Empty<QueueEntry>(), false, "", NoKeep);
 
         Assert.Equal(
-            """{"marks":{},"queue":[],"running":false,"paused":false,"activeId":0,"craftSpeed":0,"status":"","headsUp":"","totals":[],"yields":{},"keep":{"on":false,"targets":[],"byKey":{}},"stamina":null,"takesUnits":false,"dyes":{}}""",
+            """{"marks":{},"queue":[],"running":false,"paused":false,"activeId":0,"craftSpeed":0,"status":"","headsUp":"","totals":[],"yields":{},"keep":{"on":false,"targets":[],"byKey":{}},"stamina":null,"takesUnits":false,"dyes":{},"iconSize":100}""",
             json);
     }
 

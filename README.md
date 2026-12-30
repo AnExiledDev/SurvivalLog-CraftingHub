@@ -8,6 +8,7 @@ A workbench in Survival Log only takes materials from the storages linked to it,
 
 - **Every home storage counts**: a workbench counts and takes materials from every storage in your home, not only the ones linked to it. That goes for the materials list, which recipes show as craftable, how many you can craft at once, and the materials put on the bench. The neighbor's basket is left out, so what you put in it for her stays there.
 - **A new workbench screen**: every recipe is a picture on one wall, sorted by category under colored headings. Pick one and its details open on the right. The workbench grid is on a tab beside the details, and the queue runs along the bottom. The last four recipes you made are in a Recent group at the top. The furniture plan button is at the end of the filters.
+- **Icon size**: drag the slider next to the search box to make the icons bigger or smaller, from 75% to 200%.
 - **Search**: type part of a recipe's name, or of a material it uses. Typing doesn't move your character. Press Enter when you're done, or the x to empty the box.
 - **Filters**: All, Can make, Favorites, Kept (when keep stocked is on) and Unlocked. Each one shows how many recipes it holds. The buttons above them show one category at a time.
 - **Recipe pictures**: green means you can make it now, amber means some parts get made first, red means you're short, and grey means it's locked. The number is how many you have at home. An item you keep in stock shows that against its count, like 3/5, in yellow while it's under the count. A star marks a favorite.

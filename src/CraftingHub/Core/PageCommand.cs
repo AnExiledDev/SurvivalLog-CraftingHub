@@ -47,6 +47,9 @@ public abstract record PageCommand
     /// <summary>The recipe the workbench screen shows in its details, at this many crafts. An empty key clears it.</summary>
     public sealed record Pick(string Key, int Crafts) : PageCommand;
 
+    /// <summary>The player moved the icon size slider to this many percent.</summary>
+    public sealed record IconSize(int Percent) : PageCommand;
+
     /// <summary>The page script just installed itself.</summary>
     public sealed record Ready : PageCommand;
 
@@ -83,6 +86,7 @@ public abstract record PageCommand
             ("keep", 3) when TryKey(parts[1], out var key) && TryInt(parts[2], out var count) && count <= KeepTarget.MaxCount => new Keep(key, count),
             ("pick", 3) when TryCount(parts[2], out var crafts) => new Pick(TryKey(parts[1], out var key) ? key : "", crafts),
             ("unkeep", 2) when TryCount(parts[1], out var itemId) => new Unkeep(itemId),
+            ("icons", 2) when TryCount(parts[1], out var percent) && IconSizes.IsAllowed(percent) => new IconSize(percent),
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),
             _ => new Unknown(message),
