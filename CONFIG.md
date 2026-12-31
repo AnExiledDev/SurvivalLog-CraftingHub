@@ -51,3 +51,4 @@ Either way, crafts the game finished before the close count against their order 
 | --- | --- | --- |
 | `UiScale` | `0` | How big Crafting Hub's own windows, panels and messages are drawn, in percent, from 75 to 200. At `0` they follow the UI size set in Exiled's Toolkit (its `UiScale`). |
 | `IconSize` | `100` | How big the recipe and material icons on the workbench screen are, in percent, from 75 to 200. The slider next to the workbench's search box changes this too. |
+| `FurnitureInfo` | `true` | Point at a furniture recipe to see its size, what you can do with it, and its power and storage. With Info Pack installed, its tooltip shows them instead when you hold Shift. Off: only the name. |

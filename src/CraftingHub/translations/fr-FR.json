@@ -781,6 +781,11 @@
       "en": "How big the recipe and material icons on the workbench screen are, in percent, from 75 to 200. The slider next to the workbench's search box changes this too.",
       "zh": "工作台界面上配方和材料图标的大小（百分比），从 75 到 200。工作台搜索框旁边的滑块也会改这个设置。",
       "text": "Taille des icônes de recettes et de matériaux sur l'écran de l'établi, en pourcentage, de 75 à 200. Le curseur à côté de la recherche de l'établi change aussi ce réglage."
+    },
+    "CraftingHub.config.Interface.FurnitureInfo": {
+      "en": "Point at a furniture recipe to see its size, what you can do with it, and its power and storage. With Info Pack installed, its tooltip shows them instead when you hold Shift. Off: only the name.",
+      "zh": "把鼠标放在家具配方上，可以看到它的尺寸、可以进行的活动，以及用电和储物情况。装有 Info Pack 时，改为按住 Shift 在它的提示里显示。关闭后只显示名称。",
+      "text": "Pointez une recette de meuble pour voir sa taille, ce qu'on peut faire avec, son électricité et son rangement. Avec Info Pack installé, c'est son infobulle qui les montre quand vous maintenez Maj. Désactivé : seulement le nom."
     }
   }
 }

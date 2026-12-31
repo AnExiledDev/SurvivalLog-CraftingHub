@@ -336,6 +336,9 @@
   // The hub's stylesheet, put in each workbench page it draws on.
   var CSS = [
     '.cc-tip{position:fixed;z-index:100000;pointer-events:none;max-width:300px;padding:6px 10px;background:#251d14;border:1px solid rgba(220,188,120,.35);border-top:2px solid #ffc83a;border-radius:6px;color:#efe4cc;font-size:12px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.55)}',
+    '.cc-tipl{display:flex;justify-content:space-between;gap:16px;margin-top:3px}',
+    '.cc-tipl>span{flex:none;max-width:55%;color:#b9a988}',
+    '.cc-tipl>em{font-style:normal;text-align:right}',
     // The icon wall: dark and warm like the bag column, with the colour kept for what it says. Flat colours, no shadows
     // or filters, and every scrolling part kept to itself. The wall's boxes and the game's bench share one grid on the
     // bench panel: the recipes, the details over the bench, and the queue along the bottom.
@@ -547,6 +550,45 @@
     return node;
   }
 
+  // What each furniture recipe's item does once placed, by recipe key: { item: <item id>, lines: [[label, value]] }.
+  var furniture = {};
+
+  // The recipe's name, and for furniture the item's id, so Info Pack shows its full item tooltip.
+  function recipeTip(node, key, name) {
+    var piece = furniture[key];
+
+    tip(node, name);
+    if (piece) node.setAttribute('data-slip-item', String(piece.item));
+    else node.removeAttribute('data-slip-item');
+  }
+
+  function setFurniture(next) {
+    furniture = next || {};
+    benchWindows().forEach(function (win) {
+      Array.prototype.forEach.call(win.document.querySelectorAll('.cc-ic'), function (node) {
+        recipeTip(node, node.getAttribute('data-key'), node.getAttribute('data-slip-tip'));
+      });
+    });
+  }
+
+  // The name on top and a line for each thing the furniture does.
+  function drawTip(box, target) {
+    var doc = box.ownerDocument;
+    var name = target.getAttribute('data-slip-tip');
+    var piece = target.hasAttribute('data-slip-item') ? furniture[target.getAttribute('data-key')] : null;
+
+    box.textContent = piece ? '' : name;
+    if (!piece) return;
+
+    box.appendChild(el(doc, 'b', null, name));
+    piece.lines.forEach(function (line) {
+      var row = box.appendChild(el(doc, 'div', 'cc-tipl'));
+
+      row.appendChild(el(doc, 'span', null, line[0]));
+      row.appendChild(el(doc, 'em', null, line[1]));
+    });
+  }
+
   function tipOf(node) {
     for (var element = node; element && element.getAttribute; element = element.parentElement) {
       if (element.hasAttribute('data-slip-tip')) return element;
@@ -604,7 +646,7 @@
       doc.body.appendChild(box);
     }
 
-    box.textContent = target.getAttribute('data-slip-tip');
+    drawTip(box, target);
     box.style.zoom = zoom === 1 ? '' : String(zoom);
     box.style.display = '';
     placeTip(box, x + 14, y + 18, scale);
@@ -1791,7 +1833,7 @@
 
     if (tile.name !== r.name) {
       tile.name = r.name;
-      tip(tile.node, r.name);
+      recipeTip(tile.node, tile.key, r.name);
     }
 
     tile.kind = entry.kind;
@@ -2863,6 +2905,6 @@
     }
   }
 
-  window.__craftinghub = { setData: setData, act: act };
+  window.__craftinghub = { setData: setData, setFurniture: setFurniture, act: act };
   post('ready');
 })();

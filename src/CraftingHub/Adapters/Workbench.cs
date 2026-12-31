@@ -386,6 +386,20 @@ internal sealed class Workbench
     private static ResultCount? Results(long benchId) =>
         !_countsResults ? null : ResultsByBench.TryGetValue(benchId, out var count) ? count : new ResultCount(0, 0);
 
+    /// <summary>What an item does once it is placed, in the game's language; nothing for an item that is not furniture.</summary>
+    public IReadOnlyList<TipLine> FurnitureLines(int configId)
+    {
+        var config = GameSingleton.Existing<ConfigManager>();
+
+        if (config == null || FurnitureFacts.FurnitureOf(config, configId) is not (> 0 and var furnitureId)) return Array.Empty<TipLine>();
+
+        var lines = new List<TipLine>();
+
+        foreach (var line in FurnitureFacts.Lines(config, furnitureId)) lines.Add(new TipLine(line.Label, line.Value));
+
+        return lines;
+    }
+
     public string ItemName(int configId)
     {
         if (_itemNames.TryGetValue(configId, out var cached)) return cached;

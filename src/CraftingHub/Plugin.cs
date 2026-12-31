@@ -21,12 +21,12 @@ namespace CraftingHub;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.craftinghub";
-    private const string Version = "0.13.0";
+    private const string Version = "0.14.0";
     private const string StackingGuid = "com.dev.survivallog.stacking";
 
     /// <summary>The oldest Exiled's Toolkit the mod loads with: its shared helpers, toasts, live settings, UI size and upgrade screen all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.52.0";
+    private const string ToolkitVersion = ">=0.53.0";
 
     /// <summary>Past this the log file is moved to crafting-hub.log.1 and started again.</summary>
     private const long MaxLogBytes = 1024 * 1024;
@@ -67,6 +67,10 @@ public sealed class Plugin : BasePlugin
             new ConfigDescription("How big the recipe and material icons on the workbench screen are, in percent, from 75 to 200. The slider next to the workbench's search box changes this too.\n" +
             "工作台界面上配方和材料图标的大小（百分比），从 75 到 200。工作台搜索框旁边的滑块也会改这个设置。", new AcceptableValueRange<int>(IconSizes.Smallest, IconSizes.Biggest)));
 
+        var furnitureInfo = Config.Bind("Interface", "FurnitureInfo", true,
+            "Point at a furniture recipe to see its size, what you can do with it, and its power and storage. With Info Pack installed, its tooltip shows them instead when you hold Shift. Off: only the name.\n" +
+            "把鼠标放在家具配方上，可以看到它的尺寸、可以进行的活动，以及用电和储物情况。装有 Info Pack 时，改为按住 Shift 在它的提示里显示。关闭后只显示名称。");
+
         var log = new ModLog(Log, "crafting-hub.log") { MaxFileBytes = MaxLogBytes };
         var hooks = new PatchKit(new Harmony(Guid), log.Write, MaxLoggedHookFailures);
         var keep = new KeepPorts(new HomeStock(log.Write), new KeepStore(Path.Combine(Paths.ConfigPath, Guid + ".targets.txt"), log.Write), SaveSlot.CurrentKey);
@@ -86,7 +90,7 @@ public sealed class Plugin : BasePlugin
         Workbench.Apply(hooks, log.Write);
         RecipeRefresh.Apply(hooks, log.Write);
         CraftTicker.Log = log.Write;
-        HubSettings ReadSettings() => new(Math.Max(0, maxDepth.Value), showMarks.Value, keepStocked.Value, autoStart.Value, resumeOnReopen.Value, otherBenches.Value);
+        HubSettings ReadSettings() => new(Math.Max(0, maxDepth.Value), showMarks.Value, keepStocked.Value, autoStart.Value, resumeOnReopen.Value, otherBenches.Value, furnitureInfo.Value);
 
         var inbox = PageInbox.Listen(PageCommand.Prefix);
         var session = new HubSession(workbench, new WorkbenchPage(log.Write), inbox, keep, ReadSettings(), IsStackingLoaded, log.Write, log.WriteFileOnly)
@@ -100,7 +104,7 @@ public sealed class Plugin : BasePlugin
 
             session.UseSettings(settings);
             log.Write(Describe(settings));
-        }, maxDepth, showMarks, keepStocked, autoStart, resumeOnReopen, otherBenches);
+        }, maxDepth, showMarks, keepStocked, autoStart, resumeOnReopen, otherBenches, furnitureInfo);
 
         LiveSettings.Watch(iconSize, session.UseIconSize);
 
@@ -111,7 +115,7 @@ public sealed class Plugin : BasePlugin
     }
 
     private static string Describe(HubSettings settings) =>
-        $"intermediates {(settings.MaxDepth > 0 ? $"up to {settings.MaxDepth} deep" : "off")}, marks {OnOff(settings.ShowMarks)}, keep stocked {OnOff(settings.KeepStocked)}, auto start {OnOff(settings.AutoStartTopUps)}, resume on reopen {OnOff(settings.ResumeOnReopen)}, other workbenches {OnOff(settings.ResumeAtOtherBenches)}";
+        $"intermediates {(settings.MaxDepth > 0 ? $"up to {settings.MaxDepth} deep" : "off")}, marks {OnOff(settings.ShowMarks)}, keep stocked {OnOff(settings.KeepStocked)}, auto start {OnOff(settings.AutoStartTopUps)}, resume on reopen {OnOff(settings.ResumeOnReopen)}, other workbenches {OnOff(settings.ResumeAtOtherBenches)}, furniture info {OnOff(settings.ShowFurnitureInfo)}";
 
     private static string OnOff(bool isOn) => isOn ? "on" : "off";
 

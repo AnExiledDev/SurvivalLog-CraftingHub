@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+
+- Point at a furniture recipe to see what the furniture does once you place it: its size, what you can do with it and what that gives you, its power, and its storage. If you have Info Pack 0.10.0 or newer, its own tooltip shows this when you hold Shift. Turn it off with `FurnitureInfo` in the settings.
+- Now needs Exiled's Toolkit 0.53.0 or newer.
+
 ## 0.13.0
 
 - You can now make the icons on the workbench screen bigger or smaller. Drag the new slider next to the search box, from 75% to 200%. It changes the recipe icons and the materials in a recipe's details, and the size you pick is kept. You can also set it with the new `IconSize` setting.

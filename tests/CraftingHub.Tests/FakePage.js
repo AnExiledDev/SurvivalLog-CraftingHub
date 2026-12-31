@@ -275,6 +275,12 @@ var FakeElement = class {
     this.attrs[name] = String(value);
   }
 
+  removeAttribute(name) {
+    if (!this.hasAttribute(name)) return;
+    touch(this);
+    delete this.attrs[name];
+  }
+
   appendChild(child) {
     return this.insertBefore(child, null);
   }

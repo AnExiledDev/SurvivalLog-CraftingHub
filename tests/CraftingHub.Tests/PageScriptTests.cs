@@ -1025,6 +1025,34 @@ public class PageScriptTests
         Assert.True(page.Truth("$('cc-tip') === null"));
     }
 
+    private const string PlankIsFurniture = "window.__craftinghub.setFurniture({ plank: { item: 2, lines: [['Size', 'Small'], ['Storage', '6 x 4']] } })";
+
+    [Fact]
+    public void Without_Info_Pack_a_furniture_recipe_shows_its_name_and_what_the_furniture_does()
+    {
+        var page = BenchWithRecipes();
+
+        page.Run(PlankIsFurniture);
+        page.Run("fire(wallTile('plank'), 'mouseover', { clientX: 100, clientY: 50 })");
+        page.Advance(400);
+
+        Assert.Equal("Plank", page.Text("$('cc-tip').children[0].textContent"));
+        Assert.Equal("Size|Small|Storage|6 x 4", page.Text("$('cc-tip').querySelectorAll('.cc-tipl').map(function (row) { return row.children[0].textContent + '|' + row.children[1].textContent; }).join('|')"));
+    }
+
+    [Fact]
+    public void Furniture_recipes_carry_the_item_id_Info_Pack_looks_up_until_the_setting_is_turned_off()
+    {
+        var page = BenchWithRecipes();
+
+        page.Run(PlankIsFurniture);
+        Assert.Equal("2", page.Text("wallTile('plank').getAttribute('data-slip-item')"));
+        Assert.Equal("Plank", page.Text("wallTile('plank').getAttribute('data-slip-tip')"));
+
+        page.Run("window.__craftinghub.setFurniture({})");
+        Assert.True(page.Truth("wallTile('plank').getAttribute('data-slip-item') === null"));
+    }
+
     [Fact]
     public void Materials_and_orders_carry_the_item_name_Info_Pack_looks_up()
     {

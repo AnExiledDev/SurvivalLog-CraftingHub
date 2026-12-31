@@ -45,6 +45,8 @@ internal sealed class WorkbenchPage
 
     public void Show(string viewJson) => _page.Call($"setData({viewJson})");
 
+    public void ShowFurniture(string furnitureJson) => _page.Call($"setFurniture({furnitureJson})");
+
     public void ClickRecipe(string key) => _page.Call($"act('recipe',{JsText.Literal(key)})");
 
     public void Craft(int quantity) => _page.Call($"act('craft',{quantity.ToString(CultureInfo.InvariantCulture)})");

@@ -11,7 +11,7 @@ using ExiledToolkit.Web;
 namespace CraftingHub.Adapters;
 
 /// <summary>The settings the session reads; fixed for the game session.</summary>
-internal sealed record HubSettings(int MaxDepth, bool ShowMarks, bool KeepStocked, bool AutoStartTopUps, bool ResumeOnReopen, bool ResumeAtOtherBenches);
+internal sealed record HubSettings(int MaxDepth, bool ShowMarks, bool KeepStocked, bool AutoStartTopUps, bool ResumeOnReopen, bool ResumeAtOtherBenches, bool ShowFurnitureInfo);
 
 /// <summary>What keep-stocked targets need from the game and the disk: home counts, the targets file, and which save is loaded.</summary>
 internal sealed record KeepPorts(HomeStock Stock, ITargetStore Store, Func<string?> SaveKey);
@@ -74,6 +74,7 @@ internal sealed class HubSession
     private string? _wall;
     private WallStamp? _wallFor;
     private int _iconSize = IconSizes.Normal;
+    private readonly FurnitureTips _furniture;
 
     public HubSession(Workbench bench, WorkbenchPage page, PageMailbox inbox, KeepPorts keep, HubSettings settings, Func<bool> takesUnitsOffStacks, Action<string> log, Action<string> logFileOnly)
     {
@@ -92,6 +93,7 @@ internal sealed class HubSession
         _next = Next;
         _isIdle = IsIdle;
         _itemName = bench.ItemName;
+        _furniture = new FurnitureTips(bench.FurnitureLines);
     }
 
     /// <summary>Called on the main thread at start and after each change; the marks and the outlook are worked out again at the next tick.</summary>
@@ -146,6 +148,7 @@ internal sealed class HubSession
             _dyes = read?.Dyes ?? Array.Empty<DyeOption>();
             RefreshMarks(read, startedAt);
             RefreshKeeps(read);
+            _furniture.Use(_settings.ShowFurnitureInfo && read != null ? read.Book.All.ToList() : Array.Empty<Recipe>());
         }
 
         if (isOpen && _bench.FreeStuckCraft(now)) _runner.NoteCraftDropped();
@@ -161,6 +164,8 @@ internal sealed class HubSession
         {
             RefreshOutlook();
             RefreshWall();
+
+            if (_furniture.Step(GameLanguage.Key()) is { } furniture) _page.ShowFurniture(furniture);
         }
 
         Show();
@@ -215,6 +220,7 @@ internal sealed class HubSession
                 _log("page script running");
                 _page.ForgetWords();
                 _view.Forget();
+                _furniture.Forget();
                 break;
             case PageCommand.NoScript:
                 _page.Install();
