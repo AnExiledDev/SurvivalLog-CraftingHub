@@ -2,7 +2,7 @@
 
 ## 0.14.0
 
-- Point at a furniture recipe to see what the furniture does once you place it: its size, what you can do with it and what that gives you, its power, and its storage. If you have Info Pack 0.10.0 or newer, its own tooltip shows this when you hold Shift. Turn it off with `FurnitureInfo` in the settings.
+- Point at a furniture recipe to see what the furniture does once you place it: its size, what you can do with it and what that gives you, its power, and its storage. If you have Info Pack 0.10.1 or newer, its own tooltip shows this when you hold Shift. Turn it off with `FurnitureInfo` in the settings.
 - Now needs Exiled's Toolkit 0.53.0 or newer.
 - Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 
