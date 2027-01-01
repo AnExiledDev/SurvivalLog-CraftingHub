@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1
+
+- The workbench does a little less work each time it counts your materials from every home storage.
+
 ## 0.14.0
 
 - Point at a furniture recipe to see what the furniture does once you place it: its size, what you can do with it and what that gives you, its power, and its storage. If you have Info Pack 0.10.1 or newer, its own tooltip shows this when you hold Shift. Turn it off with `FurnitureInfo` in the settings.

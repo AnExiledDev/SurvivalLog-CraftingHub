@@ -82,12 +82,13 @@ internal static class StoragePool
 
         var agents = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager;
         var found = agents?.GetFurnituresWithBag(agents.GetHomeMapId(), true, true);
+        var basketId = found != null && found.Count > 0 ? NeighborRules.GetBasketFurnitureId() : 0;
 
         for (var i = 0; found != null && i < found.Count; i++)
         {
             var furniture = found[i];
 
-            if (furniture != null && !ItemManager.IsExcludedFromCostPool(furniture.InstanceId) && !IsNeighborBasket(furniture)) HomeCache.Add(furniture.InstanceId);
+            if (furniture != null && !ItemManager.IsExcludedFromCostPool(furniture.InstanceId) && !IsNeighborBasket(furniture, basketId)) HomeCache.Add(furniture.InstanceId);
         }
 
         return HomeCache;
@@ -95,12 +96,8 @@ internal static class StoragePool
 
     /// <summary>
     /// The neighbor's basket holds what the player staged for her, which the game's cost pool does not exclude, so
-    /// crafting would use it up. Its config id is 0 when there is no basket.
+    /// crafting would use it up. <paramref name="basketId"/> is <see cref="NeighborRules.GetBasketFurnitureId"/>, read
+    /// once for a whole list of storages since it looks the setting up in the game's tables; 0 when there is no basket.
     /// </summary>
-    public static bool IsNeighborBasket(Furniture furniture)
-    {
-        var basketId = NeighborRules.GetBasketFurnitureId();
-
-        return basketId > 0 && furniture.AgentConfigId == basketId;
-    }
+    public static bool IsNeighborBasket(Furniture furniture, int basketId) => basketId > 0 && furniture.AgentConfigId == basketId;
 }

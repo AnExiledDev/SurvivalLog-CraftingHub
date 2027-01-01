@@ -56,12 +56,13 @@ internal sealed class HomeStock
     {
         var owners = new List<long> { agents.LeadingRoleId, WorkbenchDrawerConfig.DrawerOwnerId };
         var storages = agents.GetFurnituresWithBag(agents.GetHomeMapId(), false, true, false);
+        var basketId = storages != null && storages.Count > 0 ? NeighborRules.GetBasketFurnitureId() : 0;
 
         for (var i = 0; storages != null && i < storages.Count; i++)
         {
             var furniture = storages[i];
 
-            if (furniture != null && !StoragePool.IsNeighborBasket(furniture)) owners.Add(furniture.InstanceId);
+            if (furniture != null && !StoragePool.IsNeighborBasket(furniture, basketId)) owners.Add(furniture.InstanceId);
         }
 
         return owners;

@@ -255,6 +255,22 @@ public class HomeOwnersTests
         Assert.Equal(new long[] { 12 }, result);
         Assert.Same(added, result);
     }
+
+    [Fact]
+    public void Both_excluded_owners_are_left_out_whichever_slot_they_are_in()
+    {
+        var linked = new List<long> { 10 };
+
+        var result = HomeOwners.ToAdd(linked, new List<long> { 20, 21, 22, 10 }, new long[] { 21, 22 }, new HashSet<long>(), new List<long>());
+
+        Assert.Equal(new long[] { 20 }, result);
+    }
+
+    [Fact]
+    public void A_storage_listed_twice_in_the_home_is_added_once_in_the_order_the_home_lists_it()
+    {
+        Assert.Equal(new long[] { 14, 12, 15 }, HomeOwners.ToAdd(new long[0], new long[] { 14, 12, 14, 15, 12 }, new long[] { 0, 0 }));
+    }
 }
 
 public class CraftQueueTests
